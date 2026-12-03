@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>InstaX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Grand+Hotel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #121212;
+      --surface-2: #1e1e1e;
+      --border: #262626;
+      --text: #f5f5f5;
+      --text-muted: #a8a8a8;
+      --primary: #0095f6;
+      --danger: #ed4956;
+      --verified: #0095f6;
+      --gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-2: #efefef;
+      --border: #dbdbdb;
+      --text: #000000;
+      --text-muted: #737373;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; overflow-x: hidden; padding-bottom: 60px; }
+    
+    /* Utilities */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .verified-badge { color: var(--verified); font-size: 13px; margin-left: 4px; display: inline-flex; align-items: center; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger); }
+    input, textarea, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; outline: none; margin-bottom: 10px; }
+    
+    /* Auth Screen */
+    #auth-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: var(--bg); z-index: 999; position: fixed; inset: 0; max-width: 480px; margin: auto; }
+    .brand-logo { font-family: 'Grand Hotel', cursive; font-size: 46px; text-align: center; margin-bottom: 24px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    /* Header */
+    header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+    header .logo { font-family: 'Grand Hotel', cursive; font-size: 28px; }
+    .header-icons i { font-size: 21px; margin-left: 18px; cursor: pointer; position: relative; }
+    .badge-dot { position: absolute; top: -4px; right: -6px; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: 700; }
+
+    /* Stories */
+    .stories-bar { display: flex; gap: 12px; padding: 12px 16px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+    .stories-bar::-webkit-scrollbar { display: none; }
+    .story-item { display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer; }
+    .story-ring { width: 64px; height: 64px; border-radius: 50%; padding: 2.5px; background: var(--gradient); position: relative; }
+    .story-ring.seen { background: var(--border); }
+    .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); }
+    .add-story-icon { position: absolute; bottom: 0; right: 0; background: var(--primary); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; border: 2px solid var(--bg); }
+    .story-name { font-size: 11px; margin-top: 5px; max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Feed Post */
+    .post-card { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    .post-media { width: 100%; max-height: 480px; object-fit: cover; background: #111; display: block; }
+    .post-actions { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 22px; }
+    .post-actions i { cursor: pointer; margin-right: 14px; transition: 0.15s; }
+    .post-actions i.liked { color: var(--danger); }
+    .post-info { padding: 0 14px; font-size: 14px; line-height: 1.4; }
+    .hashtag { color: var(--primary); cursor: pointer; }
+
+    /* Reels */
+    #view-reels { position: fixed; inset: 0; bottom: 55px; background: #000; z-index: 90; overflow-y: scroll; scroll-snap-type: y mandatory; max-width: 480px; margin: auto; }
+    .reel-item { height: 100%; width: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
+    .reel-item video { width: 100%; height: 100%; object-fit: cover; }
+    .reel-overlay { position: absolute; bottom: 20px; left: 16px; right: 70px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+    .reel-sidebar { position: absolute; right: 14px; bottom: 24px; display: flex; flex-direction: column; gap: 18px; align-items: center; color: #fff; font-size: 22px; }
+    .reel-sidebar div { display: flex; flex-direction: column; align-items: center; font-size: 12px; cursor: pointer; }
+
+    /* Explore Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .grid-item { aspect-ratio: 1/1; background: var(--surface-2); position: relative; overflow: hidden; cursor: pointer; }
+    .grid-item img, .grid-item video { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Profile */
+    .profile-top { padding: 16px; }
+    .profile-stats { display: flex; justify-content: space-around; flex: 1; text-align: center; }
+    .profile-stats div strong { display: block; font-size: 17px; }
+    .profile-stats div span { font-size: 12px; color: var(--text-muted); }
+    .avatar-lg { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+
+    /* Chat */
+    .chat-list-item { display: flex; align-items: center; padding: 12px 16px; gap: 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .online-dot { width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; display: inline-block; }
+    #chat-room { position: fixed; inset: 0; background: var(--bg); z-index: 200; display: flex; flex-direction: column; max-width: 480px; margin: auto; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .msg-bubble { max-width: 75%; padding: 10px 14px; border-radius: 18px; font-size: 14px; position: relative; word-break: break-word; }
+    .msg-me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-them { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
+    .msg-meta { font-size: 10px; opacity: 0.75; margin-top: 4px; text-align: right; }
+    .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: var(--bg); }
+    .chat-input-bar input { margin: 0; border-radius: 20px; }
+
+    /* Bottom Nav */
+    nav.bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; height: 55px; background: var(--bg); border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 100; font-size: 22px; }
+    nav.bottom-nav i { cursor: pointer; color: var(--text-muted); }
+    nav.bottom-nav i.active { color: var(--text); }
+
+    /* Modals */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 420px; padding: 18px; max-height: 85vh; overflow-y: auto; }
+
+    /* Story Viewer */
+    #story-viewer { position: fixed; inset: 0; background: #000; z-index: 400; display: flex; flex-direction: column; justify-content: space-between; max-width: 480px; margin: auto; }
+    .story-progress { height: 3px; background: rgba(255,255,255,0.3); margin: 10px; border-radius: 2px; overflow: hidden; }
+    .story-progress-fill { height: 100%; background: #fff; width: 0%; transition: width 5s linear; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <div id="auth-screen">
+    <div class="brand-logo">InstaX</div>
+    <div id="auth-login-box">
+      <input type="email" id="login-email" placeholder="Email address" />
+      <input type="password" id="login-pass" placeholder="Password" />
+      <button class="btn" style="width:100%" onclick="loginEmail()">Log In</button>
+      <p style="text-align:right; font-size:12px; color:var(--primary); margin:10px 0; cursor:pointer;" onclick="forgotPassword()">Forgot password?</p>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom:14px;" onclick="loginGoogle()"><i class="fa-brands fa-google"></i> Continue with Google</button>
+      <p style="text-align:center; font-size:13px;">Don't have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(true)">Sign Up</span></p>
+    </div>
+
+    <div id="auth-register-box" class="hidden">
+      <input type="text" id="reg-name" placeholder="Full Name" />
+      <input type="text" id="reg-username" placeholder="Username (unique, e.g. aayush_x)" />
+      <input type="email" id="reg-email" placeholder="Email address" />
+      <input type="password" id="reg-pass" placeholder="Password (min 6 chars)" />
+      <button class="btn" style="width:100%; margin-bottom:14px;" onclick="registerUser()">Create Account</button>
+      <p style="text-align:center; font-size:13px;">Already have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(false)">Log In</span></p>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header id="main-header">
+    <div class="logo">InstaX</div>
+    <div class="header-icons flex items-center">
+      <i class="fa-regular fa-square-plus" onclick="openModal('create-modal')" title="Create Post/Reel/Story"></i>
+      <i class="fa-regular fa-heart" onclick="switchTab('notifications')">
+        <span id="notif-badge" class="badge-dot hidden">0</span>
+      </i>
+      <i class="fa-regular fa-paper-plane" onclick="switchTab('chats')">
+        <span id="chat-badge" class="badge-dot hidden">0</span>
+      </i>
+    </div>
+  </header>
+
+  <!-- 1. HOME FEED VIEW -->
+  <main id="view-home">
+    <div class="stories-bar" id="stories-bar"></div>
+    <div id="feed-container"></div>
+  </main>
+
+  <!-- 2. EXPLORE & SEARCH VIEW -->
+  <main id="view-explore" class="hidden" style="padding:12px;">
+    <input type="text" id="search-input" placeholder="Search users, usernames, or #hashtags..." oninput="handleSearch(this.value)" />
+    <div id="search-results" style="margin-bottom:14px;"></div>
+    <h4 style="margin-bottom:8px; font-size:14px; color:var(--text-muted);">Trending Hashtags</h4>
+    <div id="trending-tags" class="flex gap-2" style="flex-wrap:wrap; margin-bottom:14px;"></div>
+    <h4 style="margin-bottom:8px; font-size:14px; color:var(--text-muted);">Explore Posts</h4>
+    <div class="grid-3" id="explore-grid"></div>
+  </main>
+
+  <!-- 3. REELS VIEW -->
+  <main id="view-reels" class="hidden"></main>
+
+  <!-- 4. NOTIFICATIONS VIEW -->
+  <main id="view-notifications" class="hidden" style="padding:14px;">
+    <h3 style="margin-bottom:12px;">Notifications</h3>
+    <div id="notifications-list"></div>
+  </main>
+
+  <!-- 5. CHATS VIEW -->
+  <main id="view-chats" class="hidden">
+    <div style="padding:12px 16px; border-bottom:1px solid var(--border);" class="flex justify-between items-center">
+      <h3>Messages</h3>
+    </div>
+    <div id="chat-list"></div>
+  </main>
+
+  <!-- 6. PROFILE VIEW -->
+  <main id="view-profile" class="hidden">
+    <div class="profile-top">
+      <div class="flex justify-between items-center" style="margin-bottom:14px;">
+        <h3 id="prof-username-top" class="flex items-center">username</h3>
+        <div class="flex gap-3" style="font-size:20px;">
+          <i class="fa-solid fa-circle-half-stroke" onclick="toggleTheme()" title="Theme"></i>
+          <i class="fa-solid fa-qrcode" onclick="openQRModal()" title="QR Profile"></i>
+          <i class="fa-solid fa-gear" onclick="openModal('settings-modal')" title="Settings & Blue Tick"></i>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <img id="prof-avatar" class="avatar-lg" src="https://via.placeholder.com/150" />
+        <div class="profile-stats">
+          <div><strong id="stat-posts">0</strong><span>Posts</span></div>
+          <div><strong id="stat-followers">0</strong><span>Followers</span></div>
+          <div><strong id="stat-following">0</strong><span>Following</span></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <strong id="prof-fullname">Full Name</strong>
+        <p id="prof-bio" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></p>
+      </div>
+      <div id="prof-action-buttons" class="flex gap-2" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="flex" style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div style="flex:1; text-align:center; padding:10px; cursor:pointer;" onclick="loadProfileGrid('posts')"><i class="fa-solid fa-table-cells"></i></div>
+      <div style="flex:1; text-align:center; padding:10px; cursor:pointer;" onclick="loadProfileGrid('saved')"><i class="fa-regular fa-bookmark"></i></div>
+    </div>
+    <div class="grid-3" id="profile-grid"></div>
+  </main>
+
+  <!-- CHAT ROOM OVERLAY -->
+  <div id="chat-room" class="hidden">
+    <header>
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left" onclick="closeChatRoom()" style="font-size:18px; cursor:pointer;"></i>
+        <img id="chat-peer-avatar" class="avatar-sm" src="https://via.placeholder.com/40" />
+        <div>
+          <div id="chat-peer-name" class="flex items-center" style="font-weight:600; font-size:14px;">User</div>
+          <div id="chat-peer-status" style="font-size:11px; color:var(--text-muted);">Offline</div>
+        </div>
+      </div>
+    </header>
+    <div id="reply-preview" class="hidden" style="padding:6px 14px; background:var(--surface-2); font-size:12px; display:flex; justify-content:space-between;">
+      <span id="reply-text">Replying...</span>
+      <i class="fa-solid fa-xmark" onclick="cancelReply()"></i>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div id="typing-indicator" class="hidden" style="padding:2px 16px; font-size:11px; color:var(--primary);">Typing...</div>
+    <div class="chat-input-bar">
+      <label style="cursor:pointer; font-size:18px;"><i class="fa-regular fa-image"></i><input type="file" accept="image/*,video/*" class="hidden" onchange="sendChatMedia(this)"></label>
+      <i class="fa-solid fa-microphone" id="voice-btn" style="cursor:pointer; font-size:18px;" onclick="toggleVoiceRecord()"></i>
+      <input type="text" id="chat-msg-input" placeholder="Message..." oninput="sendTypingSignal()" onkeypress="if(event.key==='Enter') sendTextMessage()" />
+      <button class="btn" style="padding:8px 14px; border-radius:20px;" onclick="sendTextMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER OVERLAY -->
+  <div id="story-viewer" class="hidden">
+    <div>
+      <div class="story-progress"><div class="story-progress-fill" id="story-bar-fill"></div></div>
+      <div class="flex justify-between items-center" style="padding:0 14px; color:#fff;">
+        <div class="flex items-center gap-2">
+          <img id="sv-avatar" class="avatar-sm" src="" />
+          <strong id="sv-username" class="flex items-center"></strong>
+        </div>
+        <i class="fa-solid fa-xmark" style="font-size:22px; cursor:pointer;" onclick="closeStoryViewer()"></i>
+      </div>
+    </div>
+    <div id="sv-media-container" style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;"></div>
+    <div style="padding:14px; display:flex; gap:10px; align-items:center;">
+      <input type="text" id="story-reply-input" placeholder="Send message..." style="margin:0; background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3);" />
+      <i class="fa-regular fa-heart" style="color:#fff; font-size:22px; cursor:pointer;" onclick="likeCurrentStory()"></i>
+      <i class="fa-regular fa-paper-plane" style="color:#fff; font-size:22px; cursor:pointer;" onclick="replyCurrentStory()"></i>
+    </div>
+  </div>
+
+  <!-- CREATE MODAL (POST / REEL / STORY) -->
+  <div id="create-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3>Create New</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('create-modal')" style="cursor:pointer;"></i>
+      </div>
+      <select id="create-type">
+        <option value="post">Feed Post (Photo/Video)</option>
+        <option value="reel">Reel (Vertical Video)</option>
+        <option value="story">Story (24h Photo/Video)</option>
+      </select>
+      <input type="file" id="create-file" accept="image/*,video/*" />
+      <textarea id="create-caption" rows="3" placeholder="Write a caption... Use #hashtags and @mentions"></textarea>
+      <button class="btn" style="width:100%;" id="publish-btn" onclick="publishContent()">Share</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS & BLUE TICK MODAL -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom:14px;">
+        <h3>Account & Verification</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('settings-modal')" style="cursor:pointer;"></i>
+      </div>
+      
+      <h4 style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">EDIT PROFILE</h4>
+      <input type="file" id="edit-avatar-file" accept="image/*" />
+      <input type="text" id="edit-fullname" placeholder="Full Name" />
+      <input type="text" id="edit-username" placeholder="Username" />
+      <textarea id="edit-bio" rows="2" placeholder="Bio"></textarea>
+      <label class="flex items-center gap-2" style="font-size:13px; margin-bottom:10px;">
+        <input type="checkbox" id="edit-private" style="width:auto; margin:0;" /> Private Account
+      </label>
+      <button class="btn" style="width:100%; margin-bottom:16px;" id="save-prof-btn" onclick="saveProfileChanges()">Save Profile</button>
+
+      <hr style="border-color:var(--border); margin-bottom:14px;">
+      <h4 style="font-size:13px; color:var(--primary); margin-bottom:6px;"><i class="fa-solid fa-circle-check"></i> BLUE TICK VERIFICATION</h4>
+      <div id="verification-status-box" style="background:var(--surface-2); padding:10px; border-radius:8px; font-size:13px; margin-bottom:10px;"></div>
+      <div id="verification-form">
+        <input type="text" id="ver-fullname" placeholder="Legal Full Name" />
+        <select id="ver-category">
+          <option value="Creator">Content Creator / Influencer</option>
+          <option value="Public Figure">Public Figure</option>
+          <option value="Brand">Brand / Organization</option>
+        </select>
+        <input type="text" id="ver-link" placeholder="Reference / Portfolio Link" />
+        <button class="btn" style="width:100%; margin-bottom:10px;" onclick="submitVerificationRequest()">Request Blue Tick</button>
+      </div>
+      <div id="verification-history" style="font-size:12px; color:var(--text-muted); margin-bottom:14px;"></div>
+
+      <hr style="border-color:var(--border); margin-bottom:14px;">
+      <button class="btn btn-danger" style="width:100%;" onclick="logoutUser()">Log Out</button>
+    </div>
+  </div>
+
+  <!-- COMMENTS MODAL -->
+  <div id="comments-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3>Comments</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('comments-modal')" style="cursor:pointer;"></i>
+      </div>
+      <div id="comments-list" style="max-height:280px; overflow-y:auto; margin-bottom:10px;"></div>
+      <div class="flex gap-2">
+        <input type="text" id="comment-input" placeholder="Add a comment..." style="margin:0;" />
+        <button class="btn" onclick="submitComment()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="qr-modal" class="modal hidden">
+    <div class="modal-box" style="text-align:center;">
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3>InstaX QR Code</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('qr-modal')" style="cursor:pointer;"></i>
+      </div>
+      <img id="qr-image" src="" style="width:200px; height:200px; border-radius:12px; margin:10px auto;" />
+      <p id="qr-username" style="font-weight:700; margin-bottom:10px;"></p>
+      <button class="btn" onclick="shareProfileLink()">Share Profile Link</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <i class="fa-solid fa-house active" id="nav-home" onclick="switchTab('home')"></i>
+    <i class="fa-solid fa-magnifying-glass" id="nav-explore" onclick="switchTab('explore')"></i>
+    <i class="fa-solid fa-clapperboard" id="nav-reels" onclick="switchTab('reels')"></i>
+    <i class="fa-solid fa-user" id="nav-profile" onclick="openMyProfile()"></i>
+  </nav>
+
+  <!-- FIREBASE SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <script>
+    // ==========================================
+    // 1. LIVE FIREBASE + CLOUDINARY CONFIGURATION
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnfiYiBGyGOKc7Hxka65c8tOWrW-QVsjc",
+      authDomain: "instax-56bbc.firebaseapp.com",
+      databaseURL: "https://instax-56bbc-default-rtdb.firebaseio.com",
+      projectId: "instax-56bbc",
+      storageBucket: "instax-56bbc.firebasestorage.app",
+      messagingSenderId: "496654920578",
+      appId: "1:496654920578:web:0841489f49dde13b1f3d9b",
+      measurementId: "G-3GW54JVQ7P"
+    };
+
+    const CLOUDINARY_CLOUD_NAME = "rkpnmfga";
+    const CLOUDINARY_UPLOAD_PRESET = "instax_upload";
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const rtdb = firebase.database();
+
+    let currentUser = null;
+    let currentUserData = null;
+    let activePostId = null;
+    let activeChatId = null;
+    let activeChatPeer = null;
+    let replyToMsg = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let currentStoryObj = null;
+    let usersCache = {};
+
+    const BLUE_TICK_HTML = `<span class="verified-badge" title="Verified"><i class="fa-solid fa-circle-check"></i></span>`;
+
+    // Helper: Upload Image/Video/Audio directly to Cloudinary (Free 25GB)
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "Cloudinary upload failed");
+      return data.secure_url;
+    }
+
+    async function getUserProfile(uid) {
+      if (usersCache[uid]) return usersCache[uid];
+      const doc = await db.collection('users').doc(uid).get();
+      if (doc.exists) {
+        usersCache[uid] = doc.data();
+        return usersCache[uid];
+      }
+      return { username: 'user', fullName: 'InstaX User', avatar: 'https://via.placeholder.com/100', isVerified: false };
+    }
+
+    function renderBadge(isVerified) {
+      return isVerified ? BLUE_TICK_HTML : '';
+    }
+
+    // ==========================================
+    // 2. AUTHENTICATION SYSTEM
+    // ==========================================
+    function toggleAuthMode(isReg) {
+      document.getElementById('auth-login-box').classList.toggle('hidden', isReg);
+      document.getElementById('auth-register-box').classList.toggle('hidden', !isReg);
+    }
+
+    async function registerUser() {
+      const fullName = document.getElementById('reg-name').value.trim();
+      const username = document.getElementById('reg-username').value.trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+
+      if (!fullName || !username || !email || pass.length < 6) return alert('Please fill all fields properly (Password min 6 chars).');
+
+      const snap = await db.collection('users').where('username', '==', username).get();
+      if (!snap.empty) return alert('Username already taken! Choose another.');
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        await cred.user.sendEmailVerification();
+        await db.collection('users').doc(cred.user.uid).set({
+          uid: cred.user.uid,
+          fullName,
+          username,
+          email,
+          bio: 'Hey there! I am using InstaX.',
+          avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=0095f6&color=fff`,
+          isVerified: false,
+          isPrivate: false,
+          followersCount: 0,
+          followingCount: 0,
+          postsCount: 0,
+          savedPosts: [],
+          blockedUsers: [],
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        alert('Account created! Verification email sent.');
+      } catch (e) { alert(e.message); }
+    }
+
+    async function loginEmail() {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      try { await auth.signInWithEmailAndPassword(email, pass); }
+      catch (e) { alert(e.message); }
+    }
+
+    async function loginGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        const res = await auth.signInWithPopup(provider);
+        const docRef = db.collection('users').doc(res.user.uid);
+        const doc = await docRef.get();
+        if (!doc.exists) {
+          const uname = res.user.email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(100 + Math.random()*900);
+          await docRef.set({
+            uid: res.user.uid,
+            fullName: res.user.displayName || 'InstaX User',
+            username: uname,
+            email: res.user.email,
+            bio: '',
+            avatar: res.user.photoURL || 'https://via.placeholder.com/150',
+            isVerified: false,
+            isPrivate: false,
+            followersCount: 0,
+            followingCount: 0,
+            postsCount: 0,
+            savedPosts: [],
+            blockedUsers: [],
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+      } catch (e) { alert(e.message); }
+    }
+
+    function forgotPassword() {
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) return alert('Enter your email first.');
+      auth.sendPasswordResetEmail(email).then(() => alert('Password reset email sent!')).catch(e => alert(e.message));
+    }
+
+    function logoutUser() {
+      if (currentUser) rtdb.ref(`presence/${currentUser.uid}`).set({ online: false, lastSeen: Date.now() });
+      auth.signOut();
+    }
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        currentUser = user;
+        document.getElementById('auth-screen').classList.add('hidden');
+        
+        db.collection('users').doc(user.uid).onSnapshot(doc => {
+          if (doc.exists) {
+            currentUserData = doc.data();
+            usersCache[user.uid] = currentUserData;
+            updateVerificationUI();
+          }
+        });
+
+        const presRef = rtdb.ref(`presence/${user.uid}`);
+        presRef.set({ online: true, lastSeen: Date.now() });
+        presRef.onDisconnect().set({ online: false, lastSeen: Date.now() });
+
+        initAppStreams();
+      } else {
+        currentUser = null;
+        document.getElementById('auth-screen').classList.remove('hidden');
+      }
+    });
+
+    function initAppStreams() {
+      listenStories();
+      listenFeed();
+      listenReels();
+      listenNotifications();
+      listenChatList();
+    }
+
+    // ==========================================
+    // 3. STORIES SYSTEM
+    // ==========================================
+    function listenStories() {
+      const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+      db.collection('stories').where('timestamp', '>', cutoff).orderBy('timestamp', 'desc').onSnapshot(async snap => {
+        const bar = document.getElementById('stories-bar');
+        bar.innerHTML = `
+          <div class="story-item" onclick="openModal('create-modal'); document.getElementById('create-type').value='story';">
+            <div class="story-ring seen">
+              <img src="${currentUserData?.avatar || 'https://via.placeholder.com/100'}" />
+              <div class="add-story-icon">+</div>
+            </div>
+            <span class="story-name">Your Story</span>
+          </div>
+        `;
+        for (const doc of snap.docs) {
+          const st = { id: doc.id, ...doc.data() };
+          const u = await getUserProfile(st.uid);
+          const seen = (st.views || []).includes(currentUser.uid);
+          const div = document.createElement('div');
+          div.className = 'story-item';
+          div.innerHTML = `
+            <div class="story-ring ${seen ? 'seen' : ''}">
+              <img src="${u.avatar}" />
+            </div>
+            <span class="story-name">${u.username}</span>
+          `;
+          div.onclick = () => openStoryViewer(st, u);
+          bar.appendChild(div);
+        }
+      });
+    }
+
+    function openStoryViewer(story, user) {
+      currentStoryObj = story;
+      document.getElementById('story-viewer').classList.remove('hidden');
+      document.getElementById('sv-avatar').src = user.avatar;
+      document.getElementById('sv-username').innerHTML = `${user.username} ${renderBadge(user.isVerified)}`;
+      const mediaBox = document.getElementById('sv-media-container');
+      mediaBox.innerHTML = story.mediaType === 'video'
+        ? `<video src="${story.mediaUrl}" autoplay playsinline style="width:100%; max-height:80vh;"></video>`
+        : `<img src="${story.mediaUrl}" style="width:100%; max-height:80vh; object-fit:contain;" />`;
+      
+      db.collection('stories').doc(story.id).update({
+        views: firebase.firestore.FieldValue.arrayUnion(currentUser.uid)
+      });
+
+      const fill = document.getElementById('story-bar-fill');
+      fill.style.width = '0%';
+      setTimeout(() => fill.style.width = '100%', 50);
+    }
+
+    function closeStoryViewer() {
+      document.getElementById('story-viewer').classList.add('hidden');
+      document.getElementById('sv-media-container').innerHTML = '';
+    }
+
+    async function likeCurrentStory() {
+      if (!currentStoryObj) return;
+      await db.collection('stories').doc(currentStoryObj.id).update({
+        likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid)
+      });
+      sendNotification(currentStoryObj.uid, 'story_like', 'liked your story.');
+      alert('Liked story!');
+    }
+
+    async function replyCurrentStory() {
+      const txt = document.getElementById('story-reply-input').value.trim();
+      if (!txt || !currentStoryObj) return;
+      await startChatWith(currentStoryObj.uid, `Replied to story: ${txt}`);
+      document.getElementById('story-reply-input').value = '';
+      closeStoryViewer();
+    }
+
+    // ==========================================
+    // 4. HOME FEED, POSTS, LIKES & COMMENTS
+    // ==========================================
+    function listenFeed() {
+      db.collection('posts').orderBy('createdAt', 'desc').limit(30).onSnapshot(async snap => {
+        const container = document.getElementById('feed-container');
+        container.innerHTML = '';
+        for (const doc of snap.docs) {
+          const post = { id: doc.id, ...doc.data() };
+          if (post.isDeleted) continue;
+          const userDoc = await db.collection('users').doc(post.uid).get();
+          const u = userDoc.exists ? userDoc.data() : { username: 'user', avatar: '', isVerified: false };
+          usersCache[post.uid] = u;
+
+          const isLiked = (post.likes || []).includes(currentUser.uid);
+          const isSaved = (currentUserData?.savedPosts || []).includes(post.id);
+          const captionFormatted = (post.caption || '').replace(/(#\w+)/g, '<span class="hashtag">$1</span>');
+
+          const card = document.createElement('div');
+          card.className = 'post-card';
+          card.innerHTML = `
+            <div class="post-header">
+              <div class="flex items-center gap-2" style="cursor:pointer;" onclick="viewUserProfile('${post.uid}')">
+                <img src="${u.avatar}" class="avatar-sm" />
+                <strong style="font-size:14px;" class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong>
+              </div>
+              <i class="fa-solid fa-ellipsis" style="cursor:pointer;" onclick="postOptions('${post.id}', '${post.uid}')"></i>
+            </div>
+            ${post.mediaType === 'video'
+              ? `<video src="${post.mediaUrl}" class="post-media" controls playsinline></video>`
+              : `<img src="${post.mediaUrl}" class="post-media" ondblclick="toggleLikePost('${post.id}', '${post.uid}')" />`}
+            <div class="post-actions">
+              <div>
+                <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart" onclick="toggleLikePost('${post.id}', '${post.uid}')"></i>
+                <i class="fa-regular fa-comment" onclick="openComments('${post.id}')"></i>
+                <i class="fa-regular fa-paper-plane" onclick="sharePost('${post.id}')"></i>
+              </div>
+              <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark" onclick="toggleSavePost('${post.id}')"></i>
+            </div>
+            <div class="post-info">
+              <strong>${(post.likes || []).length} likes</strong>
+              <p style="margin-top:4px;"><strong>${u.username}</strong> ${captionFormatted}</p>
+              <p style="color:var(--text-muted); font-size:12px; margin-top:4px; cursor:pointer;" onclick="openComments('${post.id}')">View all ${post.commentsCount || 0} comments</p>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    async function toggleLikePost(postId, ownerUid) {
+      const ref = db.collection('posts').doc(postId);
+      const doc = await ref.get();
+      const likes = doc.data().likes || [];
+      if (likes.includes(currentUser.uid)) {
+        await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) });
+      } else {
+        await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
+        if (ownerUid !== currentUser.uid) sendNotification(ownerUid, 'like', 'liked your post.', postId);
+      }
+    }
+
+    async function toggleSavePost(postId) {
+      const ref = db.collection('users').doc(currentUser.uid);
+      const saved = currentUserData.savedPosts || [];
+      if (saved.includes(postId)) {
+        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
+      } else {
+        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
+      }
+    }
+
+    async function postOptions(postId, ownerUid) {
+      if (ownerUid === currentUser.uid) {
+        if (confirm('Move this post to Recently Deleted?')) {
+          await db.collection('posts').doc(postId).update({ isDeleted: true });
+          await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(-1) });
+        }
+      } else {
+        const reason = prompt('Report this post? Enter reason:');
+        if (reason) {
+          await db.collection('reports').add({
+            postId, reportedBy: currentUser.uid, reason, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          alert('Report submitted.');
+        }
+      }
+    }
+
+    function openComments(postId) {
+      activePostId = postId;
+      openModal('comments-modal');
+      db.collection('comments').where('postId', '==', postId).orderBy('createdAt', 'asc').onSnapshot(async snap => {
+        const list = document.getElementById('comments-list');
+        list.innerHTML = '';
+        for (const doc of snap.docs) {
+          const c = doc.data();
+          const u = await getUserProfile(c.uid);
+          list.innerHTML += `
+            <div style="margin-bottom:10px; font-size:13px;">
+              <strong class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong>
+              <p style="color:var(--text);">${c.text}</p>
+            </div>
+          `;
+        }
+      });
+    }
+
+    async function submitComment() {
+      const text = document.getElementById('comment-input').value.trim();
+      if (!text || !activePostId) return;
+      document.getElementById('comment-input').value = '';
+      await db.collection('comments').add({
+        postId: activePostId,
+        uid: currentUser.uid,
+        text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      const postDoc = await db.collection('posts').doc(activePostId).get();
+      await db.collection('posts').doc(activePostId).update({ commentsCount: firebase.firestore.FieldValue.increment(1) });
+      if (postDoc.data().uid !== currentUser.uid) {
+        sendNotification(postDoc.data().uid, 'comment', `commented: "${text}"`, activePostId);
+      }
+    }
+
+    // ==========================================
+    // 5. UPLOAD POST / REEL / STORY (CLOUDINARY)
+    // ==========================================
+    async function publishContent() {
+      const type = document.getElementById('create-type').value;
+      const files = document.getElementById('create-file').files;
+      const caption = document.getElementById('create-caption').value.trim();
+      if (!files.length) return alert('Select an image or video first.');
+
+      const btn = document.getElementById('publish-btn');
+      btn.disabled = true; btn.innerText = 'Uploading to Cloud...';
+
+      try {
+        const file = files[0];
+        const isVideo = file.type.startsWith('video');
+        const mediaUrl = await uploadToCloudinary(file);
+        const hashtags = (caption.match(/#\w+/g) || []).map(t => t.toLowerCase());
+
+        if (type === 'story') {
+          await db.collection('stories').add({
+            uid: currentUser.uid,
+            mediaUrl,
+            mediaType: isVideo ? 'video' : 'image',
+            timestamp: Date.now(),
+            views: [],
+            likes: []
+          });
+        } else if (type === 'reel') {
+          await db.collection('reels').add({
+            uid: currentUser.uid,
+            videoUrl: mediaUrl,
+            caption,
+            hashtags,
+            likes: [],
+            viewsCount: 0,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        } else {
+          await db.collection('posts').add({
+            uid: currentUser.uid,
+            mediaUrl,
+            mediaType: isVideo ? 'video' : 'image',
+            caption,
+            hashtags,
+            likes: [],
+            commentsCount: 0,
+            isDeleted: false,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await db.collection('users').doc(currentUser.uid).update({
+            postsCount: firebase.firestore.FieldValue.increment(1)
+          });
+        }
+
+        closeModal('create-modal');
+        document.getElementById('create-caption').value = '';
+        document.getElementById('create-file').value = '';
+      } catch (e) { alert('Upload failed: ' + e.message); }
+      btn.disabled = false; btn.innerText = 'Share';
+    }
+
+    // ==========================================
+    // 6. REELS VIEW
+    // ==========================================
+    function listenReels() {
+      db.collection('reels').orderBy('createdAt', 'desc').onSnapshot(async snap => {
+        const box = document.getElementById('view-reels');
+        box.innerHTML = '';
+        for (const doc of snap.docs) {
+          const r = { id: doc.id, ...doc.data() };
+          const u = await getUserProfile(r.uid);
+          const liked = (r.likes || []).includes(currentUser.uid);
+          box.innerHTML += `
+            <div class="reel-item">
+              <video src="${r.videoUrl}" loop onclick="this.paused ? this.play() : this.pause()"></video>
+              <div class="reel-overlay">
+                <div class="flex items-center gap-2" style="margin-bottom:8px;" onclick="viewUserProfile('${r.uid}')">
+                  <img src="${u.avatar}" class="avatar-sm" />
+                  <strong class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong>
+                </div>
+                <p style="font-size:13px;">${r.caption || ''}</p>
+              </div>
+              <div class="reel-sidebar">
+                <div onclick="toggleLikeReel('${r.id}')"><i class="${liked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i><span>${(r.likes||[]).length}</span></div>
+                <div onclick="sharePost('${r.id}')"><i class="fa-regular fa-paper-plane"></i><span>Share</span></div>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
+    async function toggleLikeReel(reelId) {
+      const ref = db.collection('reels').doc(reelId);
+      const doc = await ref.get();
+      const likes = doc.data().likes || [];
+      if (likes.includes(currentUser.uid)) await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) });
+      else await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
+    }
+
+    // ==========================================
+    // 7. SEARCH & EXPLORE
+    // ==========================================
+    async function loadExplore() {
+      const snap = await db.collection('posts').orderBy('createdAt', 'desc').limit(24).get();
+      const grid = document.getElementById('explore-grid');
+      const tagsBox = document.getElementById('trending-tags');
+      grid.innerHTML = '';
+      let tagSet = new Set(['#instax', '#trending', '#viral']);
+
+      snap.forEach(doc => {
+        const p = doc.data();
+        if (p.isDeleted) return;
+        (p.hashtags || []).forEach(t => tagSet.add(t));
+        grid.innerHTML += `
+          <div class="grid-item">
+            ${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}
+          </div>
+        `;
+      });
+
+      tagsBox.innerHTML = '';
+      tagSet.forEach(t => {
+        tagsBox.innerHTML += `<span style="background:var(--surface-2); padding:5px 10px; border-radius:14px; font-size:12px; color:var(--primary);">${t}</span>`;
+      });
+    }
+
+    async function handleSearch(q) {
+      const resBox = document.getElementById('search-results');
+      q = q.trim().toLowerCase();
+      if (!q) { resBox.innerHTML = ''; return; }
+
+      const snap = await db.collection('users').where('username', '>=', q).where('username', '<=', q + '\uf8ff').limit(10).get();
+      resBox.innerHTML = '';
+      snap.forEach(doc => {
+        const u = doc.data();
+        resBox.innerHTML += `
+          <div class="flex items-center justify-between" style="padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="viewUserProfile('${u.uid}')">
+            <div class="flex items-center gap-2">
+              <img src="${u.avatar}" class="avatar-sm" />
+              <div>
+                <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // ==========================================
+    // 8. PROFILE, FOLLOW & BLUE TICK VERIFICATION
+    // ==========================================
+    function openMyProfile() {
+      switchTab('profile');
+      viewUserProfile(currentUser.uid);
+    }
+
+    async function viewUserProfile(uid) {
+      switchTab('profile');
+      const doc = await db.collection('users').doc(uid).get();
+      if (!doc.exists) return;
+      const u = doc.data();
+
+      document.getElementById('prof-username-top').innerHTML = `${u.username} ${renderBadge(u.isVerified)}`;
+      document.getElementById('prof-avatar').src = u.avatar;
+      document.getElementById('prof-fullname').innerText = u.fullName;
+      document.getElementById('prof-bio').innerText = u.bio || '';
+      document.getElementById('stat-posts').innerText = u.postsCount || 0;
+      document.getElementById('stat-followers').innerText = u.followersCount || 0;
+      document.getElementById('stat-following').innerText = u.followingCount || 0;
+
+      const actions = document.getElementById('prof-action-buttons');
+      if (uid === currentUser.uid) {
+        document.getElementById('edit-fullname').value = u.fullName;
+        document.getElementById('edit-username').value = u.username;
+        document.getElementById('edit-bio').value = u.bio || '';
+        document.getElementById('edit-private').checked = !!u.isPrivate;
+
+        actions.innerHTML = `
+          <button class="btn btn-secondary" style="flex:1;" onclick="openModal('settings-modal')">Edit Profile</button>
+          <button class="btn btn-secondary" style="flex:1;" onclick="openQRModal()">Share Profile</button>
+        `;
+      } else {
+        const followDoc = await db.collection('followers').doc(`${uid}_${currentUser.uid}`).get();
+        const isFollowing = followDoc.exists;
+        actions.innerHTML = `
+          <button class="btn ${isFollowing ? 'btn-secondary' : ''}" style="flex:1;" onclick="toggleFollow('${uid}')">${isFollowing ? 'Following' : 'Follow'}</button>
+          <button class="btn btn-secondary" style="flex:1;" onclick="startChatWith('${uid}')">Message</button>
+        `;
+      }
+
+      loadProfileGrid('posts', uid);
+    }
+
+    async function toggleFollow(targetUid) {
+      const followId = `${targetUid}_${currentUser.uid}`;
+      const ref = db.collection('followers').doc(followId);
+      const doc = await ref.get();
+
+      if (doc.exists) {
+        await ref.delete();
+        await db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) });
+        await db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) });
+      } else {
+        await ref.set({ followerId: currentUser.uid, followingId: targetUid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        await db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(1) });
+        await db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(1) });
+        sendNotification(targetUid, 'follow', 'started following you.');
+      }
+      viewUserProfile(targetUid);
+    }
+
+    async function loadProfileGrid(tab, uid = currentUser.uid) {
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = '';
+      if (tab === 'posts') {
+        const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        snap.forEach(doc => {
+          const p = doc.data();
+          if (p.isDeleted) return;
+          grid.innerHTML += `<div class="grid-item">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+        });
+      } else if (tab === 'saved' && uid === currentUser.uid) {
+        for (const pid of (currentUserData.savedPosts || [])) {
+          const pDoc = await db.collection('posts').doc(pid).get();
+          if (pDoc.exists) {
+            const p = pDoc.data();
+            grid.innerHTML += `<div class="grid-item"><img src="${p.mediaUrl}" /></div>`;
+          }
+        }
+      }
+    }
+
+    async function saveProfileChanges() {
+      const btn = document.getElementById('save-prof-btn');
+      btn.disabled = true; btn.innerText = 'Saving...';
+      try {
+        const fullName = document.getElementById('edit-fullname').value.trim();
+        const username = document.getElementById('edit-username').value.trim().toLowerCase().replace(/[^a-z0-9._]/g, '');
+        const bio = document.getElementById('edit-bio').value.trim();
+        const isPrivate = document.getElementById('edit-private').checked;
+        const file = document.getElementById('edit-avatar-file').files[0];
+
+        let updates = { fullName, username, bio, isPrivate };
+        if (file) {
+          updates.avatar = await uploadToCloudinary(file);
+        }
+        await db.collection('users').doc(currentUser.uid).update(updates);
+        closeModal('settings-modal');
+        openMyProfile();
+      } catch (e) { alert('Save failed: ' + e.message); }
+      btn.disabled = false; btn.innerText = 'Save Profile';
+    }
+
+    function updateVerificationUI() {
+      if (!currentUserData) return;
+      const box = document.getElementById('verification-status-box');
+      const form = document.getElementById('verification-form');
+
+      if (currentUserData.isVerified) {
+        box.innerHTML = `<span style="color:#2ecc71; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Your account is Verified with Blue Tick!</span>`;
+        form.classList.add('hidden');
+      } else {
+        box.innerHTML = `Status: <strong>Not Verified</strong>. Submit details below for Admin review.`;
+        form.classList.remove('hidden');
+      }
+
+      db.collection('verification_requests').where('uid', '==', currentUser.uid).onSnapshot(snap => {
+        const hist = document.getElementById('verification-history');
+        hist.innerHTML = '';
+        snap.forEach(doc => {
+          const r = doc.data();
+          hist.innerHTML += `<div>Request (${r.category}): <strong>${r.status.toUpperCase()}</strong></div>`;
+          if (r.status === 'pending' && !currentUserData.isVerified) {
+            box.innerHTML = `Status: <strong style="color:#f39c12;">PENDING ADMIN APPROVAL</strong>`;
+            form.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    async function submitVerificationRequest() {
+      if (currentUserData.isVerified) return;
+      const fullName = document.getElementById('ver-fullname').value.trim();
+      const category = document.getElementById('ver-category').value;
+      const link = document.getElementById('ver-link').value.trim();
+      if (!fullName || !link) return alert('Enter legal name and reference link.');
+
+      await db.collection('verification_requests').add({
+        uid: currentUser.uid,
+        username: currentUserData.username,
+        fullName,
+        category,
+        link,
+        status: 'pending',
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      alert('Verification request submitted! Blue tick will appear automatically once approved by Admin.');
+    }
+
+    // ==========================================
+    // 9. REAL-TIME CHAT SYSTEM
+    // ==========================================
+    function listenChatList() {
+      db.collection('chats').where('participants', 'array-contains', currentUser.uid).onSnapshot(async snap => {
+        const list = document.getElementById('chat-list');
+        list.innerHTML = '';
+        for (const doc of snap.docs) {
+          const chat = { id: doc.id, ...doc.data() };
+          const peerId = chat.participants.find(id => id !== currentUser.uid);
+          const peer = await getUserProfile(peerId);
+
+          list.innerHTML += `
+            <div class="chat-list-item" onclick="openChatRoom('${chat.id}', '${peerId}')">
+              <img src="${peer.avatar}" class="avatar-sm" style="width:48px; height:48px;" />
+              <div style="flex:1;">
+                <div class="flex items-center justify-between">
+                  <strong class="flex items-center">${peer.username} ${renderBadge(peer.isVerified)}</strong>
+                  <span style="font-size:11px; color:var(--text-muted);">${chat.lastMessageTime || ''}</span>
+                </div>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">${chat.lastMessage || 'Start chatting...'}</p>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
+    async function startChatWith(peerUid, initialMsg = null) {
+      const chatId = [currentUser.uid, peerUid].sort().join('_');
+      const chatRef = db.collection('chats').doc(chatId);
+      const doc = await chatRef.get();
+      if (!doc.exists) {
+        await chatRef.set({
+          participants: [currentUser.uid, peerUid],
+          lastMessage: '',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      openChatRoom(chatId, peerUid);
+      if (initialMsg) {
+        document.getElementById('chat-msg-input').value = initialMsg;
+        sendTextMessage();
+      }
+    }
+
+    async function openChatRoom(chatId, peerUid) {
+      activeChatId = chatId;
+      activeChatPeer = await getUserProfile(peerUid);
+      document.getElementById('chat-room').classList.remove('hidden');
+      document.getElementById('chat-peer-avatar').src = activeChatPeer.avatar;
+      document.getElementById('chat-peer-name').innerHTML = `${activeChatPeer.username} ${renderBadge(activeChatPeer.isVerified)}`;
+
+      rtdb.ref(`presence/${peerUid}`).on('value', snap => {
+        const val = snap.val();
+        const st = document.getElementById('chat-peer-status');
+        if (val?.online) st.innerHTML = `<span class="online-dot"></span> Active now`;
+        else if (val?.lastSeen) st.innerText = `Last seen ${new Date(val.lastSeen).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
+      });
+
+      rtdb.ref(`typing/${chatId}/${peerUid}`).on('value', snap => {
+        document.getElementById('typing-indicator').classList.toggle('hidden', !snap.val());
+      });
+
+      db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp', 'asc').onSnapshot(snap => {
+        const box = document.getElementById('chat-messages');
+        box.innerHTML = '';
+        snap.forEach(doc => {
+          const m = { id: doc.id, ...doc.data() };
+          const isMe = m.senderId === currentUser.uid;
+          if (!isMe && !m.seen) doc.ref.update({ seen: true });
+
+          let contentHtml = m.text || '';
+          if (m.mediaType === 'image') contentHtml = `<img src="${m.mediaUrl}" style="max-width:200px; border-radius:10px;" />`;
+          if (m.mediaType === 'video') contentHtml = `<video src="${m.mediaUrl}" controls style="max-width:200px; border-radius:10px;"></video>`;
+          if (m.mediaType === 'audio') contentHtml = `<audio src="${m.mediaUrl}" controls style="width:190px;"></audio>`;
+
+          box.innerHTML += `
+            <div class="msg-bubble ${isMe ? 'msg-me' : 'msg-them'}" onclick="setReply('${m.text || 'Media'}')">
+              ${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}
+              <div>${contentHtml}</div>
+              <div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div>
+            </div>
+          `;
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function closeChatRoom() {
+      document.getElementById('chat-room').classList.add('hidden');
+      activeChatId = null;
+    }
+
+    function sendTypingSignal() {
+      if (!activeChatId) return;
+      rtdb.ref(`typing/${activeChatId}/${currentUser.uid}`).set(true);
+      clearTimeout(window.typingTimer);
+      window.typingTimer = setTimeout(() => {
+        rtdb.ref(`typing/${activeChatId}/${currentUser.uid}`).set(false);
+      }, 1500);
+    }
+
+    async function sendTextMessage() {
+      const input = document.getElementById('chat-msg-input');
+      const text = input.value.trim();
+      if (!text || !activeChatId) return;
+      input.value = '';
+
+      await db.collection('chats').doc(activeChatId).collection('messages').add({
+        senderId: currentUser.uid,
+        text,
+        replyTo: replyToMsg,
+        seen: false,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await db.collection('chats').doc(activeChatId).update({
+        lastMessage: text,
+        lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      cancelReply();
+    }
+
+    async function sendChatMedia(input) {
+      const file = input.files[0];
+      if (!file || !activeChatId) return;
+      const isVideo = file.type.startsWith('video');
+      try {
+        const mediaUrl = await uploadToCloudinary(file);
+        await db.collection('chats').doc(activeChatId).collection('messages').add({
+          senderId: currentUser.uid,
+          mediaUrl,
+          mediaType: isVideo ? 'video' : 'image',
+          seen: false,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e) { alert('Media send failed: ' + e.message); }
+    }
+
+    async function toggleVoiceRecord() {
+      const btn = document.getElementById('voice-btn');
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = async () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const file = new File([blob], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+          const mediaUrl = await uploadToCloudinary(file);
+          await db.collection('chats').doc(activeChatId).collection('messages').add({
+            senderId: currentUser.uid, mediaUrl, mediaType: 'audio', seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        };
+        mediaRecorder.start();
+        btn.style.color = 'var(--danger)';
+      } else {
+        mediaRecorder.stop();
+        btn.style.color = '';
+      }
+    }
+
+    function setReply(txt) {
+      replyToMsg = txt;
+      document.getElementById('reply-preview').classList.remove('hidden');
+      document.getElementById('reply-text').innerText = `Replying to: ${txt}`;
+    }
+
+    function cancelReply() {
+      replyToMsg = null;
+      document.getElementById('reply-preview').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 10. NOTIFICATIONS & EXTRA UTILITIES
+    // ==========================================
+    async function sendNotification(toUid, type, text, refId = '') {
+      if (toUid === currentUser.uid) return;
+      await db.collection('notifications').add({
+        toUid, fromUid: currentUser.uid, type, text, refId, read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    function listenNotifications() {
+      db.collection('notifications').where('toUid', '==', currentUser.uid).orderBy('createdAt', 'desc').limit(30).onSnapshot(async snap => {
+        const list = document.getElementById('notifications-list');
+        const badge = document.getElementById('notif-badge');
+        let unread = 0;
+        list.innerHTML = '';
+
+        for (const doc of snap.docs) {
+          const n = doc.data();
+          if (!n.read) unread++;
+          const u = await getUserProfile(n.fromUid);
+          list.innerHTML += `
+            <div class="flex items-center gap-2" style="padding:10px 0; border-bottom:1px solid var(--border);">
+              <img src="${u.avatar}" class="avatar-sm" />
+              <div style="font-size:13px;">
+                <strong class="inline-flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong> ${n.text}
+              </div>
+            </div>
+          `;
+        }
+        badge.innerText = unread;
+        badge.classList.toggle('hidden', unread === 0);
+      });
+    }
+
+    function switchTab(tab) {
+      ['home', 'explore', 'reels', 'notifications', 'chats', 'profile'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      ['home', 'explore', 'reels', 'profile'].forEach(n => {
+        document.getElementById(`nav-${n}`)?.classList.remove('active');
+      });
+      document.getElementById(`nav-${tab}`)?.classList.add('active');
+
+      if (tab === 'explore') loadExplore();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function openQRModal() {
+      openModal('qr-modal');
+      const url = `${window.location.origin}?user=${currentUserData.username}`;
+      document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+      document.getElementById('qr-username').innerText = `@${currentUserData.username}`;
+    }
+
+    function shareProfileLink() {
+      const url = `${window.location.origin}?user=${currentUserData.username}`;
+      if (navigator.share) navigator.share({ title: 'InstaX Profile', url });
+      else { navigator.clipboard.writeText(url); alert('Profile link copied!'); }
+    }
+
+    function sharePost(postId) {
+      const url = `${window.location.origin}?post=${postId}`;
+      if (navigator.share) navigator.share({ title: 'InstaX Post', url });
+      else { navigator.clipboard.writeText(url); alert('Post link copied!'); }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  </script>
+</body>
+</html>

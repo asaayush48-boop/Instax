@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaX – Master Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-2: #1c1c21;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --primary: #0095f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    [data-theme="light"] {
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #e4e4e7;
+      --border: #d4d4d8;
+      --text: #09090b;
+      --text-muted: #52525b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .badge-active { background: rgba(16,185,129,0.15); color: var(--success); }
+    .badge-suspended { background: rgba(245,158,11,0.15); color: var(--warning); }
+    .badge-banned { background: rgba(239,68,68,0.15); color: var(--danger); }
+    .badge-pending { background: rgba(0,149,246,0.15); color: var(--primary); }
+    .blue-tick { color: var(--primary); margin-left: 4px; }
+
+    .btn { background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-success { background: var(--success); }
+    .btn-warning { background: var(--warning); color: #000; }
+    .btn-danger { background: var(--danger); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
+
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; outline: none; margin-bottom: 10px; }
+
+    /* Auth Lock Screen */
+    #admin-login-screen { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 400px; text-align: center; }
+
+    /* Sidebar */
+    aside.sidebar { width: 250px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; overflow-y: auto; transition: 0.3s; z-index: 200; }
+    .sidebar-header { padding: 20px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-item { padding: 12px 20px; display: flex; align-items: center; gap: 12px; color: var(--text-muted); cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    .nav-item:hover, .nav-item.active { background: var(--surface-2); color: var(--primary); border-right: 3px solid var(--primary); }
+
+    /* Main Content */
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    header.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .content-area { padding: 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-card span { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px; }
+    .stat-card strong { font-size: 26px; font-weight: 700; }
+
+    /* Tables & Cards */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--text-muted); font-weight: 600; background: var(--surface-2); }
+    .avatar-xs { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+
+    /* Media Grid */
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .media-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .media-card img, .media-card video { width: 100%; height: 200px; object-fit: cover; background: #000; }
+    .media-card-body { padding: 12px; font-size: 13px; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; }
+
+    @media (max-width: 768px) {
+      aside.sidebar { position: fixed; left: -260px; }
+      aside.sidebar.open { left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="admin-login-screen">
+    <div class="login-card">
+      <i class="fa-solid fa-shield-halved" style="font-size: 42px; color: var(--primary); margin-bottom: 14px;"></i>
+      <h2 style="margin-bottom: 6px;">InstaX Admin Control</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Restricted access. Authorized Admin Gmail only.</p>
+      
+      <button class="btn" style="width: 100%; justify-content: center; padding: 12px; margin-bottom: 14px;" onclick="adminGoogleLogin()">
+        <i class="fa-brands fa-google"></i> Sign in with Admin Google
+      </button>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-top: 6px;">
+        <input type="email" id="admin-email" placeholder="Admin Gmail" />
+        <input type="password" id="admin-pass" placeholder="Firebase Auth Password" />
+        <button class="btn btn-secondary" style="width: 100%; justify-content: center;" onclick="adminEmailLogin()">Login with Email</button>
+      </div>
+      <p id="login-error" style="color: var(--danger); font-size: 12px; margin-top: 12px;"></p>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span><i class="fa-solid fa-bolt" style="color:var(--primary)"></i> InstaX Admin</span>
+      <i class="fa-solid fa-xmark" style="cursor:pointer; display:none;" id="close-sidebar-btn" onclick="toggleSidebar()"></i>
+    </div>
+    <div class="nav-item active" onclick="switchSection('dashboard', this)"><i class="fa-solid fa-chart-pie"></i> Dashboard</div>
+    <div class="nav-item" onclick="switchSection('users', this)"><i class="fa-solid fa-users"></i> User Management</div>
+    <div class="nav-item" onclick="switchSection('bluetick', this)"><i class="fa-solid fa-circle-check"></i> Blue Tick Control</div>
+    <div class="nav-item" onclick="switchSection('posts', this)"><i class="fa-solid fa-image"></i> Posts Management</div>
+    <div class="nav-item" onclick="switchSection('reels', this)"><i class="fa-solid fa-clapperboard"></i> Reels Management</div>
+    <div class="nav-item" onclick="switchSection('stories', this)"><i class="fa-solid fa-circle-notch"></i> Stories Management</div>
+    <div class="nav-item" onclick="switchSection('comments', this)"><i class="fa-solid fa-comments"></i> Comments</div>
+    <div class="nav-item" onclick="switchSection('reports', this)"><i class="fa-solid fa-flag"></i> Reports & Safety</div>
+    <div class="nav-item" onclick="switchSection('notifications', this)"><i class="fa-solid fa-bell"></i> Notifications</div>
+    <div class="nav-item" onclick="switchSection('settings', this)"><i class="fa-solid fa-gear"></i> Settings & Logs</div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-bars" style="font-size: 20px; cursor: pointer;" onclick="toggleSidebar()"></i>
+        <strong id="page-title">Dashboard Overview</strong>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="admin-badge" style="font-size: 12px; color: var(--success);"><i class="fa-solid fa-lock"></i> Verified Admin</span>
+        <button class="btn btn-secondary btn-sm" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- 1. DASHBOARD SECTION -->
+      <section id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Registered Users</span><strong id="st-total-users">0</strong></div>
+          <div class="stat-card"><span>Active Users</span><strong id="st-active-users" style="color:var(--success)">0</strong></div>
+          <div class="stat-card"><span>Online Now (Live)</span><strong id="st-online-users" style="color:var(--primary)">0</strong></div>
+          <div class="stat-card"><span>Verified (Blue Tick)</span><strong id="st-verified-users" style="color:var(--primary)">0</strong></div>
+          <div class="stat-card"><span>Pending Verification</span><strong id="st-pending-ver" style="color:var(--warning)">0</strong></div>
+          <div class="stat-card"><span>Suspended Users</span><strong id="st-suspended-users" style="color:var(--warning)">0</strong></div>
+          <div class="stat-card"><span>Banned Users</span><strong id="st-banned-users" style="color:var(--danger)">0</strong></div>
+          <div class="stat-card"><span>Total Posts</span><strong id="st-total-posts">0</strong></div>
+          <div class="stat-card"><span>Total Reels</span><strong id="st-total-reels">0</strong></div>
+          <div class="stat-card"><span>Active Stories (24h)</span><strong id="st-total-stories">0</strong></div>
+          <div class="stat-card"><span>Total Chats / Threads</span><strong id="st-total-chats">0</strong></div>
+          <div class="stat-card"><span>Open Reports</span><strong id="st-open-reports" style="color:var(--danger)">0</strong></div>
+        </div>
+      </section>
+
+      <!-- 2. USER MANAGEMENT SECTION -->
+      <section id="sec-users" class="hidden">
+        <div class="panel-box">
+          <div class="flex justify-between items-center gap-2" style="margin-bottom: 14px; flex-wrap: wrap;">
+            <input type="text" id="user-search" placeholder="Search by Gmail, Username, or User ID..." style="max-width: 360px; margin:0;" oninput="renderUsersTable()" />
+            <select id="user-filter" style="max-width: 180px; margin:0;" onchange="renderUsersTable()">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="verified">Blue Tick Verified</option>
+              <option value="suspended">Suspended</option>
+              <option value="banned">Banned</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Gmail & UID</th>
+                <th>Stats (P/F/F)</th>
+                <th>Blue Tick</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. BLUE TICK MANAGEMENT SECTION -->
+      <section id="sec-bluetick" class="hidden">
+        <div class="panel-box">
+          <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-clock"></i> Pending Verification Requests</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Legal Name</th>
+                <th>Category</th>
+                <th>Reference Link</th>
+                <th>Status</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="ver-requests-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-circle-check" style="color:var(--primary)"></i> Verification History & Verified Users</h3>
+          <div id="verified-users-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. POSTS MANAGEMENT SECTION -->
+      <section id="sec-posts" class="hidden">
+        <input type="text" id="post-search" placeholder="Search posts by caption or User ID..." oninput="renderPostsGrid()" />
+        <div class="media-grid" id="admin-posts-grid"></div>
+      </section>
+
+      <!-- 5. REELS MANAGEMENT SECTION -->
+      <section id="sec-reels" class="hidden">
+        <input type="text" id="reel-search" placeholder="Search reels by caption or User ID..." oninput="renderReelsGrid()" />
+        <div class="media-grid" id="admin-reels-grid"></div>
+      </section>
+
+      <!-- 6. STORIES MANAGEMENT SECTION -->
+      <section id="sec-stories" class="hidden">
+        <div class="media-grid" id="admin-stories-grid"></div>
+      </section>
+
+      <!-- 7. COMMENTS MANAGEMENT SECTION -->
+      <section id="sec-comments" class="hidden">
+        <div class="panel-box">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Comment</th>
+                <th>Post ID</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-comments-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. REPORTS & CHAT SAFETY SECTION -->
+      <section id="sec-reports" class="hidden">
+        <div class="panel-box">
+          <h3 style="margin-bottom: 12px;">User, Content & Chat Abuse Reports</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Target ID</th>
+                <th>Reported By</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-reports-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. NOTIFICATIONS MANAGEMENT SECTION -->
+      <section id="sec-notifications" class="hidden">
+        <div class="panel-box" style="max-width: 600px;">
+          <h3 style="margin-bottom: 14px;">Send Official Notification / Announcement</h3>
+          <select id="notif-target-type" onchange="document.getElementById('notif-target-uid').classList.toggle('hidden', this.value === 'all')">
+            <option value="single">Single User (Enter UID)</option>
+            <option value="all">Broadcast Announcement to ALL Users</option>
+          </select>
+          <input type="text" id="notif-target-uid" placeholder="Target User UID" />
+          <select id="notif-category">
+            <option value="announcement">Platform Announcement</option>
+            <option value="warning">Account Policy Warning</option>
+            <option value="verification">Verification Update</option>
+          </select>
+          <textarea id="notif-message" rows="3" placeholder="Write notification message..."></textarea>
+          <button class="btn" onclick="sendAdminNotification()"><i class="fa-solid fa-paper-plane"></i> Send Notification</button>
+        </div>
+      </section>
+
+      <!-- 10. SETTINGS & ADMIN ACTIVITY LOGS -->
+      <section id="sec-settings" class="hidden">
+        <div class="panel-box">
+          <h3 style="margin-bottom: 12px;">Platform Controls</h3>
+          <label class="flex items-center gap-2" style="margin-bottom: 10px; font-size: 14px;">
+            <input type="checkbox" id="set-registrations" style="width:auto; margin:0;" checked /> Allow New User Registrations
+          </label>
+          <label class="flex items-center gap-2" style="margin-bottom: 14px; font-size: 14px;">
+            <input type="checkbox" id="set-verifications" style="width:auto; margin:0;" checked /> Allow Blue Tick Applications
+          </label>
+          <button class="btn" onclick="savePlatformSettings()">Save Platform Settings</button>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin-bottom: 12px;">Immutable Admin Activity Logs</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Admin</th>
+                <th>Action</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody id="admin-logs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- USER DETAIL MODAL -->
+  <div id="user-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom: 14px;">
+        <h3>User Full Inspector</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('user-modal')"></i>
+      </div>
+      <div id="user-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- REPORTED CHAT SAFETY MODAL -->
+  <div id="chat-safety-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="flex justify-between items-center" style="margin-bottom: 14px;">
+        <h3>Reported Chat Evidence Review</h3>
+        <i class="fa-solid fa-xmark" style="cursor:pointer;" onclick="closeModal('chat-safety-modal')"></i>
+      </div>
+      <p style="font-size: 12px; color: var(--warning); margin-bottom: 10px;"><i class="fa-solid fa-triangle-exclamation"></i> Access logged for safety & abuse compliance.</p>
+      <div id="reported-chat-messages" style="background: var(--bg); padding: 12px; border-radius: 8px; max-height: 300px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <script>
+    // ==========================================
+    // 1. LIVE FIREBASE CONFIG (INSTAX-56BBC)
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnfiYiBGyGOKc7Hxka65c8tOWrW-QVsjc",
+      authDomain: "instax-56bbc.firebaseapp.com",
+      databaseURL: "https://instax-56bbc-default-rtdb.firebaseio.com",
+      projectId: "instax-56bbc",
+      storageBucket: "instax-56bbc.firebasestorage.app",
+      messagingSenderId: "496654920578",
+      appId: "1:496654920578:web:0841489f49dde13b1f3d9b",
+      measurementId: "G-3GW54JVQ7P"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const rtdb = firebase.database();
+
+    const AUTHORIZED_ADMIN_EMAIL = "asaayush48@gmail.com";
+    let adminUser = null;
+    let allUsers = [];
+    let allPosts = [];
+    let allReels = [];
+
+    // ==========================================
+    // 2. SECURE ADMIN AUTHENTICATION
+    // ==========================================
+    async function adminGoogleLogin() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await auth.signInWithPopup(provider);
+      } catch (e) {
+        document.getElementById('login-error').innerText = e.message;
+      }
+    }
+
+    async function adminEmailLogin() {
+      const email = document.getElementById('admin-email').value.trim();
+      const pass = document.getElementById('admin-pass').value;
+      try {
+        await auth.signInWithEmailAndPassword(email, pass);
+      } catch (e) {
+        document.getElementById('login-error').innerText = e.message;
+      }
+    }
+
+    function adminLogout() {
+      auth.signOut();
+    }
+
+    auth.onAuthStateChanged(async user => {
+      if (user) {
+        // Verify Gmail matches authorized admin AND verify server-side Firestore admin authorization
+        if (user.email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
+          document.getElementById('login-error').innerText = "ACCESS DENIED: Unauthorized Gmail account.";
+          await auth.signOut();
+          return;
+        }
+
+        // Register/Verify Admin record in Firestore `admin` collection (Protected by Security Rules)
+        try {
+          await db.collection('admin').doc(user.uid).set({
+            uid: user.uid,
+            email: user.email,
+            role: 'super_admin',
+            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+
+          adminUser = user;
+          document.getElementById('admin-login-screen').classList.add('hidden');
+          logAdminAction('ADMIN_LOGIN', user.email);
+          startAdminListeners();
+        } catch (err) {
+          document.getElementById('login-error').innerText = "Server Authorization Failed: " + err.message;
+          await auth.signOut();
+        }
+      } else {
+        adminUser = null;
+        document.getElementById('admin-login-screen').classList.remove('hidden');
+      }
+    });
+
+    async function logAdminAction(action, target) {
+      if (!adminUser) return;
+      await db.collection('activity_logs').add({
+        adminUid: adminUser.uid,
+        adminEmail: adminUser.email,
+        action,
+        target,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    // ==========================================
+    // 3. REAL-TIME DASHBOARD & DATA LISTENERS
+    // ==========================================
+    function startAdminListeners() {
+      // Users Listener
+      db.collection('users').onSnapshot(snap => {
+        allUsers = [];
+        let active = 0, verified = 0, suspended = 0, banned = 0;
+        snap.forEach(doc => {
+          const u = { uid: doc.id, ...doc.data() };
+          allUsers.push(u);
+          if (u.isVerified) verified++;
+          if (u.status === 'banned') banned++;
+          else if (u.status === 'suspended') suspended++;
+          else active++;
+        });
+        document.getElementById('st-total-users').innerText = allUsers.length;
+        document.getElementById('st-active-users').innerText = active;
+        document.getElementById('st-verified-users').innerText = verified;
+        document.getElementById('st-suspended-users').innerText = suspended;
+        document.getElementById('st-banned-users').innerText = banned;
+        renderUsersTable();
+        renderVerifiedUsersList();
+      });
+
+      // Live Online Users (RTDB)
+      rtdb.ref('presence').on('value', snap => {
+        let onlineCount = 0;
+        snap.forEach(child => {
+          if (child.val()?.online) onlineCount++;
+        });
+        document.getElementById('st-online-users').innerText = onlineCount;
+      });
+
+      // Posts Listener
+      db.collection('posts').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        allPosts = [];
+        snap.forEach(doc => {
+          if (!doc.data().isDeleted) allPosts.push({ id: doc.id, ...doc.data() });
+        });
+        document.getElementById('st-total-posts').innerText = allPosts.length;
+        renderPostsGrid();
+      });
+
+      // Reels Listener
+      db.collection('reels').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        allReels = [];
+        snap.forEach(doc => allReels.push({ id: doc.id, ...doc.data() }));
+        document.getElementById('st-total-reels').innerText = allReels.length;
+        renderReelsGrid();
+      });
+
+      // Stories Listener (24h active)
+      const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+      db.collection('stories').where('timestamp', '>', cutoff).onSnapshot(snap => {
+        document.getElementById('st-total-stories').innerText = snap.size;
+        const grid = document.getElementById('admin-stories-grid');
+        grid.innerHTML = '';
+        snap.forEach(doc => {
+          const s = doc.data();
+          grid.innerHTML += `
+            <div class="media-card">
+              ${s.mediaType === 'video' ? `<video src="${s.mediaUrl}" controls></video>` : `<img src="${s.mediaUrl}" />`}
+              <div class="media-card-body">
+                <div><strong>UID:</strong> ${s.uid}</div>
+                <div><strong>Views:</strong> ${(s.views || []).length}</div>
+                <button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="deleteStory('${doc.id}')">Remove Story</button>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      // Chats count
+      db.collection('chats').onSnapshot(snap => {
+        document.getElementById('st-total-chats').innerText = snap.size;
+      });
+
+      // Verification Requests Listener
+      db.collection('verification_requests').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        let pending = 0;
+        const tbody = document.getElementById('ver-requests-tbody');
+        tbody.innerHTML = '';
+        snap.forEach(doc => {
+          const r = doc.data();
+          if (r.status === 'pending') pending++;
+          tbody.innerHTML += `
+            <tr>
+              <td>@${r.username}</td>
+              <td>${r.fullName}</td>
+              <td>${r.category}</td>
+              <td><a href="${r.link}" target="_blank" style="color:var(--primary)">Open Link</a></td>
+              <td><span class="badge badge-${r.status === 'approved' ? 'active' : r.status === 'rejected' ? 'banned' : 'pending'}">${r.status}</span></td>
+              <td>
+                ${r.status === 'pending' ? `
+                  <button class="btn btn-success btn-sm" onclick="handleVerification('${doc.id}', '${r.uid}', true)">Approve</button>
+                  <button class="btn btn-danger btn-sm" onclick="handleVerification('${doc.id}', '${r.uid}', false)">Reject</button>
+                ` : 'Processed'}
+              </td>
+            </tr>
+          `;
+        });
+        document.getElementById('st-pending-ver').innerText = pending;
+      });
+
+      // Comments Listener
+      db.collection('comments').orderBy('createdAt', 'desc').limit(50).onSnapshot(snap => {
+        const tbody = document.getElementById('admin-comments-tbody');
+        tbody.innerHTML = '';
+        snap.forEach(doc => {
+          const c = doc.data();
+          tbody.innerHTML += `
+            <tr>
+              <td>${c.uid}</td>
+              <td>${c.text}</td>
+              <td>${c.postId}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteComment('${doc.id}')">Delete</button></td>
+            </tr>
+          `;
+        });
+      });
+
+      // Reports Listener
+      db.collection('reports').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        let openRep = 0;
+        const tbody = document.getElementById('admin-reports-tbody');
+        tbody.innerHTML = '';
+        snap.forEach(doc => {
+          const rep = doc.data();
+          const st = rep.status || 'open';
+          if (st === 'open') openRep++;
+          const type = rep.chatId ? 'Chat Abuse' : rep.postId ? 'Post' : 'User';
+          const target = rep.chatId || rep.postId || rep.targetUid || 'N/A';
+
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${type}</strong></td>
+              <td>${target}</td>
+              <td>${rep.reportedBy}</td>
+              <td>${rep.reason}</td>
+              <td><span class="badge badge-${st === 'open' ? 'banned' : 'active'}">${st}</span></td>
+              <td class="flex gap-2">
+                ${rep.chatId ? `<button class="btn btn-warning btn-sm" onclick="inspectReportedChat('${rep.chatId}')">Review Chat</button>` : ''}
+                ${rep.postId ? `<button class="btn btn-danger btn-sm" onclick="deletePost('${rep.postId}')">Delete Post</button>` : ''}
+                <button class="btn btn-success btn-sm" onclick="resolveReport('${doc.id}', 'resolved')">Resolve</button>
+                <button class="btn btn-secondary btn-sm" onclick="resolveReport('${doc.id}', 'rejected')">Reject</button>
+              </td>
+            </tr>
+          `;
+        });
+        document.getElementById('st-open-reports').innerText = openRep;
+      });
+
+      // Activity Logs Listener
+      db.collection('activity_logs').orderBy('timestamp', 'desc').limit(40).onSnapshot(snap => {
+        const tbody = document.getElementById('admin-logs-tbody');
+        tbody.innerHTML = '';
+        snap.forEach(doc => {
+          const l = doc.data();
+          const date = l.timestamp ? new Date(l.timestamp.seconds * 1000).toLocaleString() : 'Just now';
+          tbody.innerHTML += `
+            <tr>
+              <td>${date}</td>
+              <td>${l.adminEmail}</td>
+              <td><strong>${l.action}</strong></td>
+              <td>${l.target}</td>
+            </tr>
+          `;
+        });
+      });
+    }
+
+    // ==========================================
+    // 4. USER & BLUE TICK ACTIONS
+    // ==========================================
+    function renderUsersTable() {
+      const q = document.getElementById('user-search').value.trim().toLowerCase();
+      const filter = document.getElementById('user-filter').value;
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = '';
+
+      allUsers.filter(u => {
+        const matchQ = !q || (u.username || '').includes(q) || (u.email || '').toLowerCase().includes(q) || u.uid.toLowerCase().includes(q);
+        const st = u.status || 'active';
+        const matchF = filter === 'all' || (filter === 'verified' && u.isVerified) || st === filter;
+        return matchQ && matchF;
+      }).forEach(u => {
+        const st = u.status || 'active';
+        tbody.innerHTML += `
+          <tr>
+            <td>
+              <div class="flex items-center gap-2">
+                <img src="${u.avatar || 'https://via.placeholder.com/40'}" class="avatar-xs" />
+                <div>
+                  <strong>${u.username}</strong> ${u.isVerified ? '<i class="fa-solid fa-circle-check blue-tick"></i>' : ''}
+                  <div style="font-size:11px; color:var(--text-muted)">${u.fullName}</div>
+                </div>
+              </div>
+            </td>
+            <td><div>${u.email}</div><div style="font-size:11px; color:var(--text-muted)">${u.uid}</div></td>
+            <td>${u.postsCount || 0} / ${u.followersCount || 0} / ${u.followingCount || 0}</td>
+            <td>
+              ${u.isVerified
+                ? `<button class="btn btn-secondary btn-sm" onclick="setBlueTick('${u.uid}', false)">Remove Tick</button>`
+                : `<button class="btn btn-sm" onclick="setBlueTick('${u.uid}', true)">Give Blue Tick</button>`}
+            </td>
+            <td><span class="badge badge-${st}">${st}</span></td>
+            <td>
+              <div class="flex gap-2">
+                <button class="btn btn-secondary btn-sm" onclick="inspectUser('${u.uid}')">View</button>
+                ${st !== 'suspended' ? `<button class="btn btn-warning btn-sm" onclick="changeUserStatus('${u.uid}', 'suspended')">Suspend</button>` : ''}
+                ${st !== 'banned' ? `<button class="btn btn-danger btn-sm" onclick="changeUserStatus('${u.uid}', 'banned')">Ban</button>` : ''}
+                ${st !== 'active' ? `<button class="btn btn-success btn-sm" onclick="changeUserStatus('${u.uid}', 'active')">Restore</button>` : ''}
+                <button class="btn btn-danger btn-sm" onclick="deleteUserAccount('${u.uid}')"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function setBlueTick(uid, give) {
+      if (!confirm(`${give ? 'Grant' : 'Revoke'} Blue Tick for this user?`)) return;
+      await db.collection('users').doc(uid).update({ isVerified: give });
+      await db.collection('notifications').add({
+        toUid: uid,
+        fromUid: adminUser.uid,
+        type: 'verification',
+        text: give ? 'Congratulations! Your account has been verified with a Blue Tick.' : 'Your Blue Tick verification was revoked by Admin.',
+        read: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      logAdminAction(give ? 'GRANT_BLUE_TICK' : 'REVOKE_BLUE_TICK', uid);
+    }
+
+    async function handleVerification(reqId, uid, approve) {
+      await db.collection('verification_requests').doc(reqId).update({
+        status: approve ? 'approved' : 'rejected',
+        reviewedBy: adminUser.uid,
+        reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      if (approve) {
+        await db.collection('users').doc(uid).update({ isVerified: true });
+      }
+      await db.collection('notifications').add({
+        toUid: uid,
+        fromUid: adminUser.uid,
+        type: 'verification',
+        text: approve ? 'Your Blue Tick verification request was APPROVED!' : 'Your Blue Tick verification request was rejected.',
+        read: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      logAdminAction(approve ? 'APPROVE_VERIFICATION' : 'REJECT_VERIFICATION', uid);
+    }
+
+    function renderVerifiedUsersList() {
+      const box = document.getElementById('verified-users-list');
+      box.innerHTML = '';
+      allUsers.filter(u => u.isVerified).forEach(u => {
+        box.innerHTML += `
+          <div class="flex justify-between items-center" style="padding: 8px 0; border-bottom: 1px solid var(--border);">
+            <span><strong>@${u.username}</strong> (${u.email}) <i class="fa-solid fa-circle-check blue-tick"></i></span>
+            <button class="btn btn-danger btn-sm" onclick="setBlueTick('${u.uid}', false)">Revoke Blue Tick</button>
+          </div>
+        `;
+      });
+    }
+
+    async function changeUserStatus(uid, status) {
+      if (!confirm(`Change user status to ${status.toUpperCase()}?`)) return;
+      await db.collection('users').doc(uid).update({ status });
+      await db.collection('notifications').add({
+        toUid: uid,
+        fromUid: adminUser.uid,
+        type: 'account_status',
+        text: `Your account status has been updated to: ${status.toUpperCase()}.`,
+        read: false,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      logAdminAction(`SET_STATUS_${status.toUpperCase()}`, uid);
+    }
+
+    async function deleteUserAccount(uid) {
+      if (!confirm('PERMANENT ACTION: Delete this user profile from Firestore?')) return;
+      await db.collection('users').doc(uid).delete();
+      logAdminAction('DELETE_USER_ACCOUNT', uid);
+    }
+
+    function inspectUser(uid) {
+      const u = allUsers.find(x => x.uid === uid);
+      if (!u) return;
+      document.getElementById('user-modal-content').innerHTML = `
+        <div class="flex items-center gap-3" style="margin-bottom:14px;">
+          <img src="${u.avatar}" style="width:64px; height:64px; border-radius:50%; object-fit:cover;" />
+          <div>
+            <h4>@${u.username} ${u.isVerified ? '<i class="fa-solid fa-circle-check blue-tick"></i>' : ''}</h4>
+            <p style="font-size:13px; color:var(--text-muted);">${u.fullName} | ${u.email}</p>
+            <p style="font-size:12px;">UID: ${u.uid}</p>
+          </div>
+        </div>
+        <p style="font-size:13px; margin-bottom:10px;"><strong>Bio:</strong> ${u.bio || 'No bio'}</p>
+        <p style="font-size:13px; margin-bottom:14px;"><strong>Privacy:</strong> ${u.isPrivate ? 'Private' : 'Public'} | <strong>Status:</strong> ${u.status || 'active'}</p>
+        <div class="flex gap-2" style="flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="setBlueTick('${u.uid}', ${!u.isVerified}); closeModal('user-modal')">${u.isVerified ? 'Remove Blue Tick' : 'Give Blue Tick'}</button>
+          <button class="btn btn-warning btn-sm" onclick="changeUserStatus('${u.uid}', 'suspended'); closeModal('user-modal')">Suspend</button>
+          <button class="btn btn-danger btn-sm" onclick="changeUserStatus('${u.uid}', 'banned'); closeModal('user-modal')">Ban</button>
+          <button class="btn btn-success btn-sm" onclick="changeUserStatus('${u.uid}', 'active'); closeModal('user-modal')">Restore</button>
+        </div>
+      `;
+      document.getElementById('user-modal').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 5. CONTENT, REPORTS & CHAT SAFETY MODERATION
+    // ==========================================
+    function renderPostsGrid() {
+      const q = document.getElementById('post-search').value.trim().toLowerCase();
+      const grid = document.getElementById('admin-posts-grid');
+      grid.innerHTML = '';
+      allPosts.filter(p => !q || (p.caption || '').toLowerCase().includes(q) || p.uid.toLowerCase().includes(q)).forEach(p => {
+        grid.innerHTML += `
+          <div class="media-card">
+            ${p.mediaType === 'video' ? `<video src="${p.mediaUrl}" controls></video>` : `<img src="${p.mediaUrl}" />`}
+            <div class="media-card-body">
+              <div style="font-size:11px; color:var(--text-muted);">Owner UID: ${p.uid}</div>
+              <p style="margin: 6px 0;">${p.caption || 'No caption'}</p>
+              <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Remove Post</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    async function deletePost(postId) {
+      if (!confirm('Remove this post?')) return;
+      await db.collection('posts').doc(postId).update({ isDeleted: true });
+      logAdminAction('DELETE_POST', postId);
+    }
+
+    function renderReelsGrid() {
+      const q = document.getElementById('reel-search').value.trim().toLowerCase();
+      const grid = document.getElementById('admin-reels-grid');
+      grid.innerHTML = '';
+      allReels.filter(r => !q || (r.caption || '').toLowerCase().includes(q) || r.uid.toLowerCase().includes(q)).forEach(r => {
+        grid.innerHTML += `
+          <div class="media-card">
+            <video src="${r.videoUrl}" controls></video>
+            <div class="media-card-body">
+              <div style="font-size:11px; color:var(--text-muted);">Creator UID: ${r.uid}</div>
+              <p style="margin: 6px 0;">${r.caption || ''}</p>
+              <button class="btn btn-danger btn-sm" onclick="deleteReel('${r.id}')">Delete Reel</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    async function deleteReel(reelId) {
+      if (!confirm('Delete this reel permanently?')) return;
+      await db.collection('reels').doc(reelId).delete();
+      logAdminAction('DELETE_REEL', reelId);
+    }
+
+    async function deleteStory(storyId) {
+      if (!confirm('Remove this story?')) return;
+      await db.collection('stories').doc(storyId).delete();
+      logAdminAction('DELETE_STORY', storyId);
+    }
+
+    async function deleteComment(commentId) {
+      if (!confirm('Delete this comment?')) return;
+      await db.collection('comments').doc(commentId).delete();
+      logAdminAction('DELETE_COMMENT', commentId);
+    }
+
+    async function resolveReport(reportId, status) {
+      await db.collection('reports').doc(reportId).update({
+        status,
+        resolvedBy: adminUser.uid,
+        resolvedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      logAdminAction(`REPORT_${status.toUpperCase()}`, reportId);
+    }
+
+    async function inspectReportedChat(chatId) {
+      // Only accessible for reported safety issues; automatically writes to Admin Activity Logs
+      await logAdminAction('REVIEW_REPORTED_CHAT_EVIDENCE', chatId);
+      const snap = await db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp', 'desc').limit(25).get();
+      const box = document.getElementById('reported-chat-messages');
+      box.innerHTML = '';
+      snap.forEach(doc => {
+        const m = doc.data();
+        box.innerHTML += `<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12px;"><strong>${m.senderId}:</strong> ${m.text || '[Media Attachment]'}</div>`;
+      });
+      document.getElementById('chat-safety-modal').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 6. NOTIFICATIONS & SETTINGS
+    // ==========================================
+    async function sendAdminNotification() {
+      const targetType = document.getElementById('notif-target-type').value;
+      const targetUid = document.getElementById('notif-target-uid').value.trim();
+      const category = document.getElementById('notif-category').value;
+      const text = document.getElementById('notif-message').value.trim();
+
+      if (!text) return alert('Enter a message.');
+
+      if (targetType === 'single') {
+        if (!targetUid) return alert('Enter Target User UID.');
+        await db.collection('notifications').add({
+          toUid: targetUid, fromUid: adminUser.uid, type: category, text, read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        logAdminAction('SEND_NOTIFICATION', targetUid);
+      } else {
+        if (!confirm(`Broadcast this announcement to all ${allUsers.length} users?`)) return;
+        const batch = db.batch();
+        allUsers.forEach(u => {
+          const ref = db.collection('notifications').doc();
+          batch.set(ref, {
+            toUid: u.uid, fromUid: adminUser.uid, type: category, text, read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        });
+        await batch.commit();
+        logAdminAction('BROADCAST_ANNOUNCEMENT', `All Users (${allUsers.length})`);
+      }
+      document.getElementById('notif-message').value = '';
+      alert('Notification sent!');
+    }
+
+    async function savePlatformSettings() {
+      const allowRegistrations = document.getElementById('set-registrations').checked;
+      const allowVerifications = document.getElementById('set-verifications').checked;
+      await db.collection('settings').doc('platform').set({
+        allowRegistrations,
+        allowVerifications,
+        updatedBy: adminUser.uid,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      logAdminAction('UPDATE_PLATFORM_SETTINGS', 'settings/platform');
+      alert('Settings saved!');
+    }
+
+    // ==========================================
+    // 7. UI HELPERS
+    // ==========================================
+    function switchSection(sec, el) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`sec-${sec}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('page-title').innerText = el ? el.innerText.trim() : 'Admin Panel';
+      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
