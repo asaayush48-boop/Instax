@@ -65,7 +65,6 @@
     .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
     .badge-blue { background: rgba(0,149,246,0.2); color: #38bdf8; }
     .badge-green { background: rgba(16,185,129,0.2); color: #34d399; }
-    .badge-red { background: rgba(239,68,68,0.2); color: #f87171; }
     .badge-yellow { background: rgba(245,158,11,0.2); color: #fbbf24; }
 
     @media (max-width: 768px) {
@@ -78,7 +77,6 @@
 </head>
 <body>
 
-  <!-- ADMIN LOGIN SCREEN -->
   <div id="admin-login-screen">
     <div class="login-box">
       <h2><i class="fa-solid fa-shield-halved"></i> InstaX Super Admin</h2>
@@ -86,13 +84,12 @@
       <div id="login-error" style="color:var(--danger); font-size:13px; margin-bottom:12px;"></div>
       <input type="email" id="admin-email" value="asaayush48@gmail.com" placeholder="Admin Gmail" />
       <input type="password" id="admin-pass" placeholder="Enter Admin Password" onkeypress="if(event.key==='Enter') adminLogin()" />
-      <button class="btn" id="admin-login-btn" style="width:100%; justify-content:center; padding:12px;" onclick="adminLogin()">
+      <button class="btn" style="width:100%; justify-content:center; padding:12px;" onclick="adminLogin()">
         <i class="fa-solid fa-right-to-bracket"></i> Login to Admin Panel
       </button>
     </div>
   </div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div>
       <div class="brand"><i class="fa-solid fa-bolt"></i> InstaX Admin</div>
@@ -110,17 +107,13 @@
     </div>
   </aside>
 
-  <!-- MAIN AREA -->
   <div class="main-wrap">
     <div class="topbar">
       <h3 id="page-title">Dashboard Overview</h3>
-      <div class="flex items-center gap-2">
-        <span style="font-size:13px; color:var(--text-muted);" id="admin-email-badge">asaayush48@gmail.com</span>
-      </div>
+      <span style="font-size:13px; color:var(--text-muted);">asaayush48@gmail.com</span>
     </div>
 
     <div class="content-area">
-      <!-- 1. DASHBOARD -->
       <section id="sec-dashboard">
         <div class="stats-grid">
           <div class="stat-card"><span>Total Users</span><h2 id="kpi-users">0</h2></div>
@@ -130,12 +123,12 @@
         </div>
       </section>
 
-      <!-- 2. ADMIN FOLLOWER BOOSTER (UP TO 1 MILLION+) -->
+      <!-- ADMIN FOLLOWER BOOSTER -->
       <section id="sec-booster" class="hidden">
         <div class="panel-box" style="max-width: 560px;">
           <h3 style="margin-bottom: 8px;"><i class="fa-solid fa-bolt" style="color:var(--primary)"></i> Admin Follower Booster (Up to 1M+)</h3>
           <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
-            Sirf Admin ki permission se kisi bhi account ke followers badhayein ya ghatayein. Alag-alag realistic Indian & global names ke saath follower list bhi update hogi.
+            Alag-alag ladka aur ladki ke realistic names aur real DPs ke saath followers add ya decrease karein. Har account ki profile bhi open hogi.
           </p>
 
           <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Select Target User</label>
@@ -163,7 +156,6 @@
         </div>
       </section>
 
-      <!-- 3. USERS -->
       <section id="sec-users" class="hidden">
         <div class="panel-box">
           <input type="text" id="user-search" placeholder="Search users..." oninput="renderUsersTable()" />
@@ -174,7 +166,6 @@
         </div>
       </section>
 
-      <!-- 4. BLUE TICK REQUESTS -->
       <section id="sec-verifications" class="hidden">
         <div class="panel-box">
           <table>
@@ -184,7 +175,6 @@
         </div>
       </section>
 
-      <!-- 5. CONTENT MODERATION -->
       <section id="sec-content" class="hidden">
         <div class="panel-box">
           <table>
@@ -194,7 +184,6 @@
         </div>
       </section>
 
-      <!-- 6. LOGS -->
       <section id="sec-logs" class="hidden">
         <div class="panel-box">
           <table>
@@ -229,35 +218,67 @@
 
     let allUsers = [];
 
-    const REALISTIC_NAMES = [
-      ["aaravsharma", "Aarav Sharma"], ["priyaverma", "Priya Verma"], ["rohansingh", "Rohan Singh"],
-      ["ananyagupta", "Ananya Gupta"], ["vikramrathore", "Vikram Rathore"], ["nehakumari", "Neha Kumari"],
-      ["kabirkhan", "Kabir Khan"], ["simrankaur", "Simran Kaur"], ["adityaroy", "Aditya Roy"],
-      ["snehapatel", "Sneha Patel"], ["arjunverma", "Arjun Verma"], ["poojayadav", "Pooja Yadav"],
-      ["rahulkumar", "Rahul Kumar"], ["kavyanair", "Kavya Nair"], ["amantiwari", "Aman Tiwari"],
-      ["riyasinghania", "Riya Singhania"], ["devmalhotra", "Dev Malhotra"], ["ishachoudhary", "Isha Choudhary"],
-      ["harshvardhan", "Harsh Vardhan"], ["tanyasaxena", "Tanya Saxena"], ["siddharthjain", "Siddharth Jain"],
-      ["meghasharma", "Megha Sharma"], ["nikhildubey", "Nikhil Dubey"], ["divyamishra", "Divya Mishra"],
-      ["karanoberoi", "Karan Oberoi"], ["swatipandey", "Swati Pandey"], ["abhishekyadav", "Abhishek Yadav"],
-      ["nishaagarwal", "Nisha Agarwal"], ["varunkumar", "Varun Kumar"], ["muskanshaikh", "Muskan Shaikh"],
-      ["ankitraj", "Ankit Raj"], ["shreyaghoshal", "Shreya G"], ["manishpandey", "Manish Pandey"],
-      ["komalsingh", "Komal Singh"], ["vivekthakur", "Vivek Thakur"], ["pallavijha", "Pallavi Jha"]
+    // Boys & Girls Realistic Profiles with Gender-Matched Photos & Bios
+    const BOY_PROFILES = [
+      ["aaravsharma", "Aarav Sharma", "Living life one day at a time ✨"],
+      ["rohansingh", "Rohan Singh", "Fitness | Travel | Music 🎧"],
+      ["vikramrathore", "Vikram Rathore", "Dream big, work hard 💪"],
+      ["kabirkhan", "Kabir Khan", "Photographer & Explorer 📸"],
+      ["adityaroy", "Aditya Roy", "Gamer • Coder • Rider 🏍️"],
+      ["arjunverma", "Arjun Verma", "Simple boy with big dreams 🌟"],
+      ["rahulkumar", "Rahul Kumar", "Bihar ❤️ | Cricket Lover 🏏"],
+      ["amantiwari", "Aman Tiwari", "Always positive vibes ✌️"],
+      ["devmalhotra", "Dev Malhotra", "Entrepreneur | Tech Lover 💻"],
+      ["harshvardhan", "Harsh Vardhan", "Music is my escape 🎶"],
+      ["siddharthjain", "Siddharth Jain", "Foodie & Traveler 🍕✈️"],
+      ["nikhildubey", "Nikhil Dubey", "Stay humble, hustle hard 🔥"],
+      ["karanoberoi", "Karan Oberoi", "Gym & Lifestyle 🏋️‍♂️"],
+      ["abhishekyadav", "Abhishek Yadav", "Desi Boy 😎 | Nature Lover"],
+      ["ankitraj", "Ankit Raj", "Creating my own sunshine ☀️"]
+    ];
+
+    const GIRL_PROFILES = [
+      ["priyaverma", "Priya Verma", "Be your own kind of beautiful 🌸"],
+      ["ananyagupta", "Ananya Gupta", "Fashion • Lifestyle • Travel ✨"],
+      ["nehakumari", "Neha Kumari", "Smiling through every chapter 😊"],
+      ["simrankaur", "Simran Kaur", "Dancing in the rain 💃🌧️"],
+      ["snehapatel", "Sneha Patel", "Art & Coffee Lover ☕🎨"],
+      ["poojayadav", "Pooja Yadav", "Queen of my own world 👑"],
+      ["kavyanair", "Kavya Nair", "Nature & Sunset Chaser 🌅"],
+      ["riyasinghania", "Riya Singhania", "Keep shining always ✨💖"],
+      ["ishachoudhary", "Isha Choudhary", "Bookworm & Dreamer 📚"],
+      ["tanyasaxena", "Tanya Saxena", "Good vibes only 🦋"],
+      ["meghasharma", "Megha Sharma", "Happiness looks gorgeous on you 💕"],
+      ["divyamishra", "Divya Mishra", "Capturing moments 📷✨"],
+      ["swatipandey", "Swati Pandey", "Simple & Classy 🌷"],
+      ["nishaagarwal", "Nisha Agarwal", "Love, Laugh, Live ❤️"],
+      ["muskanshaikh", "Muskan Shaikh", "Chasing dreams & sunsets 🌙"]
     ];
 
     function generateRealisticFollowers(count) {
-      const sampleSize = Math.min(count, 45);
+      const sampleSize = Math.min(count, 40);
       const list = [];
       for (let i = 0; i < sampleSize; i++) {
-        const base = REALISTIC_NAMES[Math.floor(Math.random() * REALISTIC_NAMES.length)];
+        const isGirl = i % 2 === 1;
+        const pool = isGirl ? GIRL_PROFILES : BOY_PROFILES;
+        const base = pool[Math.floor(Math.random() * pool.length)];
         const suffix = Math.floor(10 + Math.random() * 899);
-        const uname = `${base[0]}${suffix}`;
-        const fname = base[1];
-        const color = ["0095f6", "e1306c", "833ab4", "fd1d1d", "10b981", "f59e0b"][i % 6];
+        const picIdx = (i % 70) + 1;
+        const genderFolder = isGirl ? 'women' : 'men';
+
         list.push({
-          username: uname,
-          fullName: fname,
-          avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(fname)}&background=${color}&color=fff&bold=true`,
-          isVerified: i % 10 === 0
+          uid: `boost_${isGirl ? 'f' : 'm'}_${Date.now()}_${i}`,
+          username: `${base[0]}${suffix}`,
+          fullName: base[1],
+          bio: base[2],
+          gender: isGirl ? 'Female' : 'Male',
+          category: isGirl ? 'Fashion & Lifestyle' : 'Digital creator',
+          avatar: `https://randomuser.me/api/portraits/${genderFolder}/${picIdx}.jpg`,
+          followersCount: Math.floor(120 + Math.random() * 4800),
+          followingCount: Math.floor(80 + Math.random() * 650),
+          postsCount: Math.floor(2 + Math.random() * 25),
+          isVerified: i % 9 === 0,
+          isBoostedAccount: true
         });
       }
       return list;
@@ -272,11 +293,8 @@
       if (email !== SUPER_ADMIN_EMAIL) return errBox.innerText = 'Access Denied: Only asaayush48@gmail.com allowed.';
       if (!pass) return errBox.innerText = 'Please enter password.';
 
-      try {
-        await auth.signInWithEmailAndPassword(email, pass);
-      } catch (e) {
-        errBox.innerText = e.message;
-      }
+      try { await auth.signInWithEmailAndPassword(email, pass); }
+      catch (e) { errBox.innerText = e.message; }
     }
 
     function adminLogout() { auth.signOut(); }
@@ -311,8 +329,7 @@
       db.collection('verification_requests').orderBy('createdAt', 'desc').onSnapshot(snap => {
         const reqs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         document.getElementById('kpi-pending').innerText = reqs.filter(r => r.status === 'pending').length;
-        const tbody = document.getElementById('verifications-tbody');
-        tbody.innerHTML = reqs.map(r => `
+        document.getElementById('verifications-tbody').innerHTML = reqs.map(r => `
           <tr>
             <td><strong>@${r.username}</strong></td>
             <td>${r.fullName}</td>
@@ -355,7 +372,7 @@
       const sel = document.getElementById('boost-user-select');
       if (!sel) return;
       const prev = sel.value;
-      sel.innerHTML = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) —${(u.followersCount || 0).toLocaleString()} followers</option>`).join('');
+      sel.innerHTML = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) — ${(u.followersCount || 0).toLocaleString()} followers</option>`).join('');
       if (prev) sel.value = prev;
     }
 
@@ -377,7 +394,7 @@
 
       await db.collection('users').doc(uid).update(updates);
       logAdminAction(isAdd ? `ADD_FOLLOWERS_+${amount}` : `DECREASE_FOLLOWERS_-${amount}`, uid);
-      alert(`Done! @${user.username} ke followers ab${newCount.toLocaleString()} ho gaye hain.`);
+      alert(`Done! @${user.username} ke followers ab ${newCount.toLocaleString()} ho gaye hain.`);
     }
 
     function renderUsersTable() {
@@ -390,7 +407,7 @@
           <td><strong>${(u.followersCount || 0).toLocaleString()}</strong></td>
           <td>${u.isVerified ? '<span class="badge badge-blue">Verified</span>' : '<span class="badge">Standard</span>'}</td>
           <td>
-            <button class="btn ${u.isVerified ? 'btn-warning' : 'btn-sm'}" onclick="toggleBlueTick('${u.uid}',${!u.isVerified})">
+            <button class="btn ${u.isVerified ? 'btn-warning' : 'btn-sm'}" onclick="toggleBlueTick('${u.uid}', ${!u.isVerified})">
               ${u.isVerified ? 'Remove Tick' : 'Give Blue Tick'}
             </button>
           </td>
@@ -416,7 +433,8 @@
     }
 
     function switchSection(sec, el) {
-      ['dashboard', 'booster', 'users', 'verifications', 'content', 'logs'].forEach(s => document.getElementById(`sec-${s}`).classList.add('hidden')); document.getElementById(`sec-${sec}`).classList.remove('hidden');
+      ['dashboard', 'booster', 'users', 'verifications', 'content', 'logs'].forEach(s => document.getElementById(`sec-${s}`).classList.add('hidden'));
+      document.getElementById(`sec-${sec}`).classList.remove('hidden');
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       el.classList.add('active');
     }
