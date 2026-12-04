@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>InstaX Control Center</title>
+  <title>InstaX Super Admin</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
@@ -18,10 +18,11 @@
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --purple: #a855f7;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
     .hidden { display: none !important; }
     .flex { display: flex; }
     .items-center { align-items: center; }
@@ -34,81 +35,90 @@
     }
 
     #admin-login-screen { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-box { background: var(--surface); border: 1px solid var(--border); padding: 28px; border-radius: 18px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .login-box { background: var(--surface); border: 1px solid var(--border); padding: 28px; border-radius: 18px; width: 100%; max-width: 400px; text-align: center; }
 
     .topbar {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      background: rgba(17, 24, 39, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 18px 16px; }
-    .admin-page { animation: pageSmooth 0.28s var(--spring) both; }
+    .container { max-width: 920px; margin: 0 auto; padding: 16px; }
+    .admin-page { animation: pageSmooth 0.26s var(--spring) both; }
 
-    .btn { background: var(--primary); color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s var(--spring), opacity 0.2s; }
-    .btn:active { transform: scale(0.96); }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s var(--spring), opacity 0.2s; }
+    .btn:active { transform: scale(0.95); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
     .btn-warning { background: var(--warning); color: #000; }
+    .btn-purple { background: var(--purple); color: #fff; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; }
 
     input, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: #0b1120; color: var(--text); font-size: 14px; margin-bottom: 12px; outline: none; }
     input:focus, select:focus { border-color: var(--primary); }
 
-    /* Home Hub Grid Buttons */
-    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
     .hub-btn-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px 14px; cursor: pointer; transition: transform 0.16s var(--spring), border-color 0.2s;
-      display: flex; flex-direction: column; gap: 8px;
+      padding: 16px 14px; cursor: pointer; transition: transform 0.15s var(--spring), border-color 0.2s;
+      display: flex; flex-direction: column; gap: 7px;
     }
     .hub-btn-card:active { transform: scale(0.96); border-color: var(--primary); }
-    .hub-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .hub-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 14px; }
-    .stat-card span { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-    .stat-card h2 { font-size: 26px; margin-top: 4px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 15px; border-radius: 14px; }
+    .stat-card span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .stat-card h2 { font-size: 25px; margin-top: 4px; }
 
     .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; overflow-x: auto; margin-bottom: 16px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th, td { padding: 12px 8px; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 11px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
     .avatar-xs { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .badge { padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 10px; font-size: 10.5px; font-weight: 600; }
     .badge-blue { background: rgba(0,149,246,0.2); color: #38bdf8; }
     .badge-green { background: rgba(16,185,129,0.2); color: #34d399; }
+    .badge-red { background: rgba(239,68,68,0.2); color: #f87171; }
     .badge-yellow { background: rgba(245,158,11,0.2); color: #fbbf24; }
 
-    /* Smooth Floating Admin Bottom Nav */
+    /* Color Swatches for Profile Theme Picker */
+    .color-swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .swatch-card {
+      padding: 12px; border-radius: 12px; border: 2px solid var(--border);
+      cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px;
+    }
+    .swatch-card.active { border-color: #fff; box-shadow: 0 0 0 2px var(--primary); }
+    .swatch-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.3); }
+
     .admin-bottom-nav {
-      position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 600px; margin: 0 auto;
-      background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 28px; height: 56px;
+      position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 640px; margin: 0 auto;
+      background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 28px; height: 58px;
       display: flex; justify-content: space-around; align-items: center; z-index: 100;
       box-shadow: 0 8px 25px rgba(0,0,0,0.45);
     }
-    .anav-btn { color: var(--text-muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 6px 10px; border-radius: 14px; transition: 0.18s; }
-    .anav-btn i { font-size: 17px; }
-    .anav-btn.active { color: var(--primary); background: rgba(0,149,246,0.12); font-weight: 600; }
+    .anav-btn { color: var(--text-muted); font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 6px 8px; border-radius: 14px; }
+    .anav-btn i { font-size: 16px; }
+    .anav-btn.active { color: var(--primary); background: rgba(0,149,246,0.14); font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
+  <!-- ADMIN LOGIN -->
   <div id="admin-login-screen">
     <div class="login-box">
       <div style="width:52px; height:52px; border-radius:14px; background:rgba(0,149,246,0.15); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 12px;">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
-      <h2 style="margin-bottom:6px;">InstaX Control Center</h2>
-      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:18px;">Administrator Access • asaayush48@gmail.com</p>
+      <h2 style="margin-bottom:6px;">InstaX Super Admin</h2>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:18px;">Full Control • asaayush48@gmail.com</p>
       <div id="login-error" style="color:var(--danger); font-size:13px; margin-bottom:10px;"></div>
       <input type="email" id="admin-email" value="asaayush48@gmail.com" placeholder="Admin Email" />
       <input type="password" id="admin-pass" placeholder="Admin Password" onkeypress="if(event.key==='Enter') adminLogin()" />
       <button class="btn" style="width:100%; justify-content:center; padding:12px;" onclick="adminLogin()">
-        <i class="fa-solid fa-right-to-bracket"></i> Open Dashboard
+        <i class="fa-solid fa-right-to-bracket"></i> Open Control Center
       </button>
     </div>
   </div>
@@ -116,59 +126,58 @@
   <!-- TOPBAR -->
   <div class="topbar">
     <div class="flex items-center gap-2">
-      <i class="fa-solid fa-bolt" style="color:var(--primary); font-size:18px;"></i>
+      <button class="btn btn-secondary btn-sm" id="back-hub-btn" onclick="openAdminPage('home', 'Admin Home')"><i class="fa-solid fa-grid-2"></i> Menu</button>
       <strong id="topbar-title" style="font-size:16px;">Admin Home</strong>
     </div>
     <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
   </div>
 
   <div class="container">
-    <!-- PAGE 1: HOME HUB (ALL BUTTONS IN ONE CLEAN VIEW) -->
+    <!-- PAGE 1: HOME HUB (ALL FUNCTIONS SEPARATE PAGES) -->
     <section id="page-home" class="admin-page">
       <div class="stats-grid">
         <div class="stat-card"><span>Total Users</span><h2 id="kpi-users">0</h2></div>
-        <div class="stat-card"><span>Blue Ticks</span><h2 id="kpi-verified" style="color:var(--primary);">0</h2></div>
+        <div class="stat-card"><span>Verified Blue Ticks</span><h2 id="kpi-verified" style="color:var(--primary);">0</h2></div>
         <div class="stat-card"><span>Pending Ticks</span><h2 id="kpi-pending" style="color:var(--warning);">0</h2></div>
-        <div class="stat-card"><span>Active Posts</span><h2 id="kpi-posts">0</h2></div>
+        <div class="stat-card"><span>Total Posts & Reels</span><h2 id="kpi-posts">0</h2></div>
       </div>
 
-      <h4 style="margin-top:20px; font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Quick Control Pages</h4>
+      <h4 style="margin-top:18px; font-size:12.5px; color:var(--text-muted); text-transform:uppercase;">All Admin Functions</h4>
       <div class="hub-grid">
         <div class="hub-btn-card" onclick="openAdminPage('booster', 'Follower Booster')">
           <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--success);"><i class="fa-solid fa-user-plus"></i></div>
           <strong>Follower Booster</strong>
-          <span style="font-size:12px; color:var(--text-muted);">Add up to 1M or decrease followers</span>
+          <span style="font-size:11.5px; color:var(--text-muted);">Add up to 1M or decrease followers</span>
         </div>
 
-        <div class="hub-btn-card" onclick="openAdminPage('users', 'All Users')">
-          <div class="hub-icon" style="background:rgba(0,149,246,0.16); color:var(--primary);"><i class="fa-solid fa-users"></i></div>
-          <strong>Manage Users</strong>
-          <span style="font-size:12px; color:var(--text-muted);">Give or remove Blue Tick directly</span>
+        <div class="hub-btn-card" onclick="openAdminPage('themes', 'Colorful Profile Themes')">
+          <div class="hub-icon" style="background:rgba(168,85,247,0.18); color:var(--purple);"><i class="fa-solid fa-palette"></i></div>
+          <strong>Colorful Profiles</strong>
+          <span style="font-size:11.5px; color:var(--text-muted);">Give Lavender, Pink, Blue, Gold themes</span>
         </div>
 
-        <div class="hub-btn-card" onclick="openAdminPage('verifications', 'Blue Tick Requests')">
+        <div class="hub-btn-card" onclick="openAdminPage('users', 'User Management')">
+          <div class="hub-icon" style="background:rgba(0,149,246,0.16); color:var(--primary);"><i class="fa-solid fa-users-gear"></i></div>
+          <strong>Users & Blue Tick</strong>
+          <span style="font-size:11.5px; color:var(--text-muted);">Blue tick, Ban/Unban & Delete users</span>
+        </div>
+
+        <div class="hub-btn-card" onclick="openAdminPage('verifications', 'Tick Requests')">
           <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--warning);"><i class="fa-solid fa-circle-check"></i></div>
           <strong>Tick Requests</strong>
-          <span style="font-size:12px; color:var(--text-muted);">Approve or reject verification</span>
+          <span style="font-size:11.5px; color:var(--text-muted);">Approve or reject blue tick forms</span>
         </div>
 
-        <div class="hub-btn-card" onclick="openAdminPage('content', 'Posts Moderation')">
-          <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:var(--danger);"><i class="fa-solid fa-photo-film"></i></div>
-          <strong>Posts & Media</strong>
-          <span style="font-size:12px; color:var(--text-muted);">View and delete user posts</span>
+        <div class="hub-btn-card" onclick="openAdminPage('content', 'Posts & Reels Control')">
+          <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:var(--danger);"><i class="fa-solid fa-fire"></i></div>
+          <strong>Posts & Viral Boost</strong>
+          <span style="font-size:11.5px; color:var(--text-muted);">Make posts viral or delete content</span>
         </div>
 
-        <div class="hub-btn-card" style="grid-column: span 2;" onclick="openAdminPage('logs', 'Activity Logs')">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <div class="hub-icon" style="background:rgba(148,163,184,0.16); color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left"></i></div>
-              <div>
-                <strong>Admin Activity Logs</strong>
-                <div style="font-size:12px; color:var(--text-muted);">Complete audit history of all admin actions</div>
-              </div>
-            </div>
-            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
-          </div>
+        <div class="hub-btn-card" onclick="openAdminPage('logs', 'Activity Logs')">
+          <div class="hub-icon" style="background:rgba(148,163,184,0.16); color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <strong>Activity Logs</strong>
+          <span style="font-size:11.5px; color:var(--text-muted);">Complete audit history</span>
         </div>
       </div>
     </section>
@@ -177,17 +186,17 @@
     <section id="page-booster" class="admin-page hidden">
       <div class="panel-box">
         <h3 style="margin-bottom:6px;"><i class="fa-solid fa-bolt" style="color:var(--success);"></i> Follower Booster (Up to 1M+)</h3>
-        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
-          Select any account to add or decrease followers. Generates realistic boy & girl profiles with real DPs that users can open and follow back.
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+          Select any account to add or decrease followers. Generates realistic boy & girl profiles with real DPs.
         </p>
 
         <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Target Account</label>
         <select id="boost-user-select"></select>
 
-        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Number of Followers</label>
-        <input type="number" id="boost-amount" value="1000" placeholder="Enter count" />
+        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Followers Count</label>
+        <input type="number" id="boost-amount" value="1000" />
 
-        <div class="flex gap-2" style="margin-bottom:16px; flex-wrap:wrap;">
+        <div class="flex gap-2" style="margin-bottom:14px; flex-wrap:wrap;">
           <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=100">+100</button>
           <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=1000">+1K</button>
           <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=10000">+10K</button>
@@ -196,28 +205,78 @@
         </div>
 
         <div class="flex gap-2">
-          <button class="btn btn-success" style="flex:1; justify-content:center; padding:13px;" onclick="adminAdjustFollowers(true)">
+          <button class="btn btn-success" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustFollowers(true)">
             <i class="fa-solid fa-plus"></i> Add Followers
           </button>
-          <button class="btn btn-danger" style="flex:1; justify-content:center; padding:13px;" onclick="adminAdjustFollowers(false)">
-            <i class="fa-solid fa-minus"></i> Decrease Followers
+          <button class="btn btn-danger" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustFollowers(false)">
+            <i class="fa-solid fa-minus"></i> Decrease
           </button>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 3: USERS MANAGEMENT -->
+    <!-- PAGE 3: COLORFUL PROFILE THEMES (ADMIN ONLY FEATURE) -->
+    <section id="page-themes" class="admin-page hidden">
+      <div class="panel-box">
+        <h3 style="margin-bottom:6px;"><i class="fa-solid fa-palette" style="color:var(--purple);"></i> Colorful Profile Themes</h3>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+          Sirf Admin hi kisi user ko special colorful profile theme (Lavender, Pink, Sky Blue, Mint, Gold, Sunset) de ya hata sakta hai.
+        </p>
+
+        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Select User</label>
+        <select id="theme-user-select"></select>
+
+        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:8px;">Choose Profile Theme Color</label>
+        <div class="color-swatch-grid">
+          <div class="swatch-card active" onclick="selectThemeColor('lavender', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #e0c3fc, #8ec5fc);"></div>
+            <span>Lavender Aesthetic</span>
+          </div>
+          <div class="swatch-card" onclick="selectThemeColor('rose', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #ff9a9e, #fecfef);"></div>
+            <span>Pink Rose</span>
+          </div>
+          <div class="swatch-card" onclick="selectThemeColor('ocean', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #a1c4fd, #c2e9fb);"></div>
+            <span>Ocean Sky</span>
+          </div>
+          <div class="swatch-card" onclick="selectThemeColor('mint', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #84fab0, #8fd3f4);"></div>
+            <span>Emerald Mint</span>
+          </div>
+          <div class="swatch-card" onclick="selectThemeColor('sunset', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #f6d365, #fda085);"></div>
+            <span>Sunset Gold</span>
+          </div>
+          <div class="swatch-card" onclick="selectThemeColor('royal', this)">
+            <div class="swatch-dot" style="background:linear-gradient(135deg, #667eea, #764ba2);"></div>
+            <span>Royal Violet</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button class="btn btn-purple" style="flex:1; justify-content:center; padding:12px;" onclick="applyProfileTheme(true)">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Apply Colorful Theme
+          </button>
+          <button class="btn btn-secondary" style="flex:1; justify-content:center; padding:12px;" onclick="applyProfileTheme(false)">
+            <i class="fa-solid fa-rotate-left"></i> Remove Color
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: USERS MANAGEMENT (BLUE TICK + BAN + DELETE) -->
     <section id="page-users" class="admin-page hidden">
       <div class="panel-box">
         <input type="text" id="user-search" placeholder="Search username or email..." oninput="renderUsersTable()" />
         <table>
-          <thead><tr><th>User</th><th>Followers</th><th>Tick</th><th>Action</th></tr></thead>
+          <thead><tr><th>User</th><th>Followers</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="users-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- PAGE 4: VERIFICATION REQUESTS -->
+    <!-- PAGE 5: VERIFICATION REQUESTS -->
     <section id="page-verifications" class="admin-page hidden">
       <div class="panel-box">
         <table>
@@ -227,17 +286,18 @@
       </div>
     </section>
 
-    <!-- PAGE 5: CONTENT MODERATION -->
+    <!-- PAGE 6: CONTENT MODERATION & VIRAL BOOST -->
     <section id="page-content" class="admin-page hidden">
       <div class="panel-box">
+        <h4 style="margin-bottom:10px;">Posts & Reels Control (Make Viral or Delete)</h4>
         <table>
-          <thead><tr><th>Media</th><th>Caption</th><th>Likes</th><th>Action</th></tr></thead>
+          <thead><tr><th>Media</th><th>Caption</th><th>Likes</th><th>Actions</th></tr></thead>
           <tbody id="posts-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- PAGE 6: ACTIVITY LOGS -->
+    <!-- PAGE 7: ACTIVITY LOGS -->
     <section id="page-logs" class="admin-page hidden">
       <div class="panel-box">
         <table>
@@ -248,13 +308,13 @@
     </section>
   </div>
 
-  <!-- SMOOTH BOTTOM NAVIGATION -->
+  <!-- BOTTOM NAVIGATION -->
   <nav class="admin-bottom-nav">
     <div class="anav-btn active" id="anav-home" onclick="openAdminPage('home', 'Admin Home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
     <div class="anav-btn" id="anav-booster" onclick="openAdminPage('booster', 'Follower Booster')"><i class="fa-solid fa-user-plus"></i><span>Booster</span></div>
-    <div class="anav-btn" id="anav-users" onclick="openAdminPage('users', 'All Users')"><i class="fa-solid fa-users"></i><span>Users</span></div>
-    <div class="anav-btn" id="anav-verifications" onclick="openAdminPage('verifications', 'Blue Tick Requests')"><i class="fa-solid fa-circle-check"></i><span>Ticks</span></div>
-    <div class="anav-btn" id="anav-content" onclick="openAdminPage('content', 'Posts Moderation')"><i class="fa-solid fa-photo-film"></i><span>Posts</span></div>
+    <div class="anav-btn" id="anav-themes" onclick="openAdminPage('themes', 'Colorful Profiles')"><i class="fa-solid fa-palette"></i><span>Colors</span></div>
+    <div class="anav-btn" id="anav-users" onclick="openAdminPage('users', 'User Management')"><i class="fa-solid fa-users"></i><span>Users</span></div>
+    <div class="anav-btn" id="anav-content" onclick="openAdminPage('content', 'Posts & Viral')"><i class="fa-solid fa-fire"></i><span>Viral</span></div>
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -279,6 +339,7 @@
     const db = firebase.firestore();
 
     let allUsers = [];
+    let selectedThemeKey = 'lavender';
 
     const BOY_PROFILES = [
       ["aaravsharma", "Aarav Sharma", "Living life one day at a time ✨"],
@@ -288,9 +349,7 @@
       ["adityaroy", "Aditya Roy", "Gamer • Coder • Rider 🏍️"],
       ["arjunverma", "Arjun Verma", "Simple boy with big dreams 🌟"],
       ["rahulkumar", "Rahul Kumar", "Bihar ❤️ | Cricket Lover 🏏"],
-      ["amantiwari", "Aman Tiwari", "Always positive vibes ✌️"],
-      ["devmalhotra", "Dev Malhotra", "Entrepreneur | Tech Lover 💻"],
-      ["harshvardhan", "Harsh Vardhan", "Music is my escape 🎶"]
+      ["amantiwari", "Aman Tiwari", "Always positive vibes ✌️"]
     ];
 
     const GIRL_PROFILES = [
@@ -301,8 +360,6 @@
       ["snehapatel", "Sneha Patel", "Art & Coffee Lover ☕🎨"],
       ["poojayadav", "Pooja Yadav", "Queen of my own world 👑"],
       ["kavyanair", "Kavya Nair", "Nature & Sunset Chaser 🌅"],
-      ["riyasinghania", "Riya Singhania", "Keep shining always ✨💖"],
-      ["ishachoudhary", "Isha Choudhary", "Bookworm & Dreamer 📚"],
       ["muskanshaikh", "Muskan Shaikh", "Chasing dreams & sunsets 🌙"]
     ];
 
@@ -370,7 +427,7 @@
         document.getElementById('kpi-users').innerText = allUsers.length;
         document.getElementById('kpi-verified').innerText = allUsers.filter(u => u.isVerified).length;
         renderUsersTable();
-        populateBoostDropdown();
+        populateUserDropdowns();
       });
 
       db.collection('verification_requests').orderBy('createdAt', 'desc').onSnapshot(snap => {
@@ -398,9 +455,12 @@
         document.getElementById('posts-tbody').innerHTML = posts.map(p => `
           <tr>
             <td><img src="${p.mediaUrl}" style="width:42px; height:42px; object-fit:cover; border-radius:8px;" /></td>
-            <td>${p.caption || '-'}</td>
-            <td>${(p.likes || []).length}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="deletePostAdmin('${p.id}')">Delete</button></td>
+            <td>${p.caption || '-'} ${p.isViral ? '<span class="badge badge-green">VIRAL</span>' : ''}</td>
+            <td><strong>${(p.viralLikesCount || (p.likes || []).length).toLocaleString()}</strong></td>
+            <td class="flex gap-2">
+              <button class="btn btn-success btn-sm" onclick="makePostViralAdmin('${p.id}')">Viral +50K</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePostAdmin('${p.id}')">Delete</button>
+            </td>
           </tr>
         `).join('');
       });
@@ -414,12 +474,16 @@
       });
     }
 
-    function populateBoostDropdown() {
-      const sel = document.getElementById('boost-user-select');
-      if (!sel) return;
-      const prev = sel.value;
-      sel.innerHTML = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) — ${(u.followersCount || 0).toLocaleString()}</option>`).join('');
-      if (prev) sel.value = prev;
+    function populateUserDropdowns() {
+      const optionsHtml = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) — ${(u.followersCount || 0).toLocaleString()} followers</option>`).join('');
+      ['boost-user-select', 'theme-user-select'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          const prev = sel.value;
+          sel.innerHTML = optionsHtml;
+          if (prev) sel.value = prev;
+        }
+      });
     }
 
     async function adminAdjustFollowers(isAdd) {
@@ -437,7 +501,25 @@
 
       await db.collection('users').doc(uid).update(updates);
       logAdminAction(isAdd ? `ADD_+${amount}` : `DECREASE_-${amount}`, uid);
-      alert(`Success! @${user.username} ke followers ab ${newCount.toLocaleString()} hain.`);
+      alert(`Done! @${user.username} ke followers ab ${newCount.toLocaleString()} hain.`);
+    }
+
+    // COLORFUL PROFILE THEME FUNCTIONS
+    function selectThemeColor(key, el) {
+      selectedThemeKey = key;
+      document.querySelectorAll('.swatch-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    async function applyProfileTheme(enable) {
+      const uid = document.getElementById('theme-user-select').value;
+      if (!uid) return alert('Select a user first.');
+      const user = allUsers.find(u => u.uid === uid);
+      await db.collection('users').doc(uid).update({
+        profileThemeColor: enable ? selectedThemeKey : ''
+      });
+      logAdminAction(enable ? `SET_THEME_${selectedThemeKey.toUpperCase()}` : 'REMOVE_THEME', uid);
+      alert(enable ? `Colorful theme (${selectedThemeKey}) applied to @${user.username}!` : `Theme removed from @${user.username}.`);
     }
 
     function renderUsersTable() {
@@ -447,11 +529,19 @@
         <tr>
           <td class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-xs" /><div><strong>@${u.username}</strong><br><span style="font-size:11px; color:var(--text-muted);">${u.fullName}</span></div></td>
           <td><strong>${(u.followersCount || 0).toLocaleString()}</strong></td>
-          <td>${u.isVerified ? '<span class="badge badge-blue">Verified</span>' : '<span class="badge">Normal</span>'}</td>
           <td>
+            ${u.isVerified ? '<span class="badge badge-blue">Verified</span>' : '<span class="badge">Normal</span>'}
+            ${u.isBanned ? '<span class="badge badge-red">Banned</span>' : ''}
+            ${u.profileThemeColor ? `<span class="badge badge-green">${u.profileThemeColor}</span>` : ''}
+          </td>
+          <td class="flex gap-2" style="flex-wrap:wrap;">
             <button class="btn ${u.isVerified ? 'btn-warning' : ''} btn-sm" onclick="toggleBlueTick('${u.uid}', ${!u.isVerified})">
-              ${u.isVerified ? 'Remove' : 'Blue Tick'}
+              ${u.isVerified ? 'Remove Tick' : 'Blue Tick'}
             </button>
+            <button class="btn ${u.isBanned ? 'btn-success' : 'btn-secondary'} btn-sm" onclick="toggleBanUser('${u.uid}', ${!u.isBanned})">
+              ${u.isBanned ? 'Unban' : 'Ban'}
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteUserAdmin('${u.uid}', '${u.username}')">Delete</button>
           </td>
         </tr>
       `).join('');
@@ -460,6 +550,28 @@
     async function toggleBlueTick(uid, status) {
       await db.collection('users').doc(uid).update({ isVerified: status });
       logAdminAction(status ? 'GRANT_BLUE_TICK' : 'REVOKE_BLUE_TICK', uid);
+    }
+
+    async function toggleBanUser(uid, status) {
+      await db.collection('users').doc(uid).update({ isBanned: status });
+      logAdminAction(status ? 'BAN_USER' : 'UNBAN_USER', uid);
+    }
+
+    async function deleteUserAdmin(uid, username) {
+      if (!confirm(`Delete @${username} permanently?`)) return;
+      await db.collection('users').doc(uid).delete();
+      await db.collection('usernames').doc(username).delete().catch(() => {});
+      logAdminAction('DELETE_USER', uid);
+    }
+
+    async function makePostViralAdmin(postId) {
+      const boostLikes = Math.floor(45000 + Math.random() * 55000);
+      await db.collection('posts').doc(postId).update({
+        isViral: true,
+        viralLikesCount: boostLikes
+      });
+      logAdminAction('VIRAL_BOOST_POST', postId);
+      alert('Post boosted to Viral (+50K+ likes)!');
     }
 
     async function handleVerification(reqId, uid, approve) {
@@ -475,11 +587,11 @@
     }
 
     function openAdminPage(pageId, title) {
-      ['home', 'booster', 'users', 'verifications', 'content', 'logs'].forEach(p => {
+      ['home', 'booster', 'themes', 'users', 'verifications', 'content', 'logs'].forEach(p => {
         document.getElementById(`page-${p}`).classList.toggle('hidden', p !== pageId);
       });
       document.getElementById('topbar-title').innerText = title;
-      ['home', 'booster', 'users', 'verifications', 'content'].forEach(n => {
+      ['home', 'booster', 'themes', 'users', 'content'].forEach(n => {
         document.getElementById(`anav-${n}`)?.classList.toggle('active', n === pageId);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
