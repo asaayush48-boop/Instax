@@ -159,7 +159,7 @@
     .dm-section-title { padding: 14px 16px 8px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
 
     /* ==========================================
-       IN-APP INSTAGRAM CAMERA + LIVE FILTERS STUDIO
+       IN-APP INSTAGRAM CAMERA + 12 LIVE FILTERS
        ========================================== */
     #creator-studio-page {
       position: fixed; inset: 0; background: #000; color: #fff; z-index: 400;
@@ -169,10 +169,10 @@
     .creator-topbar {
       position: absolute; top: 0; left: 0; right: 0; z-index: 25;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 16px; background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, transparent 100%);
+      padding: 14px 16px; background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
     }
     .selected-music-chip {
-      background: rgba(24, 24, 27, 0.88); border: 1px solid #3f3f46;
+      background: rgba(24, 24, 27, 0.9); border: 1px solid #3f3f46;
       color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px;
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
     }
@@ -180,17 +180,24 @@
       flex: 1; background: #09090b; position: relative;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    #live-cam-video, #captured-preview-img, #captured-preview-video {
+    #live-cam-video {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: filter 0.2s ease;
+    }
+    #live-cam-video.front-mirror {
+      transform: scaleX(-1);
+    }
+    #captured-preview-img, #captured-preview-video {
       width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s ease;
     }
     .cam-side-tools {
-      position: absolute; right: 14px; top: 75px; z-index: 25;
-      display: flex; flex-direction: column; gap: 16px;
+      position: absolute; right: 14px; top: 72px; z-index: 25;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .cam-side-btn {
       width: 42px; height: 42px; border-radius: 50%;
-      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 17px; cursor: pointer;
     }
@@ -199,26 +206,38 @@
       background: var(--danger); color: #fff; font-size: 12px; font-weight: 700;
       padding: 4px 12px; border-radius: 14px; z-index: 25;
     }
+    .active-filter-toast {
+      position: absolute; top: 62px; left: 16px;
+      background: rgba(0,0,0,0.65); color: #fff; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 12px; z-index: 25; pointer-events: none;
+    }
 
-    /* Live Filter Carousel */
+    /* 12 Live Filter Bubbles with Matched Photos & Clear Names */
     .filter-strip {
-      position: absolute; bottom: 14px; left: 0; right: 0; z-index: 25;
-      display: flex; gap: 10px; padding: 6px 14px; overflow-x: auto; scrollbar-width: none;
+      position: absolute; bottom: 10px; left: 0; right: 0; z-index: 25;
+      display: flex; gap: 11px; padding: 8px 14px; overflow-x: auto; scrollbar-width: none;
+      background: linear-gradient(0deg, rgba(0,0,0,0.72) 0%, transparent 100%);
     }
     .filter-strip::-webkit-scrollbar { display: none; }
     .filter-bubble {
-      flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+      flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+      width: 64px;
     }
     .filter-circle {
-      width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4);
+      width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
       overflow: hidden; background: #222; transition: transform 0.15s, border-color 0.15s;
     }
-    .filter-bubble.active .filter-circle { border-color: #fff; transform: scale(1.1); box-shadow: 0 0 0 2px var(--primary); }
+    .filter-bubble.active .filter-circle { border-color: #fff; transform: scale(1.09); box-shadow: 0 0 0 2.5px var(--primary); }
     .filter-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .filter-label { font-size: 10.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+    .filter-label {
+      font-size: 10.5px; font-weight: 600; color: #fff; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+    }
+    .filter-bubble.active .filter-label { color: #38bdf8; }
 
     /* Shutter & Mode Dock */
-    .creator-bottom-dock { padding: 12px 16px 18px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 25; }
+    .creator-bottom-dock { padding: 10px 16px 16px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 25; }
     .shutter-row { width: 100%; display: flex; justify-content: space-around; align-items: center; }
     .shutter-outer {
       width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff;
@@ -476,7 +495,7 @@
   </main>
 
   <!-- ==========================================
-       IN-APP INSTAGRAM CAMERA + LIVE FILTERS STUDIO
+       IN-APP INSTAGRAM CAMERA + 12 NAMED FILTERS
        ========================================== -->
   <div id="creator-studio-page" class="hidden">
     <div class="creator-topbar">
@@ -489,9 +508,10 @@
       <span id="creator-next-btn" style="color:var(--primary); font-weight:700; font-size:16px; cursor:pointer;" onclick="publishFromCreator()">Share</span>
     </div>
 
-    <!-- Side Controls: Flip Camera, Retake -->
+    <div id="active-filter-toast" class="active-filter-toast">Filter: Normal</div>
+
     <div class="cam-side-tools">
-      <div class="cam-side-btn" onclick="flipInAppCamera()" title="Flip Camera"><i class="fa-solid fa-camera-rotate"></i></div>
+      <div class="cam-side-btn" onclick="flipInAppCamera()" title="Flip Front/Back Camera"><i class="fa-solid fa-camera-rotate"></i></div>
       <div class="cam-side-btn" onclick="openMusicPicker()" title="Music"><i class="fa-solid fa-music"></i></div>
       <div class="cam-side-btn hidden" id="retake-cam-btn" onclick="resetToLiveCamera()" title="Retake"><i class="fa-solid fa-rotate-left"></i></div>
     </div>
@@ -504,7 +524,7 @@
       <img id="captured-preview-img" class="hidden" src="" />
       <video id="captured-preview-video" class="hidden" loop playsinline controls></video>
 
-      <!-- Live Filter Bubbles -->
+      <!-- 12 Named Filters with Filter-Matched Sample Photos -->
       <div class="filter-strip" id="filter-strip"></div>
     </div>
 
@@ -514,7 +534,6 @@
       <input type="text" id="creator-caption-input" placeholder="Write caption... Tag @instax to go Viral!" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:4px;" />
     </div>
 
-    <!-- Shutter + Gallery + Mode Switcher -->
     <div class="creator-bottom-dock">
       <div class="shutter-row">
         <div class="cam-side-btn" onclick="document.getElementById('creator-file-input').click()" title="Gallery">
@@ -525,7 +544,7 @@
           <div class="shutter-inner"></div>
         </div>
 
-        <div class="cam-side-btn" onclick="flipInAppCamera()" title="Switch Camera">
+        <div class="cam-side-btn" onclick="flipInAppCamera()" title="Flip Camera">
           <i class="fa-solid fa-arrows-rotate"></i>
         </div>
       </div>
@@ -887,25 +906,30 @@
     let isRecordingReel = false;
     let recTimerInterval = null;
     let activeCssFilter = 'none';
+    let activeFilterName = 'Normal';
 
+    // 12 Named Filters with Filter-Matched Sample Photos
     const INSTA_FILTERS = [
-      { name: 'Normal', css: 'none' },
-      { name: 'Paris Glow', css: 'brightness(1.08) contrast(1.06) saturate(1.25) sepia(0.12)' },
-      { name: 'Tokyo Neon', css: 'contrast(1.22) saturate(1.45) hue-rotate(-12deg)' },
-      { name: 'Vintage', css: 'sepia(0.38) contrast(1.12) brightness(0.96)' },
-      { name: 'Noir B&W', css: 'grayscale(1) contrast(1.25)' },
-      { name: 'Cyber Blue', css: 'saturate(1.3) hue-rotate(15deg) contrast(1.1)' },
-      { name: 'Sunset', css: 'sepia(0.25) saturate(1.5) brightness(1.05)' },
-      { name: 'Vivid Pop', css: 'saturate(1.6) contrast(1.12)' }
+      { name: 'Normal', css: 'none', thumb: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160' },
+      { name: 'Paris Glow', css: 'brightness(1.09) contrast(1.06) saturate(1.28) sepia(0.14)', thumb: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=160' },
+      { name: 'Tokyo Neon', css: 'contrast(1.25) saturate(1.5) hue-rotate(-14deg)', thumb: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=160' },
+      { name: 'Golden Hour', css: 'sepia(0.32) saturate(1.55) brightness(1.06)', thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=160' },
+      { name: 'B&W Noir', css: 'grayscale(1) contrast(1.3)', thumb: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160' },
+      { name: 'Cyber Blue', css: 'saturate(1.35) hue-rotate(18deg) contrast(1.12)', thumb: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=160' },
+      { name: 'Retro Film', css: 'sepia(0.42) contrast(1.08) brightness(0.95)', thumb: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=160' },
+      { name: 'Sakura Pink', css: 'hue-rotate(-22deg) saturate(1.35) brightness(1.06)', thumb: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=160' },
+      { name: 'Emerald', css: 'hue-rotate(35deg) saturate(1.3) contrast(1.08)', thumb: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=160' },
+      { name: 'Vivid Pop', css: 'saturate(1.68) contrast(1.15)', thumb: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160' },
+      { name: 'Dramatic', css: 'contrast(1.38) brightness(0.92) saturate(0.85)', thumb: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160' },
+      { name: 'Warm Velvet', css: 'sepia(0.2) saturate(1.25) contrast(1.14)', thumb: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160' }
     ];
 
-    // Reliable Built-in Audio Engine + Real Audio Streams (Guaranteed to play!)
     const BUILTIN_MUSIC = [
-      { title: "Trending Phonk Beat", artist: "InstaX Studio", synthPreset: 0, url: "https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" },
-      { title: "Chill Lo-Fi Nights", artist: "Aayush Beats", synthPreset: 1, url: "https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg" },
-      { title: "Romantic Piano Melody", artist: "InstaX Music", synthPreset: 2, url: "" },
-      { title: "Epic Gaming Trap", artist: "Bass Nation", synthPreset: 3, url: "" },
-      { title: "Desi Vibe Groove", artist: "Street Rhythm", synthPreset: 4, url: "" }
+      { title: "Trending Phonk Beat", artist: "InstaX Studio", synthPreset: 0 },
+      { title: "Chill Lo-Fi Nights", artist: "Aayush Beats", synthPreset: 1 },
+      { title: "Romantic Piano Melody", artist: "InstaX Music", synthPreset: 2 },
+      { title: "Epic Gaming Trap", artist: "Bass Nation", synthPreset: 3 },
+      { title: "Desi Vibe Groove", artist: "Street Rhythm", synthPreset: 4 }
     ];
 
     let audioCtx = null;
@@ -922,7 +946,6 @@
       stopAllMusicPlayback();
       if (!trackObj) return;
 
-      // If custom uploaded MP3 or direct blob URL
       if (trackObj.isCustomFile && trackObj.url) {
         activeAudioEl.src = trackObj.url;
         activeAudioEl.loop = true;
@@ -930,17 +953,16 @@
         return;
       }
 
-      // Built-in Web Audio Beat Synthesizer (100% immune to CORS / network blocks!)
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
         const scales = [
-          [220, 261.63, 329.63, 392.00, 329.63, 261.63], // Phonk
-          [261.63, 293.66, 329.63, 392.00, 440.00, 392.00], // Lo-Fi
-          [329.63, 392.00, 493.88, 523.25, 493.88, 392.00], // Piano
-          [146.83, 174.61, 220.00, 146.83, 261.63, 220.00], // Trap
-          [293.66, 329.63, 369.99, 440.00, 369.99, 329.63]  // Desi Groove
+          [220, 261.63, 329.63, 392.00, 329.63, 261.63],
+          [261.63, 293.66, 329.63, 392.00, 440.00, 392.00],
+          [329.63, 392.00, 493.88, 523.25, 493.88, 392.00],
+          [146.83, 174.61, 220.00, 146.83, 261.63, 220.00],
+          [293.66, 329.63, 369.99, 440.00, 369.99, 329.63]
         ];
         const notes = scales[(trackObj.synthPreset || 0) % scales.length];
         let step = 0;
@@ -1148,17 +1170,19 @@
     }
 
     // ==========================================
-    // IN-APP LIVE CAMERA + REAL FILTERS + MUSIC
+    // IN-APP LIVE CAMERA (FIXED FRONT MIRROR) + 12 NAMED FILTERS
     // ==========================================
     async function openCreatorStudio(mode = 'POST') {
       selectedCreatorFile = null;
       selectedMusicObj = null;
       activeCssFilter = 'none';
+      activeFilterName = 'Normal';
       stopAllMusicPlayback();
 
       document.getElementById('creator-caption-input').value = '';
       document.getElementById('selected-music-name').innerText = 'Add music';
       document.getElementById('clear-music-x').classList.add('hidden');
+      document.getElementById('active-filter-toast').innerText = 'Filter: Normal';
       document.getElementById('creator-studio-page').classList.remove('hidden');
 
       renderFilterStrip();
@@ -1173,6 +1197,8 @@
       const prevVid = document.getElementById('captured-preview-video');
 
       liveVid.classList.remove('hidden');
+      // Mirror horizontally ONLY when using Front Camera so selfie orientation is completely natural
+      liveVid.classList.toggle('front-mirror', camFacingMode === 'user');
       prevImg.classList.add('hidden');
       prevVid.classList.add('hidden');
       document.getElementById('retake-cam-btn').classList.add('hidden');
@@ -1180,12 +1206,11 @@
 
       try {
         liveCamStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: camFacingMode, width: { ideal: 1080 }, height: { ideal: 1920 } },
+          video: { facingMode: { ideal: camFacingMode } },
           audio: true
         });
         liveVid.srcObject = liveCamStream;
       } catch (err) {
-        // Fallback if camera permission denied: allow gallery picker seamlessly
         console.warn('Camera fallback:', err);
       }
     }
@@ -1222,19 +1247,20 @@
 
     function renderFilterStrip() {
       const strip = document.getElementById('filter-strip');
-      const sampleThumb = currentUserData?.avatar || "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=120";
       strip.innerHTML = INSTA_FILTERS.map((f, idx) => `
-        <div class="filter-bubble ${idx === 0 ? 'active' : ''}" onclick="applyLiveFilter('${f.css}', this)">
+        <div class="filter-bubble ${idx === 0 ? 'active' : ''}" onclick="applyLiveFilter('${f.css}', '${f.name}', this)">
           <div class="filter-circle">
-            <img src="${sampleThumb}" style="filter:${f.css};" />
+            <img src="${f.thumb}" style="filter:${f.css};" loading="lazy" />
           </div>
           <span class="filter-label">${f.name}</span>
         </div>
       `).join('');
     }
 
-    function applyLiveFilter(cssFilter, el) {
+    function applyLiveFilter(cssFilter, filterName, el) {
       activeCssFilter = cssFilter;
+      activeFilterName = filterName;
+      document.getElementById('active-filter-toast').innerText = `Filter: ${filterName}`;
       document.querySelectorAll('.filter-bubble').forEach(b => b.classList.remove('active'));
       el.classList.add('active');
 
@@ -1243,8 +1269,8 @@
       document.getElementById('captured-preview-video').style.filter = cssFilter;
     }
 
-    // Bake active CSS filter into a real JPEG File so uploaded photo keeps the filter permanently
-    function bakeFilterToImageFile(sourceEl, filterCss) {
+    // Bake active filter + upright orientation (un-mirrored for front camera) into JPEG
+    function bakeFilterToImageFile(sourceEl, filterCss, mirrorHorizontal = false) {
       return new Promise(resolve => {
         const canvas = document.createElement('canvas');
         const w = sourceEl.videoWidth || sourceEl.naturalWidth || 720;
@@ -1253,6 +1279,10 @@
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.filter = filterCss || 'none';
+        if (mirrorHorizontal) {
+          ctx.translate(w, 0);
+          ctx.scale(-1, 1);
+        }
         ctx.drawImage(sourceEl, 0, 0, w, h);
         canvas.toBlob(blob => {
           resolve(new File([blob], `instax_${Date.now()}.jpg`, { type: 'image/jpeg' }));
@@ -1268,7 +1298,6 @@
       }
 
       if (creatorMode === 'REEL') {
-        // Toggle Video Reel Recording inside app
         if (!isRecordingReel) {
           reelChunks = [];
           reelRecorder = new MediaRecorder(liveCamStream);
@@ -1281,6 +1310,7 @@
             const prevVid = document.getElementById('captured-preview-video');
             prevVid.src = url;
             prevVid.style.filter = activeCssFilter;
+            prevVid.style.transform = camFacingMode === 'user' ? 'scaleX(-1)' : 'none';
             prevVid.classList.remove('hidden');
             prevVid.play();
             document.getElementById('retake-cam-btn').classList.remove('hidden');
@@ -1304,13 +1334,14 @@
           reelRecorder.stop();
         }
       } else {
-        // Capture Photo with Active Filter
-        const file = await bakeFilterToImageFile(liveVid, activeCssFilter);
+        const isFront = camFacingMode === 'user';
+        const file = await bakeFilterToImageFile(liveVid, activeCssFilter, isFront);
         selectedCreatorFile = file;
         const url = URL.createObjectURL(file);
         liveVid.classList.add('hidden');
         const prevImg = document.getElementById('captured-preview-img');
         prevImg.src = url;
+        prevImg.style.filter = 'none'; // Already baked into image!
         prevImg.classList.remove('hidden');
         document.getElementById('retake-cam-btn').classList.remove('hidden');
         stopInAppCamera();
@@ -1330,6 +1361,7 @@
         const prevVid = document.getElementById('captured-preview-video');
         prevVid.src = url;
         prevVid.style.filter = activeCssFilter;
+        prevVid.style.transform = 'none';
         prevVid.classList.remove('hidden');
         prevVid.play();
       } else {
@@ -1340,7 +1372,7 @@
       }
     }
 
-    // MUSIC PICKER WITH WORKING SOUND PLAYBACK
+    // MUSIC PICKER
     function openMusicPicker() {
       openModal('music-modal');
       const list = document.getElementById('music-tracks-list');
@@ -1376,7 +1408,6 @@
       playMusicTrack(selectedMusicObj);
       closeModal('music-modal');
 
-      // Upload audio in background so others can hear it too
       uploadToCloudinary(file).then(cloudUrl => {
         if (selectedMusicObj) selectedMusicObj.url = cloudUrl;
       }).catch(() => {});
@@ -1398,12 +1429,9 @@
 
       try {
         let fileToUpload = selectedCreatorFile;
-        // If image was picked from gallery and a filter was applied, bake filter before upload
-        if (fileToUpload.type.startsWith('image') && activeCssFilter !== 'none') {
-          const imgEl = document.getElementById('captured-preview-img');
-          if (imgEl && imgEl.complete) {
-            fileToUpload = await bakeFilterToImageFile(imgEl, activeCssFilter);
-          }
+        const imgEl = document.getElementById('captured-preview-img');
+        if (fileToUpload.type.startsWith('image') && activeCssFilter !== 'none' && !imgEl.classList.contains('hidden') && imgEl.style.filter !== 'none') {
+          fileToUpload = await bakeFilterToImageFile(imgEl, activeCssFilter, false);
         }
 
         const isVideo = fileToUpload.type.startsWith('video');
@@ -1417,7 +1445,7 @@
         const viralViewsCount = isTaggedInstax ? Math.floor(150000 + Math.random() * 650000) : 0;
 
         if (creatorMode === 'STORY') {
-          await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: activeCssFilter, caption, music: musicData, timestamp: Date.now(), views: [], likes: [] });
+          await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, timestamp: Date.now(), views: [], likes: [] });
         } else if (creatorMode === 'REEL') {
           await db.collection('reels').add({
             uid: currentUser.uid, videoUrl: mediaUrl, filterCss: activeCssFilter, caption, music: musicData, hashtags, taggedUsernames,
@@ -1427,7 +1455,7 @@
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         } else {
           await db.collection('posts').add({
-            uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: activeCssFilter, caption, music: musicData, hashtags, taggedUsernames,
+            uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, hashtags, taggedUsernames,
             likes: [], commentsCount: 0, isDeleted: false, isViral: isTaggedInstax, viralLikesCount,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
@@ -1892,7 +1920,6 @@
       if (!listBox.innerHTML) listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">Not following anyone yet.</p>';
     }
 
-    // FULLSCREEN POST VIEWER WITH LIKE, COMMENT, SHARE, SAVE
     function openFullPostViewer(opts) {
       lightboxState = {
         postId: opts.postId || null,
