@@ -2,285 +2,260 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstaX Admin Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>InstaX Control Center</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
       --bg: #090d16;
-      --sidebar: #101624;
-      --card: #151d2e;
-      --border: #243049;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #283548;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --primary: #0095f6;
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
-      --purple: #8b5cf6;
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 76px; }
     .hidden { display: none !important; }
     .flex { display: flex; }
     .items-center { align-items: center; }
     .justify-between { justify-content: space-between; }
     .gap-2 { gap: 8px; }
 
-    @keyframes pageSlide {
+    @keyframes pageSmooth {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    section { animation: pageSlide 0.28s var(--spring) both; }
 
     #admin-login-screen { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-box { background: var(--card); border: 1px solid var(--border); padding: 32px; border-radius: 18px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-    .login-box h2 { margin-bottom: 8px; color: var(--primary); }
-    .login-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+    .login-box { background: var(--surface); border: 1px solid var(--border); padding: 28px; border-radius: 18px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
 
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 15px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s, opacity 0.15s; }
+    .topbar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 18px 16px; }
+    .admin-page { animation: pageSmooth 0.28s var(--spring) both; }
+
+    .btn { background: var(--primary); color: #fff; border: none; padding: 11px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.14s var(--spring), opacity 0.2s; }
     .btn:active { transform: scale(0.96); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
     .btn-warning { background: var(--warning); color: #000; }
-    .btn-purple { background: var(--purple); }
-    .btn-secondary { background: #232f46; color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; }
 
-    input, select { width: 100%; padding: 12px 13px; border-radius: 10px; border: 1px solid var(--border); background: #0d1320; color: var(--text); font-size: 13.5px; margin-bottom: 12px; outline: none; }
+    input, select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: #0b1120; color: var(--text); font-size: 14px; margin-bottom: 12px; outline: none; }
     input:focus, select:focus { border-color: var(--primary); }
 
-    .sidebar { width: 250px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .brand { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 22px; padding-left: 10px; display: flex; align-items: center; gap: 8px; }
-    .nav-item { padding: 11px 14px; border-radius: 11px; cursor: pointer; color: var(--text-muted); font-size: 13.5px; font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; transition: 0.18s; }
-    .nav-item.active, .nav-item:hover { background: rgba(0,149,246,0.16); color: var(--primary); font-weight: 600; }
+    /* Home Hub Grid Buttons */
+    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+    .hub-btn-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 14px; cursor: pointer; transition: transform 0.16s var(--spring), border-color 0.2s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .hub-btn-card:active { transform: scale(0.96); border-color: var(--primary); }
+    .hub-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
 
-    .main-wrap { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
-    .topbar { background: var(--sidebar); border-bottom: 1px solid var(--border); padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .content-area { padding: 24px; max-width: 1200px; width: 100%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 14px; }
+    .stat-card span { font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .stat-card h2 { font-size: 26px; margin-top: 4px; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 14px; cursor: pointer; transition: transform 0.18s; }
-    .stat-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .stat-card span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-    .stat-card h2 { font-size: 28px; margin-top: 8px; }
-
-    .panel-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; overflow-x: auto; margin-bottom: 20px; }
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; overflow-x: auto; margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    th, td { padding: 12px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; }
     .avatar-xs { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .badge { padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+    .badge { padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
     .badge-blue { background: rgba(0,149,246,0.2); color: #38bdf8; }
     .badge-green { background: rgba(16,185,129,0.2); color: #34d399; }
     .badge-yellow { background: rgba(245,158,11,0.2); color: #fbbf24; }
 
-    @media (max-width: 768px) {
-      body { flex-direction: column; }
-      .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; border-right: none; border-bottom: 1px solid var(--border); gap: 6px; }
-      .brand, .sidebar-footer { display: none; }
-      .nav-item { margin-bottom: 0; white-space: nowrap; padding: 9px 12px; }
+    /* Smooth Floating Admin Bottom Nav */
+    .admin-bottom-nav {
+      position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 600px; margin: 0 auto;
+      background: rgba(17, 24, 39, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 28px; height: 56px;
+      display: flex; justify-content: space-around; align-items: center; z-index: 100;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.45);
     }
+    .anav-btn { color: var(--text-muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 6px 10px; border-radius: 14px; transition: 0.18s; }
+    .anav-btn i { font-size: 17px; }
+    .anav-btn.active { color: var(--primary); background: rgba(0,149,246,0.12); font-weight: 600; }
   </style>
 </head>
 <body>
 
+  <!-- LOGIN SCREEN -->
   <div id="admin-login-screen">
     <div class="login-box">
-      <h2><i class="fa-solid fa-shield-halved"></i> InstaX Control Center</h2>
-      <p>Independent Community Admin Portal • <strong>asaayush48@gmail.com</strong></p>
-      <div id="login-error" style="color:var(--danger); font-size:13px; margin-bottom:12px;"></div>
-      <input type="email" id="admin-email" value="asaayush48@gmail.com" placeholder="Admin Gmail" />
-      <input type="password" id="admin-pass" placeholder="Enter Admin Password" onkeypress="if(event.key==='Enter') adminLogin()" />
+      <div style="width:52px; height:52px; border-radius:14px; background:rgba(0,149,246,0.15); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 12px;">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h2 style="margin-bottom:6px;">InstaX Control Center</h2>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:18px;">Administrator Access • asaayush48@gmail.com</p>
+      <div id="login-error" style="color:var(--danger); font-size:13px; margin-bottom:10px;"></div>
+      <input type="email" id="admin-email" value="asaayush48@gmail.com" placeholder="Admin Email" />
+      <input type="password" id="admin-pass" placeholder="Admin Password" onkeypress="if(event.key==='Enter') adminLogin()" />
       <button class="btn" style="width:100%; justify-content:center; padding:12px;" onclick="adminLogin()">
-        <i class="fa-solid fa-right-to-bracket"></i> Access Admin Dashboard
+        <i class="fa-solid fa-right-to-bracket"></i> Open Dashboard
       </button>
     </div>
   </div>
 
-  <!-- SEPARATE PAGE NAVIGATION SIDEBAR -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand"><i class="fa-solid fa-bolt"></i> InstaX Admin</div>
-      <div class="nav-item active" id="nav-dashboard" onclick="switchSection('dashboard', 'Dashboard Overview')"><i class="fa-solid fa-chart-pie"></i> Dashboard</div>
-      <div class="nav-item" id="nav-followers" onclick="switchSection('followers', 'Follower Booster')"><i class="fa-solid fa-user-plus"></i> Followers Booster</div>
-      <div class="nav-item" id="nav-likes" onclick="switchSection('likes', 'Likes Booster')"><i class="fa-solid fa-heart"></i> Likes Booster</div>
-      <div class="nav-item" id="nav-views" onclick="switchSection('views', 'Video & Post Views Booster')"><i class="fa-solid fa-eye"></i> Views Booster</div>
-      <div class="nav-item" id="nav-users" onclick="switchSection('users', 'User Management')"><i class="fa-solid fa-users"></i> Users & Blue Tick</div>
-      <div class="nav-item" id="nav-verifications" onclick="switchSection('verifications', 'Verification Requests')"><i class="fa-solid fa-circle-check"></i> Tick Requests</div>
-      <div class="nav-item" id="nav-content" onclick="switchSection('content', 'Content Moderation')"><i class="fa-solid fa-photo-film"></i> Posts & Reels</div>
-      <div class="nav-item" id="nav-logs" onclick="switchSection('logs', 'Admin Activity Logs')"><i class="fa-solid fa-clock-rotate-left"></i> Logs</div>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-bolt" style="color:var(--primary); font-size:18px;"></i>
+      <strong id="topbar-title" style="font-size:16px;">Admin Home</strong>
     </div>
-    <div class="sidebar-footer">
-      <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="adminLogout()">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout
-      </button>
-    </div>
-  </aside>
-
-  <div class="main-wrap">
-    <div class="topbar">
-      <h3 id="page-title">Dashboard Overview</h3>
-      <span style="font-size:12px; color:var(--text-muted);">asaayush48@gmail.com</span>
-    </div>
-
-    <div class="content-area">
-      <!-- PAGE 1: DASHBOARD -->
-      <section id="sec-dashboard">
-        <div class="stats-grid">
-          <div class="stat-card" onclick="switchSection('users', 'User Management')"><span>Total Users</span><h2 id="kpi-users">0</h2></div>
-          <div class="stat-card" onclick="switchSection('users', 'User Management')"><span>Verified Blue Ticks</span><h2 id="kpi-verified" style="color:var(--primary);">0</h2></div>
-          <div class="stat-card" onclick="switchSection('verifications', 'Verification Requests')"><span>Pending Requests</span><h2 id="kpi-pending" style="color:var(--warning);">0</h2></div>
-          <div class="stat-card" onclick="switchSection('content', 'Content Moderation')"><span>Total Posts & Reels</span><h2 id="kpi-posts" style="color:var(--success);">0</h2></div>
-        </div>
-        <div class="panel-box">
-          <h4 style="margin-bottom:12px;">Quick Admin Controls</h4>
-          <div class="flex gap-2" style="flex-wrap:wrap;">
-            <button class="btn" onclick="switchSection('followers', 'Follower Booster')"><i class="fa-solid fa-user-plus"></i> Boost Followers</button>
-            <button class="btn btn-danger" onclick="switchSection('likes', 'Likes Booster')"><i class="fa-solid fa-heart"></i> Boost Likes</button>
-            <button class="btn btn-purple" onclick="switchSection('views', 'Video & Post Views Booster')"><i class="fa-solid fa-eye"></i> Boost Views</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 2: FOLLOWER BOOSTER -->
-      <section id="sec-followers" class="hidden">
-        <div class="panel-box" style="max-width: 560px;">
-          <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-user-plus" style="color:var(--primary)"></i> Followers Booster (Up to 1M+)</h3>
-          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
-            Alag-alag ladka aur ladki ke realistic names, DPs, aur nested followers ke saath followers add ya decrease karein.
-          </p>
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Select User Account</label>
-          <select id="boost-user-select"></select>
-
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Followers Amount</label>
-          <input type="number" id="boost-amount" value="1000" />
-
-          <div class="flex gap-2" style="margin-bottom: 16px; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=100">+100</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=1000">+1K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=10000">+10K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=100000">+100K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=1000000">+1M</button>
-          </div>
-
-          <div class="flex gap-2">
-            <button class="btn btn-success" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustFollowers(true)">
-              <i class="fa-solid fa-plus"></i> Add Followers
-            </button>
-            <button class="btn btn-danger" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustFollowers(false)">
-              <i class="fa-solid fa-minus"></i> Decrease Followers
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 3: LIKES BOOSTER -->
-      <section id="sec-likes" class="hidden">
-        <div class="panel-box" style="max-width: 560px;">
-          <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-heart" style="color:var(--danger)"></i> Likes Booster</h3>
-          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
-            Kisi bhi Post ya Reel par bot accounts se likes badhayein ya ghatayein.
-          </p>
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Select Post or Reel</label>
-          <select id="boost-like-target"></select>
-
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Likes Count</label>
-          <input type="number" id="boost-like-amount" value="500" />
-
-          <div class="flex gap-2" style="margin-bottom: 16px; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-like-amount').value=50">+50</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-like-amount').value=500">+500</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-like-amount').value=5000">+5K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-like-amount').value=50000">+50K</button>
-          </div>
-
-          <div class="flex gap-2">
-            <button class="btn btn-success" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustLikes(true)">
-              <i class="fa-solid fa-heart"></i> Add Likes
-            </button>
-            <button class="btn btn-danger" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustLikes(false)">
-              <i class="fa-solid fa-minus"></i> Decrease Likes
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 4: VIEWS BOOSTER -->
-      <section id="sec-views" class="hidden">
-        <div class="panel-box" style="max-width: 560px;">
-          <h3 style="margin-bottom: 6px;"><i class="fa-solid fa-eye" style="color:var(--purple)"></i> Video & Post Views Booster</h3>
-          <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
-            Jab bots video dekhenge to views badhenge—yahan se kisi bhi Post ya Reel ke views badhayein ya ghatayein.
-          </p>
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Select Post or Reel</label>
-          <select id="boost-view-target"></select>
-
-          <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Views Count</label>
-          <input type="number" id="boost-view-amount" value="5000" />
-
-          <div class="flex gap-2" style="margin-bottom: 16px; flex-wrap: wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-view-amount').value=500">+500</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-view-amount').value=5000">+5K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-view-amount').value=50000">+50K</button>
-            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-view-amount').value=1000000">+1M Views</button>
-          </div>
-
-          <div class="flex gap-2">
-            <button class="btn btn-purple" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustViews(true)">
-              <i class="fa-solid fa-eye"></i> Add Views
-            </button>
-            <button class="btn btn-danger" style="flex:1; justify-content:center; padding:12px;" onclick="adminAdjustViews(false)">
-              <i class="fa-solid fa-minus"></i> Decrease Views
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 5: USERS -->
-      <section id="sec-users" class="hidden">
-        <div class="panel-box">
-          <input type="text" id="user-search" placeholder="Search users..." oninput="renderUsersTable()" />
-          <table>
-            <thead><tr><th>User</th><th>Email</th><th>Followers</th><th>Verification</th><th>Actions</th></tr></thead>
-            <tbody id="users-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- PAGE 6: BLUE TICK REQUESTS -->
-      <section id="sec-verifications" class="hidden">
-        <div class="panel-box">
-          <table>
-            <thead><tr><th>Username</th><th>Full Name</th><th>Category</th><th>Link</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="verifications-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- PAGE 7: CONTENT MODERATION -->
-      <section id="sec-content" class="hidden">
-        <div class="panel-box">
-          <table>
-            <thead><tr><th>Type</th><th>Media</th><th>Caption</th><th>Likes</th><th>Views</th><th>Action</th></tr></thead>
-            <tbody id="posts-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- PAGE 8: LOGS -->
-      <section id="sec-logs" class="hidden">
-        <div class="panel-box">
-          <table>
-            <thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Target</th></tr></thead>
-            <tbody id="logs-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+    <button class="btn btn-danger btn-sm" onclick="adminLogout()"><i class="fa-solid fa-power-off"></i> Logout</button>
   </div>
+
+  <div class="container">
+    <!-- PAGE 1: HOME HUB (ALL BUTTONS IN ONE CLEAN VIEW) -->
+    <section id="page-home" class="admin-page">
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Users</span><h2 id="kpi-users">0</h2></div>
+        <div class="stat-card"><span>Blue Ticks</span><h2 id="kpi-verified" style="color:var(--primary);">0</h2></div>
+        <div class="stat-card"><span>Pending Ticks</span><h2 id="kpi-pending" style="color:var(--warning);">0</h2></div>
+        <div class="stat-card"><span>Active Posts</span><h2 id="kpi-posts">0</h2></div>
+      </div>
+
+      <h4 style="margin-top:20px; font-size:13px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">Quick Control Pages</h4>
+      <div class="hub-grid">
+        <div class="hub-btn-card" onclick="openAdminPage('booster', 'Follower Booster')">
+          <div class="hub-icon" style="background:rgba(16,185,129,0.16); color:var(--success);"><i class="fa-solid fa-user-plus"></i></div>
+          <strong>Follower Booster</strong>
+          <span style="font-size:12px; color:var(--text-muted);">Add up to 1M or decrease followers</span>
+        </div>
+
+        <div class="hub-btn-card" onclick="openAdminPage('users', 'All Users')">
+          <div class="hub-icon" style="background:rgba(0,149,246,0.16); color:var(--primary);"><i class="fa-solid fa-users"></i></div>
+          <strong>Manage Users</strong>
+          <span style="font-size:12px; color:var(--text-muted);">Give or remove Blue Tick directly</span>
+        </div>
+
+        <div class="hub-btn-card" onclick="openAdminPage('verifications', 'Blue Tick Requests')">
+          <div class="hub-icon" style="background:rgba(245,158,11,0.16); color:var(--warning);"><i class="fa-solid fa-circle-check"></i></div>
+          <strong>Tick Requests</strong>
+          <span style="font-size:12px; color:var(--text-muted);">Approve or reject verification</span>
+        </div>
+
+        <div class="hub-btn-card" onclick="openAdminPage('content', 'Posts Moderation')">
+          <div class="hub-icon" style="background:rgba(239,68,68,0.16); color:var(--danger);"><i class="fa-solid fa-photo-film"></i></div>
+          <strong>Posts & Media</strong>
+          <span style="font-size:12px; color:var(--text-muted);">View and delete user posts</span>
+        </div>
+
+        <div class="hub-btn-card" style="grid-column: span 2;" onclick="openAdminPage('logs', 'Activity Logs')">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="hub-icon" style="background:rgba(148,163,184,0.16); color:#cbd5e1;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+              <div>
+                <strong>Admin Activity Logs</strong>
+                <div style="font-size:12px; color:var(--text-muted);">Complete audit history of all admin actions</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: FOLLOWER BOOSTER -->
+    <section id="page-booster" class="admin-page hidden">
+      <div class="panel-box">
+        <h3 style="margin-bottom:6px;"><i class="fa-solid fa-bolt" style="color:var(--success);"></i> Follower Booster (Up to 1M+)</h3>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:16px;">
+          Select any account to add or decrease followers. Generates realistic boy & girl profiles with real DPs that users can open and follow back.
+        </p>
+
+        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Target Account</label>
+        <select id="boost-user-select"></select>
+
+        <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Number of Followers</label>
+        <input type="number" id="boost-amount" value="1000" placeholder="Enter count" />
+
+        <div class="flex gap-2" style="margin-bottom:16px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=100">+100</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=1000">+1K</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=10000">+10K</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=100000">+100K</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('boost-amount').value=1000000">+1M (10 Lakh)</button>
+        </div>
+
+        <div class="flex gap-2">
+          <button class="btn btn-success" style="flex:1; justify-content:center; padding:13px;" onclick="adminAdjustFollowers(true)">
+            <i class="fa-solid fa-plus"></i> Add Followers
+          </button>
+          <button class="btn btn-danger" style="flex:1; justify-content:center; padding:13px;" onclick="adminAdjustFollowers(false)">
+            <i class="fa-solid fa-minus"></i> Decrease Followers
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: USERS MANAGEMENT -->
+    <section id="page-users" class="admin-page hidden">
+      <div class="panel-box">
+        <input type="text" id="user-search" placeholder="Search username or email..." oninput="renderUsersTable()" />
+        <table>
+          <thead><tr><th>User</th><th>Followers</th><th>Tick</th><th>Action</th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 4: VERIFICATION REQUESTS -->
+    <section id="page-verifications" class="admin-page hidden">
+      <div class="panel-box">
+        <table>
+          <thead><tr><th>User</th><th>Name</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="verifications-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTENT MODERATION -->
+    <section id="page-content" class="admin-page hidden">
+      <div class="panel-box">
+        <table>
+          <thead><tr><th>Media</th><th>Caption</th><th>Likes</th><th>Action</th></tr></thead>
+          <tbody id="posts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAGE 6: ACTIVITY LOGS -->
+    <section id="page-logs" class="admin-page hidden">
+      <div class="panel-box">
+        <table>
+          <thead><tr><th>Time</th><th>Action</th><th>Target</th></tr></thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- SMOOTH BOTTOM NAVIGATION -->
+  <nav class="admin-bottom-nav">
+    <div class="anav-btn active" id="anav-home" onclick="openAdminPage('home', 'Admin Home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+    <div class="anav-btn" id="anav-booster" onclick="openAdminPage('booster', 'Follower Booster')"><i class="fa-solid fa-user-plus"></i><span>Booster</span></div>
+    <div class="anav-btn" id="anav-users" onclick="openAdminPage('users', 'All Users')"><i class="fa-solid fa-users"></i><span>Users</span></div>
+    <div class="anav-btn" id="anav-verifications" onclick="openAdminPage('verifications', 'Blue Tick Requests')"><i class="fa-solid fa-circle-check"></i><span>Ticks</span></div>
+    <div class="anav-btn" id="anav-content" onclick="openAdminPage('content', 'Posts Moderation')"><i class="fa-solid fa-photo-film"></i><span>Posts</span></div>
+  </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -304,7 +279,6 @@
     const db = firebase.firestore();
 
     let allUsers = [];
-    let allContent = [];
 
     const BOY_PROFILES = [
       ["aaravsharma", "Aarav Sharma", "Living life one day at a time ✨"],
@@ -313,15 +287,10 @@
       ["kabirkhan", "Kabir Khan", "Photographer & Explorer 📸"],
       ["adityaroy", "Aditya Roy", "Gamer • Coder • Rider 🏍️"],
       ["arjunverma", "Arjun Verma", "Simple boy with big dreams 🌟"],
-      ["rahulkumar", "Rahul Kumar", "Cricket Lover 🏏 | Good Vibes"],
+      ["rahulkumar", "Rahul Kumar", "Bihar ❤️ | Cricket Lover 🏏"],
       ["amantiwari", "Aman Tiwari", "Always positive vibes ✌️"],
-      ["devmalhotra", "Dev Malhotra", "Tech & Lifestyle 💻"],
-      ["harshvardhan", "Harsh Vardhan", "Music is my escape 🎶"],
-      ["siddharthjain", "Siddharth Jain", "Foodie & Traveler 🍕✈️"],
-      ["nikhildubey", "Nikhil Dubey", "Stay humble, hustle hard 🔥"],
-      ["karanoberoi", "Karan Oberoi", "Gym & Fitness 🏋️‍♂️"],
-      ["abhishekyadav", "Abhishek Yadav", "Nature & Photography 🌿"],
-      ["ankitraj", "Ankit Raj", "Creating my own sunshine ☀️"]
+      ["devmalhotra", "Dev Malhotra", "Entrepreneur | Tech Lover 💻"],
+      ["harshvardhan", "Harsh Vardhan", "Music is my escape 🎶"]
     ];
 
     const GIRL_PROFILES = [
@@ -334,11 +303,6 @@
       ["kavyanair", "Kavya Nair", "Nature & Sunset Chaser 🌅"],
       ["riyasinghania", "Riya Singhania", "Keep shining always ✨💖"],
       ["ishachoudhary", "Isha Choudhary", "Bookworm & Dreamer 📚"],
-      ["tanyasaxena", "Tanya Saxena", "Good vibes only 🦋"],
-      ["meghasharma", "Megha Sharma", "Happiness looks gorgeous on you 💕"],
-      ["divyamishra", "Divya Mishra", "Capturing moments 📷✨"],
-      ["swatipandey", "Swati Pandey", "Simple & Classy 🌷"],
-      ["nishaagarwal", "Nisha Agarwal", "Love, Laugh, Live ❤️"],
       ["muskanshaikh", "Muskan Shaikh", "Chasing dreams & sunsets 🌙"]
     ];
 
@@ -361,10 +325,10 @@
           gender: isGirl ? 'Female' : 'Male',
           category: isGirl ? 'Fashion & Lifestyle' : 'Digital creator',
           avatar: `https://randomuser.me/api/portraits/${genderFolder}/${picIdx}.jpg`,
-          followersCount: Math.floor(120 + Math.random() * 4800),
-          followingCount: Math.floor(80 + Math.random() * 650),
-          postsCount: Math.floor(2 + Math.random() * 25),
-          isVerified: i % 9 === 0,
+          followersCount: Math.floor(150 + Math.random() * 4500),
+          followingCount: Math.floor(80 + Math.random() * 600),
+          postsCount: Math.floor(2 + Math.random() * 20),
+          isVerified: i % 8 === 0,
           isBoostedAccount: true
         });
       }
@@ -376,10 +340,8 @@
       const pass = document.getElementById('admin-pass').value;
       const errBox = document.getElementById('login-error');
       errBox.innerText = '';
-
       if (email !== SUPER_ADMIN_EMAIL) return errBox.innerText = 'Access Denied: Only asaayush48@gmail.com allowed.';
-      if (!pass) return errBox.innerText = 'Please enter password.';
-
+      if (!pass) return errBox.innerText = 'Enter Admin Password.';
       try { await auth.signInWithEmailAndPassword(email, pass); }
       catch (e) { errBox.innerText = e.message; }
     }
@@ -397,9 +359,7 @@
 
     async function logAdminAction(action, targetId) {
       await db.collection('activity_logs').add({
-        adminEmail: SUPER_ADMIN_EMAIL,
-        action,
-        targetId,
+        adminEmail: SUPER_ADMIN_EMAIL, action, targetId,
         timestamp: firebase.firestore.FieldValue.serverTimestamp()
       });
     }
@@ -410,7 +370,7 @@
         document.getElementById('kpi-users').innerText = allUsers.length;
         document.getElementById('kpi-verified').innerText = allUsers.filter(u => u.isVerified).length;
         renderUsersTable();
-        populateDropdowns();
+        populateBoostDropdown();
       });
 
       db.collection('verification_requests').orderBy('createdAt', 'desc').onSnapshot(snap => {
@@ -421,7 +381,6 @@
             <td><strong>@${r.username}</strong></td>
             <td>${r.fullName}</td>
             <td>${r.category}</td>
-            <td><a href="${r.link}" target="_blank" style="color:var(--primary);">Link</a></td>
             <td><span class="badge ${r.status === 'approved' ? 'badge-green' : 'badge-yellow'}">${r.status.toUpperCase()}</span></td>
             <td>
               ${r.status === 'pending' ? `
@@ -433,71 +392,40 @@
         `).join('');
       });
 
-      // Listen to both Posts and Reels for Likes & Views Boosting
-      Promise.all([
-        db.collection('posts').orderBy('createdAt', 'desc').limit(30).get(),
-        db.collection('reels').orderBy('createdAt', 'desc').limit(30).get()
-      ]).then(() => {});
-
-      db.collection('posts').orderBy('createdAt', 'desc').limit(30).onSnapshot(async pSnap => {
-        const rSnap = await db.collection('reels').orderBy('createdAt', 'desc').limit(30).get();
-        const posts = pSnap.docs.map(d => ({ id: d.id, col: 'posts', ...d.data() })).filter(p => !p.isDeleted);
-        const reels = rSnap.docs.map(d => ({ id: d.id, col: 'reels', mediaUrl: d.data().videoUrl, ...d.data() }));
-        allContent = [...posts, ...reels];
-
-        document.getElementById('kpi-posts').innerText = allContent.length;
-        populateDropdowns();
-
-        document.getElementById('posts-tbody').innerHTML = allContent.map(p => {
-          const totalLikes = (p.likes || []).length + (p.boostedLikes || 0);
-          const totalViews = p.viewsCount || 0;
-          return `
-            <tr>
-              <td><span class="badge badge-blue">${p.col === 'reels' ? 'REEL' : 'POST'}</span></td>
-              <td>${p.col === 'reels' ? '<i class="fa-solid fa-film" style="font-size:22px;"></i>' : `<img src="${p.mediaUrl}" style="width:42px; height:42px; object-fit:cover; border-radius:6px;" />`}</td>
-              <td>${p.caption || '-'}</td>
-              <td><strong>${totalLikes.toLocaleString()}</strong></td>
-              <td><strong>${totalViews.toLocaleString()}</strong></td>
-              <td><button class="btn btn-danger btn-sm" onclick="deleteContentAdmin('${p.col}', '${p.id}')">Delete</button></td>
-            </tr>
-          `;
-        }).join('');
+      db.collection('posts').orderBy('createdAt', 'desc').limit(30).onSnapshot(snap => {
+        const posts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p.isDeleted);
+        document.getElementById('kpi-posts').innerText = posts.length;
+        document.getElementById('posts-tbody').innerHTML = posts.map(p => `
+          <tr>
+            <td><img src="${p.mediaUrl}" style="width:42px; height:42px; object-fit:cover; border-radius:8px;" /></td>
+            <td>${p.caption || '-'}</td>
+            <td>${(p.likes || []).length}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deletePostAdmin('${p.id}')">Delete</button></td>
+          </tr>
+        `).join('');
       });
 
       db.collection('activity_logs').orderBy('timestamp', 'desc').limit(30).onSnapshot(snap => {
         document.getElementById('logs-tbody').innerHTML = snap.docs.map(d => {
           const l = d.data();
-          const t = l.timestamp ? l.timestamp.toDate().toLocaleString() : 'Just now';
-          return `<tr><td>${t}</td><td>${l.adminEmail}</td><td><strong>${l.action}</strong></td><td>${l.targetId}</td></tr>`;
+          const t = l.timestamp ? l.timestamp.toDate().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : 'Now';
+          return `<tr><td>${t}</td><td><strong>${l.action}</strong></td><td style="font-size:11px;">${l.targetId}</td></tr>`;
         }).join('');
       });
     }
 
-    function populateDropdowns() {
-      const userSel = document.getElementById('boost-user-select');
-      if (userSel) {
-        const prev = userSel.value;
-        userSel.innerHTML = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) — ${(u.followersCount || 0).toLocaleString()} followers</option>`).join('');
-        if (prev) userSel.value = prev;
-      }
-
-      const contentOptions = allContent.map(c => {
-        const totalLikes = (c.likes || []).length + (c.boostedLikes || 0);
-        const totalViews = c.viewsCount || 0;
-        const label = (c.caption || 'Untitled').slice(0, 28);
-        return `<option value="${c.col}|${c.id}">[${c.col.toUpperCase()}] ${label} — ${totalLikes} likes • ${totalViews} views</option>`;
-      }).join('');
-
-      const likeSel = document.getElementById('boost-like-target');
-      const viewSel = document.getElementById('boost-view-target');
-      if (likeSel) { const p = likeSel.value; likeSel.innerHTML = contentOptions; if (p) likeSel.value = p; }
-      if (viewSel) { const p = viewSel.value; viewSel.innerHTML = contentOptions; if (p) viewSel.value = p; }
+    function populateBoostDropdown() {
+      const sel = document.getElementById('boost-user-select');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = allUsers.map(u => `<option value="${u.uid}">@${u.username} (${u.fullName}) — ${(u.followersCount || 0).toLocaleString()}</option>`).join('');
+      if (prev) sel.value = prev;
     }
 
     async function adminAdjustFollowers(isAdd) {
       const uid = document.getElementById('boost-user-select').value;
       const amount = parseInt(document.getElementById('boost-amount').value, 10);
-      if (!uid || isNaN(amount) || amount <= 0) return alert('Valid user aur number daalein.');
+      if (!uid || isNaN(amount) || amount <= 0) return alert('Valid account aur number select karein.');
 
       const user = allUsers.find(u => u.uid === uid);
       const currentCount = user?.followersCount || 0;
@@ -508,38 +436,8 @@
       else if (newCount === 0) updates.boostedFollowersSample = [];
 
       await db.collection('users').doc(uid).update(updates);
-      logAdminAction(isAdd ? `ADD_FOLLOWERS_+${amount}` : `DECREASE_FOLLOWERS_-${amount}`, uid);
-      alert(`Done! @${user.username} ke followers ab ${newCount.toLocaleString()} ho gaye hain.`);
-    }
-
-    async function adminAdjustLikes(isAdd) {
-      const val = document.getElementById('boost-like-target').value;
-      const amount = parseInt(document.getElementById('boost-like-amount').value, 10);
-      if (!val || isNaN(amount) || amount <= 0) return alert('Post/Reel aur valid number chunein.');
-
-      const [col, id] = val.split('|');
-      const item = allContent.find(c => c.id === id);
-      const currentBoosted = item?.boostedLikes || 0;
-      const newBoosted = isAdd ? (currentBoosted + amount) : Math.max(0, currentBoosted - amount);
-
-      await db.collection(col).doc(id).update({ boostedLikes: newBoosted });
-      logAdminAction(isAdd ? `ADD_LIKES_+${amount}` : `DECREASE_LIKES_-${amount}`, id);
-      alert(`Done! Likes updated.`);
-    }
-
-    async function adminAdjustViews(isAdd) {
-      const val = document.getElementById('boost-view-target').value;
-      const amount = parseInt(document.getElementById('boost-view-amount').value, 10);
-      if (!val || isNaN(amount) || amount <= 0) return alert('Post/Reel aur valid number chunein.');
-
-      const [col, id] = val.split('|');
-      const item = allContent.find(c => c.id === id);
-      const currentViews = item?.viewsCount || 0;
-      const newViews = isAdd ? (currentViews + amount) : Math.max(0, currentViews - amount);
-
-      await db.collection(col).doc(id).update({ viewsCount: newViews });
-      logAdminAction(isAdd ? `ADD_VIEWS_+${amount}` : `DECREASE_VIEWS_-${amount}`, id);
-      alert(`Done! Views ab ${newViews.toLocaleString()} ho gaye hain.`);
+      logAdminAction(isAdd ? `ADD_+${amount}` : `DECREASE_-${amount}`, uid);
+      alert(`Success! @${user.username} ke followers ab ${newCount.toLocaleString()} hain.`);
     }
 
     function renderUsersTable() {
@@ -548,12 +446,11 @@
       document.getElementById('users-tbody').innerHTML = filtered.map(u => `
         <tr>
           <td class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-xs" /><div><strong>@${u.username}</strong><br><span style="font-size:11px; color:var(--text-muted);">${u.fullName}</span></div></td>
-          <td>${u.email}</td>
           <td><strong>${(u.followersCount || 0).toLocaleString()}</strong></td>
-          <td>${u.isVerified ? '<span class="badge badge-blue">Verified</span>' : '<span class="badge">Standard</span>'}</td>
+          <td>${u.isVerified ? '<span class="badge badge-blue">Verified</span>' : '<span class="badge">Normal</span>'}</td>
           <td>
-            <button class="btn ${u.isVerified ? 'btn-warning' : 'btn-sm'}" onclick="toggleBlueTick('${u.uid}', ${!u.isVerified})">
-              ${u.isVerified ? 'Remove Tick' : 'Give Blue Tick'}
+            <button class="btn ${u.isVerified ? 'btn-warning' : ''} btn-sm" onclick="toggleBlueTick('${u.uid}', ${!u.isVerified})">
+              ${u.isVerified ? 'Remove' : 'Blue Tick'}
             </button>
           </td>
         </tr>
@@ -568,24 +465,24 @@
     async function handleVerification(reqId, uid, approve) {
       await db.collection('verification_requests').doc(reqId).update({ status: approve ? 'approved' : 'rejected' });
       if (approve) await db.collection('users').doc(uid).update({ isVerified: true });
-      logAdminAction(approve ? 'APPROVE_VERIFICATION' : 'REJECT_VERIFICATION', uid);
+      logAdminAction(approve ? 'APPROVE_TICK' : 'REJECT_TICK', uid);
     }
 
-    async function deleteContentAdmin(col, id) {
-      if (!confirm('Delete this content?')) return;
-      if (col === 'posts') await db.collection('posts').doc(id).update({ isDeleted: true });
-      else await db.collection('reels').doc(id).delete();
-      logAdminAction('DELETE_CONTENT', id);
+    async function deletePostAdmin(postId) {
+      if (!confirm('Delete post?')) return;
+      await db.collection('posts').doc(postId).update({ isDeleted: true });
+      logAdminAction('DELETE_POST', postId);
     }
 
-    function switchSection(sec, title) {
-      ['dashboard', 'followers', 'likes', 'views', 'users', 'verifications', 'content', 'logs'].forEach(s => {
-        document.getElementById(`sec-${s}`).classList.add('hidden');
-        document.getElementById(`nav-${s}`)?.classList.remove('active');
+    function openAdminPage(pageId, title) {
+      ['home', 'booster', 'users', 'verifications', 'content', 'logs'].forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('hidden', p !== pageId);
       });
-      document.getElementById(`sec-${sec}`).classList.remove('hidden');
-      document.getElementById(`nav-${sec}`)?.classList.add('active');
-      if (title) document.getElementById('page-title').innerText = title;
+      document.getElementById('topbar-title').innerText = title;
+      ['home', 'booster', 'users', 'verifications', 'content'].forEach(n => {
+        document.getElementById(`anav-${n}`)?.classList.toggle('active', n === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
