@@ -73,8 +73,8 @@
     .verified-badge { display: inline-flex; align-items: center; margin-left: 5px; vertical-align: middle; flex-shrink: 0; }
     .verified-badge svg { width: 16px; height: 16px; fill: #0095f6; }
 
-    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; transition: transform 0.16s var(--spring), opacity 0.2s; }
-    .btn:active { transform: scale(0.96); }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; transition: transform 0.12s var(--spring), opacity 0.15s; }
+    .btn:active { transform: scale(0.95); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-secondary { background: var(--surface-2); color: var(--text); }
     .btn-indigo { background: var(--indigo); color: #fff; }
@@ -93,7 +93,6 @@
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
 
-    /* Auth Screen */
     #auth-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: var(--bg); z-index: 999; position: fixed; inset: 0; max-width: 480px; margin: auto; }
     .brand-logo { font-family: 'Grand Hotel', cursive; font-size: 52px; text-align: center; margin-bottom: 24px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .auth-msg { font-size: 13px; text-align: center; margin-bottom: 12px; min-height: 18px; }
@@ -102,7 +101,6 @@
     header.app-topbar .logo { font-family: 'Grand Hotel', cursive; font-size: 29px; }
     .badge-dot { position: absolute; top: -4px; right: -6px; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: 700; }
 
-    /* Stories Bar */
     .stories-bar { display: flex; gap: 12px; padding: 8px 16px 12px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
     .stories-bar::-webkit-scrollbar { display: none; }
     .story-item { display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer; }
@@ -112,7 +110,6 @@
     .add-story-icon { position: absolute; bottom: 0; right: 0; background: var(--text); color: var(--bg); width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid var(--bg); }
     .story-name { font-size: 11.5px; margin-top: 5px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Feed Post */
     .post-card { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
     .avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
@@ -171,11 +168,15 @@
     .dashboard-card strong { font-size: 13.5px; display: block; }
     .dashboard-card span { font-size: 12px; color: var(--text-muted); }
     .prof-3-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .prof-3-btns button { background: var(--surface-2); color: var(--text); border: none; padding: 8px 6px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .prof-3-btns button { background: var(--surface-2); color: var(--text); border: none; padding: 8px 6px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.1s; }
+    .prof-3-btns button:active { transform: scale(0.95); }
     .highlights-row { display: flex; gap: 14px; padding: 14px 16px 8px; overflow-x: auto; }
     .highlight-circle { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; }
-    .prof-5-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; }
-    .prof-5-tab { text-align: center; padding: 11px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; }
+
+    /* Fixed 5-Tab Bar so every tab taps cleanly */
+    .prof-5-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; position: relative; z-index: 20; }
+    .prof-5-tab { text-align: center; padding: 12px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; user-select: none; }
+    .prof-5-tab:active { background: var(--surface-2); }
     .prof-5-tab.active { color: var(--text); border-bottom-color: var(--text); }
 
     /* Subpages & Settings */
@@ -291,10 +292,10 @@
     </div>
 
     <div class="dm-filters">
-      <div class="dm-pill active" onclick="filterDmTab(this, 'all')"><i class="fa-solid fa-sliders"></i> Filters <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></div>
-      <div class="dm-pill" onclick="filterDmTab(this, 'primary')"><span class="red-status-dot"></span> Primary <span id="dm-primary-count" style="color:var(--text-muted);"></span></div>
-      <div class="dm-pill" onclick="filterDmTab(this, 'requests')">Requests</div>
-      <div class="dm-pill" onclick="filterDmTab(this, 'general')">General</div>
+      <div class="dm-pill active" onclick="filterDmTab(this)"><i class="fa-solid fa-sliders"></i> Filters <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></div>
+      <div class="dm-pill" onclick="filterDmTab(this)"><span class="red-status-dot"></span> Primary <span id="dm-primary-count" style="color:var(--text-muted);"></span></div>
+      <div class="dm-pill" onclick="filterDmTab(this)">Requests</div>
+      <div class="dm-pill" onclick="filterDmTab(this)">General</div>
     </div>
 
     <div id="chat-list"></div>
@@ -337,7 +338,7 @@
           <div id="prof-avatar-plus" class="prof-plus-badge" onclick="openCreatorStudio('STORY')">+</div>
         </div>
         <div class="prof-stats-row">
-          <div><strong id="stat-posts">0</strong><span>posts</span></div>
+          <div onclick="loadProfileGrid('posts')"><strong id="stat-posts">0</strong><span>posts</span></div>
           <div onclick="openFollowersModal()"><strong id="stat-followers">0</strong><span>followers</span></div>
           <div><strong id="stat-following">0</strong><span>following</span></div>
         </div>
@@ -369,12 +370,13 @@
       </div>
     </div>
 
+    <!-- Fixed 5 Profile Tabs -->
     <div class="prof-5-tabs">
       <div class="prof-5-tab active" id="ptab-posts" onclick="loadProfileGrid('posts')"><i class="fa-solid fa-table-cells"></i></div>
-      <div class="prof-5-tab" id="ptab-sub" onclick="loadProfileGrid('posts')"><i class="fa-solid fa-crown"></i></div>
+      <div class="prof-5-tab" id="ptab-sub" onclick="loadProfileGrid('sub')"><i class="fa-solid fa-crown"></i></div>
       <div class="prof-5-tab" id="ptab-reels" onclick="loadProfileGrid('reels')"><i class="fa-solid fa-clapperboard"></i></div>
       <div class="prof-5-tab" id="ptab-saved" onclick="loadProfileGrid('saved')"><i class="fa-regular fa-bookmark"></i></div>
-      <div class="prof-5-tab" id="ptab-tagged" onclick="loadProfileGrid('posts')"><i class="fa-regular fa-id-badge"></i></div>
+      <div class="prof-5-tab" id="ptab-tagged" onclick="loadProfileGrid('tagged')"><i class="fa-regular fa-id-badge"></i></div>
     </div>
 
     <div id="profile-grid-container">
@@ -555,7 +557,7 @@
     </div>
   </div>
 
-  <!-- FOLLOWERS LIST MODAL (SHOWS REAL + ADMIN BOOSTED REALISTIC FOLLOWERS) -->
+  <!-- FOLLOWERS LIST MODAL (TAP ANY ACCOUNT TO OPEN FULL PROFILE) -->
   <div id="followers-modal" class="modal hidden" onclick="if(event.target===this) closeModal('followers-modal')">
     <div class="modal-box">
       <div class="sheet-handle"></div>
@@ -709,6 +711,7 @@
     let currentUser = null;
     let currentUserData = null;
     let viewedProfileData = null;
+    let viewedProfileUid = null;
     let activePostId = null;
     let activeChatId = null;
     let activeChatPeer = null;
@@ -717,6 +720,7 @@
     let audioChunks = [];
     let currentStoryObj = null;
     let usersCache = {};
+    let followingSet = new Set(); // Local instant cache for 0ms follow/unfollow
     let creatorMode = 'POST';
 
     const BLUE_TICK_HTML = `
@@ -773,7 +777,7 @@
         usersCache[uid] = doc.data();
         return usersCache[uid];
       }
-      return { username: 'user', fullName: 'InstaX User', avatar: 'https://via.placeholder.com/100', isVerified: false };
+      return { uid, username: 'user', fullName: 'InstaX User', avatar: 'https://via.placeholder.com/100', isVerified: false };
     }
 
     function renderBadge(isVerified) { return isVerified ? BLUE_TICK_HTML : ''; }
@@ -854,6 +858,11 @@
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
         }
+
+        // Preload who currentUser follows for 0ms instant button state
+        db.collection('followers').where('followerId', '==', user.uid).onSnapshot(fSnap => {
+          followingSet = new Set(fSnap.docs.map(d => d.data().followingId));
+        });
 
         userRef.onSnapshot(doc => {
           if (doc.exists) {
@@ -1153,19 +1162,19 @@
       });
     }
 
-    // PROFILE, FOLLOWERS LIST MODAL & EDIT PROFILE
+    // ==========================================
+    // PROFILE (SUPPORTS BOTH REAL & BOOSTED ACCOUNTS)
+    // ==========================================
     function openMyProfile() {
       switchTab('profile');
       viewUserProfile(currentUser.uid);
     }
 
-    async function viewUserProfile(uid) {
-      switchTab('profile');
-      const doc = await db.collection('users').doc(uid).get();
-      if (!doc.exists) return;
-      const u = doc.data();
+    function renderProfileObject(u) {
       viewedProfileData = u;
-      const isMe = uid === currentUser.uid;
+      viewedProfileUid = u.uid;
+      const isMe = u.uid === currentUser.uid;
+      const isBoosted = !!u.isBoostedAccount;
 
       document.getElementById('prof-username-top').innerHTML = `${u.username} ${renderBadge(u.isVerified)}`;
       document.getElementById('prof-avatar').src = u.avatar;
@@ -1186,12 +1195,84 @@
       if (isMe) {
         actions.innerHTML = `<button onclick="openEditProfilePage()">Edit profile</button><button onclick="openQRModal()">Share profile</button><button onclick="openModal('bluetick-modal')">Subscription</button>`;
       } else {
-        const followDoc = await db.collection('followers').doc(`${uid}_${currentUser.uid}`).get();
-        const isFollowing = followDoc.exists;
-        actions.innerHTML = `<button id="follow-action-btn" style="${isFollowing ? '' : 'background:var(--indigo); color:#fff;'}" onclick="toggleFollow('${uid}')">${isFollowing ? 'Following' : 'Follow'}</button><button onclick="startChatWith('${uid}')">Message</button><button onclick="openQRModal()">Share</button>`;
+        const isFollowing = followingSet.has(u.uid);
+        actions.innerHTML = `
+          <button id="follow-action-btn" style="${isFollowing ? '' : 'background:var(--indigo); color:#fff;'}" onclick="toggleFollowInstant('${u.uid}', ${isBoosted})">${isFollowing ? 'Following' : 'Follow'}</button>
+          <button onclick="${isBoosted ? `alert('Message sent to @${u.username}')` : `startChatWith('${u.uid}')`}">Message</button>
+          <button onclick="openQRModal()">Share</button>
+        `;
       }
 
-      loadProfileGrid('posts', uid);
+      loadProfileGrid('posts', u.uid);
+    }
+
+    async function viewUserProfile(uid, customBoostedObj = null) {
+      switchTab('profile');
+      if (customBoostedObj) {
+        usersCache[uid] = customBoostedObj;
+        renderProfileObject(customBoostedObj);
+        return;
+      }
+      if (usersCache[uid]) {
+        renderProfileObject(usersCache[uid]);
+      }
+      const doc = await db.collection('users').doc(uid).get();
+      if (doc.exists) {
+        const u = doc.data();
+        usersCache[uid] = u;
+        renderProfileObject(u);
+      }
+    }
+
+    // 0ms ZERO-LAG INSTANT FOLLOW / UNFOLLOW
+    function toggleFollowInstant(targetUid, isBoosted = false, listBtnEl = null) {
+      if (!currentUser || targetUid === currentUser.uid) return;
+
+      const currentlyFollowing = followingSet.has(targetUid);
+      const nextState = !currentlyFollowing;
+
+      // 1. Update local state & UI IMMEDIATELY (0ms lag)
+      if (nextState) followingSet.add(targetUid);
+      else followingSet.delete(targetUid);
+
+      const profileBtn = document.getElementById('follow-action-btn');
+      if (profileBtn && viewedProfileUid === targetUid) {
+        profileBtn.innerText = nextState ? 'Following' : 'Follow';
+        profileBtn.style.background = nextState ? '' : 'var(--indigo)';
+        profileBtn.style.color = nextState ? '' : '#fff';
+      }
+      if (listBtnEl) {
+        listBtnEl.innerText = nextState ? 'Following' : 'Follow back';
+        listBtnEl.className = `btn ${nextState ? 'btn-secondary' : 'btn-indigo'}`;
+      }
+
+      if (viewedProfileData && viewedProfileUid === targetUid) {
+        viewedProfileData.followersCount = Math.max(0, (viewedProfileData.followersCount || 0) + (nextState ? 1 : -1));
+        document.getElementById('stat-followers').innerText = formatInstaCount(viewedProfileData.followersCount);
+      }
+      if (currentUserData) {
+        currentUserData.followingCount = Math.max(0, (currentUserData.followingCount || 0) + (nextState ? 1 : -1));
+      }
+
+      if (isBoosted) return; // Boosted accounts update locally without slow Firestore roundtrip
+
+      // 2. Sync Firestore in background without blocking UI
+      const followId = `${targetUid}_${currentUser.uid}`;
+      const ref = db.collection('followers').doc(followId);
+
+      if (nextState) {
+        Promise.all([
+          ref.set({ followerId: currentUser.uid, followingId: targetUid, createdAt: firebase.firestore.FieldValue.serverTimestamp() }),
+          db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(1) }),
+          db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(1) })
+        ]).then(() => sendNotification(targetUid, 'follow', 'started following you.')).catch(() => {});
+      } else {
+        Promise.all([
+          ref.delete(),
+          db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }),
+          db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) })
+        ]).catch(() => {});
+      }
     }
 
     async function openFollowersModal() {
@@ -1199,23 +1280,90 @@
       openModal('followers-modal');
       document.getElementById('followers-modal-title').innerText = `Followers (${formatInstaCount(viewedProfileData.followersCount || 0)})`;
       const listBox = document.getElementById('followers-modal-list');
-      listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Loading followers...</p>';
+      listBox.innerHTML = '';
 
-      let html = '';
-      // 1. Real followers from Firestore
-      const snap = await db.collection('followers').where('followingId', '==', viewedProfileData.uid).limit(20).get();
+      // 1. Boosted accounts with clickable full profile + real Boy/Girl DP
+      const boosted = viewedProfileData.boostedFollowersSample || [];
+      window._boostedMap = {};
+      for (const b of boosted) {
+        window._boostedMap[b.uid] = b;
+        listBox.innerHTML += `
+          <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${b.uid}', window._boostedMap['${b.uid}'])">
+            <div class="flex items-center gap-2">
+              <img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
+              <div>
+                <div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div>
+              </div>
+            </div>
+            <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
+          </div>
+        `;
+      }
+
+      // 2. Real followers from Firestore
+      const snap = await db.collection('followers').where('followingId', '==', viewedProfileData.uid).limit(25).get();
       for (const doc of snap.docs) {
         const u = await getUserProfile(doc.data().followerId);
-        html += `<div class="flex items-center gap-2" style="padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${u.uid}')"><img src="${u.avatar}" class="avatar-sm" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div></div></div>`;
+        listBox.innerHTML += `
+          <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${u.uid}')">
+            <div class="flex items-center gap-2">
+              <img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
+              <div>
+                <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
+              </div>
+            </div>
+            <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
+          </div>
+        `;
       }
 
-      // 2. Admin-boosted realistic followers
-      const boosted = viewedProfileData.boostedFollowersSample || [];
-      for (const b of boosted) {
-        html += `<div class="flex items-center gap-2" style="padding:8px 0; border-bottom:1px solid var(--border);"><img src="${b.avatar}" class="avatar-sm" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div></div></div>`;
+      if (!listBox.innerHTML) {
+        listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">No followers yet.</p>';
+      }
+    }
+
+    // FIXED 5 PROFILE TABS (GRID, SUBSCRIPTION, REELS, SAVED, TAGGED)
+    async function loadProfileGrid(tab, uid = viewedProfileUid || currentUser.uid) {
+      ['posts', 'sub', 'reels', 'saved', 'tagged'].forEach(t => {
+        const el = document.getElementById(`ptab-${t}`);
+        if (el) el.classList.toggle('active', t === tab);
+      });
+
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = '';
+
+      if (viewedProfileData?.isBoostedAccount) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">No ${tab} yet</div>`;
+        return;
       }
 
-      listBox.innerHTML = html || '<p style="font-size:13px; color:var(--text-muted);">No followers yet.</p>';
+      if (tab === 'reels') {
+        const snap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        snap.forEach(doc => grid.innerHTML += `<div class="grid-item"><video src="${doc.data().videoUrl}"></video></div>`);
+      } else if (tab === 'saved') {
+        if (uid === currentUser.uid) {
+          for (const pid of (currentUserData.savedPosts || [])) {
+            const pDoc = await db.collection('posts').doc(pid).get();
+            if (pDoc.exists) grid.innerHTML += `<div class="grid-item"><img src="${pDoc.data().mediaUrl}" /></div>`;
+          }
+        }
+      } else if (tab === 'sub' || tab === 'tagged') {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">${tab === 'sub' ? 'Subscriber-only posts appear here' : 'Photos and videos you are tagged in'}</div>`;
+        return;
+      } else {
+        const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        snap.forEach(doc => {
+          const p = doc.data();
+          if (p.isDeleted) return;
+          grid.innerHTML += `<div class="grid-item">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+        });
+      }
+
+      if (!grid.innerHTML) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">No ${tab} yet</div>`;
+      }
     }
 
     function openSettingsPage() {
@@ -1282,51 +1430,6 @@
       finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
     }
 
-    async function toggleFollow(targetUid) {
-      if (!currentUser || targetUid === currentUser.uid) return;
-      const followId = `${targetUid}_${currentUser.uid}`;
-      const ref = db.collection('followers').doc(followId);
-      try {
-        const doc = await ref.get();
-        if (doc.exists) {
-          await ref.delete();
-          await db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) });
-          await db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) });
-        } else {
-          await ref.set({ followerId: currentUser.uid, followingId: targetUid, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-          await db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(1) });
-          await db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(1) });
-          sendNotification(targetUid, 'follow', 'started following you.');
-        }
-        viewUserProfile(targetUid);
-        loadSuggestedUsers();
-      } catch (e) { alert('Follow failed: ' + e.message); }
-    }
-
-    async function loadProfileGrid(tab, uid = currentUser.uid) {
-      ['posts', 'sub', 'reels', 'saved', 'tagged'].forEach(t => document.getElementById(`ptab-${t}`)?.classList.remove('active'));
-      document.getElementById(`ptab-${tab}`)?.classList.add('active');
-      const grid = document.getElementById('profile-grid');
-      grid.innerHTML = '';
-
-      if (tab === 'reels') {
-        const snap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
-        snap.forEach(doc => grid.innerHTML += `<div class="grid-item"><video src="${doc.data().videoUrl}"></video></div>`);
-      } else if (tab === 'saved' && uid === currentUser.uid) {
-        for (const pid of (currentUserData.savedPosts || [])) {
-          const pDoc = await db.collection('posts').doc(pid).get();
-          if (pDoc.exists) grid.innerHTML += `<div class="grid-item"><img src="${pDoc.data().mediaUrl}" /></div>`;
-        }
-      } else {
-        const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
-        snap.forEach(doc => {
-          const p = doc.data();
-          if (p.isDeleted) return;
-          grid.innerHTML += `<div class="grid-item">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
-        });
-      }
-    }
-
     function updateVerificationUI() {
       if (!currentUserData) return;
       const box = document.getElementById('verification-status-box');
@@ -1350,7 +1453,7 @@
       closeModal('bluetick-modal');
     }
 
-    // MESSAGES & CHAT ROOM
+    // MESSAGES & SUGGESTED USERS
     function filterDmTab(el) {
       document.querySelectorAll('.dm-pill').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
@@ -1389,8 +1492,7 @@
       for (const doc of snap.docs) {
         const u = doc.data();
         if (u.uid === currentUser.uid) continue;
-        const followDoc = await db.collection('followers').doc(`${u.uid}_${currentUser.uid}`).get();
-        const isFollowing = followDoc.exists;
+        const isFollowing = followingSet.has(u.uid);
         box.innerHTML += `
           <div class="chat-list-item">
             <img src="${u.avatar}" style="width:48px; height:48px; border-radius:50%; object-fit:cover;" onclick="viewUserProfile('${u.uid}')" />
@@ -1398,7 +1500,7 @@
               <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
               <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
             </div>
-            <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'}" style="padding:7px 14px; font-size:12.5px;" onclick="toggleFollow('${u.uid}')">${isFollowing ? 'Following' : 'Follow back'}</button>
+            <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'}" style="padding:7px 14px; font-size:12.5px;" onclick="toggleFollowInstant('${u.uid}', false, this)">${isFollowing ? 'Following' : 'Follow back'}</button>
           </div>
         `;
       }
@@ -1517,12 +1619,14 @@
     }
     function openQRModal() {
       openModal('qr-modal');
-      const url = `${window.location.origin}?user=${currentUserData.username}`;
+      const username = viewedProfileData?.username || currentUserData?.username || 'instax';
+      const url = `${window.location.origin}?user=${username}`;
       document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
-      document.getElementById('qr-username').innerText = `@${currentUserData.username}`;
+      document.getElementById('qr-username').innerText = `@${username}`;
     }
     function shareProfileLink() {
-      const url = `${window.location.origin}?user=${currentUserData.username}`;
+      const username = viewedProfileData?.username || currentUserData?.username || 'instax';
+      const url = `${window.location.origin}?user=${username}`;
       if (navigator.share) navigator.share({ title: 'InstaX Profile', url });
       else { navigator.clipboard.writeText(url); alert('Profile link copied!'); }
     }
