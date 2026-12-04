@@ -47,7 +47,7 @@
     
     /* Auth Screen */
     #auth-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: var(--bg); z-index: 999; position: fixed; inset: 0; max-width: 480px; margin: auto; }
-    .brand-logo { font-family: 'Grand Hotel', cursive; font-size: 46px; text-align: center; margin-bottom: 24px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-logo { font-family: 'Grand Hotel', cursive; font-size: 48px; text-align: center; margin-bottom: 24px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     
     /* Header */
     header { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
@@ -125,25 +125,31 @@
 </head>
 <body>
 
-  <!-- AUTHENTICATION SCREEN -->
+  <!-- INSTAGRAM-STYLE GMAIL + PASSWORD AUTHENTICATION SCREEN -->
   <div id="auth-screen">
     <div class="brand-logo">InstaX</div>
+    
+    <!-- LOGIN FORM -->
     <div id="auth-login-box">
-      <input type="email" id="login-email" placeholder="Email address" />
+      <input type="email" id="login-email" placeholder="Gmail address (e.g. user@gmail.com)" />
       <input type="password" id="login-pass" placeholder="Password" />
       <button class="btn" style="width:100%" onclick="loginEmail()">Log In</button>
-      <p style="text-align:right; font-size:12px; color:var(--primary); margin:10px 0; cursor:pointer;" onclick="forgotPassword()">Forgot password?</p>
-      <button class="btn btn-secondary" style="width:100%; margin-bottom:14px;" onclick="loginGoogle()"><i class="fa-brands fa-google"></i> Continue with Google</button>
-      <p style="text-align:center; font-size:13px;">Don't have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(true)">Sign Up</span></p>
+      <p style="text-align:right; font-size:12px; color:var(--primary); margin:12px 0 18px; cursor:pointer;" onclick="forgotPassword()">Forgot password?</p>
+      <div style="border-top:1px solid var(--border); padding-top:16px; text-align:center; font-size:13px;">
+        Don't have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(true)">Sign Up</span>
+      </div>
     </div>
 
+    <!-- SIGN UP FORM -->
     <div id="auth-register-box" class="hidden">
       <input type="text" id="reg-name" placeholder="Full Name" />
       <input type="text" id="reg-username" placeholder="Username (unique, e.g. aayush_x)" />
-      <input type="email" id="reg-email" placeholder="Email address" />
+      <input type="email" id="reg-email" placeholder="Gmail address" />
       <input type="password" id="reg-pass" placeholder="Password (min 6 chars)" />
-      <button class="btn" style="width:100%; margin-bottom:14px;" onclick="registerUser()">Create Account</button>
-      <p style="text-align:center; font-size:13px;">Already have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(false)">Log In</span></p>
+      <button class="btn" style="width:100%; margin-bottom:16px;" onclick="registerUser()">Create Account</button>
+      <div style="border-top:1px solid var(--border); padding-top:16px; text-align:center; font-size:13px;">
+        Already have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(false)">Log In</span>
+      </div>
     </div>
   </div>
 
@@ -407,7 +413,7 @@
 
     const BLUE_TICK_HTML = `<span class="verified-badge" title="Verified"><i class="fa-solid fa-circle-check"></i></span>`;
 
-    // Helper: Upload Image/Video/Audio directly to Cloudinary (Free 25GB)
+    // Helper: Upload Image/Video/Audio directly to Cloudinary
     async function uploadToCloudinary(file) {
       const formData = new FormData();
       formData.append("file", file);
@@ -437,7 +443,7 @@
     }
 
     // ==========================================
-    // 2. AUTHENTICATION SYSTEM
+    // 2. GMAIL + PASSWORD AUTHENTICATION SYSTEM
     // ==========================================
     function toggleAuthMode(isReg) {
       document.getElementById('auth-login-box').classList.toggle('hidden', isReg);
@@ -457,7 +463,6 @@
 
       try {
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
-        await cred.user.sendEmailVerification();
         await db.collection('users').doc(cred.user.uid).set({
           uid: cred.user.uid,
           fullName,
@@ -474,49 +479,21 @@
           blockedUsers: [],
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        alert('Account created! Verification email sent.');
       } catch (e) { alert(e.message); }
     }
 
     async function loginEmail() {
       const email = document.getElementById('login-email').value.trim();
       const pass = document.getElementById('login-pass').value;
+      if (!email || !pass) return alert('Enter Gmail and Password.');
       try { await auth.signInWithEmailAndPassword(email, pass); }
       catch (e) { alert(e.message); }
     }
 
-    async function loginGoogle() {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      try {
-        const res = await auth.signInWithPopup(provider);
-        const docRef = db.collection('users').doc(res.user.uid);
-        const doc = await docRef.get();
-        if (!doc.exists) {
-          const uname = res.user.email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(100 + Math.random()*900);
-          await docRef.set({
-            uid: res.user.uid,
-            fullName: res.user.displayName || 'InstaX User',
-            username: uname,
-            email: res.user.email,
-            bio: '',
-            avatar: res.user.photoURL || 'https://via.placeholder.com/150',
-            isVerified: false,
-            isPrivate: false,
-            followersCount: 0,
-            followingCount: 0,
-            postsCount: 0,
-            savedPosts: [],
-            blockedUsers: [],
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-        }
-      } catch (e) { alert(e.message); }
-    }
-
     function forgotPassword() {
       const email = document.getElementById('login-email').value.trim();
-      if (!email) return alert('Enter your email first.');
-      auth.sendPasswordResetEmail(email).then(() => alert('Password reset email sent!')).catch(e => alert(e.message));
+      if (!email) return alert('Enter your Gmail address first.');
+      auth.sendPasswordResetEmail(email).then(() => alert('Password reset link sent to your Gmail!')).catch(e => alert(e.message));
     }
 
     function logoutUser() {
