@@ -80,6 +80,7 @@
     .btn-secondary { background: var(--surface-2); color: var(--text); }
     .btn-indigo { background: var(--indigo); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
 
     input, textarea, select {
       width: 100%;
@@ -113,18 +114,24 @@
     .add-story-icon { position: absolute; bottom: 0; right: 0; background: var(--text); color: var(--bg); width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid var(--bg); }
     .story-name { font-size: 11.5px; margin-top: 5px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    .post-card { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    /* Feed Post & Clear Action Bar (Like, Comment, Share, Follow, Save) */
+    .post-card { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
     .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
     .avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
     .media-wrapper { position: relative; overflow: hidden; background: #111; }
     .post-media { width: 100%; max-height: 480px; object-fit: cover; display: block; }
     .big-heart-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 82px; color: #fff; pointer-events: none; z-index: 15; }
     .big-heart-overlay.animate { animation: bigHeartBurst 0.8s var(--bounce) forwards; }
-    .post-actions { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 22px; }
-    .post-actions i { cursor: pointer; margin-right: 15px; }
-    .post-actions i.liked { color: var(--danger); }
-    .post-info { padding: 0 14px; font-size: 14px; line-height: 1.4; }
-    .hashtag { color: var(--primary); }
+    
+    .post-actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 8px; }
+    .post-actions-left { display: flex; align-items: center; gap: 16px; }
+    .action-icon-btn { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 22px; color: var(--text); transition: transform 0.14s var(--bounce); }
+    .action-icon-btn:active { transform: scale(0.84); }
+    .action-icon-btn i.liked { color: var(--danger); }
+    .action-icon-btn span { font-size: 13px; font-weight: 600; }
+
+    .post-info { padding: 0 14px; font-size: 14px; line-height: 1.45; }
+    .hashtag, .mention-tag { color: var(--primary); font-weight: 500; }
 
     /* Messages List */
     .dm-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; position: sticky; top: 0; background: var(--bg); z-index: 50; }
@@ -140,7 +147,7 @@
     .dm-online-badge { position: absolute; bottom: 1px; right: 1px; width: 13px; height: 13px; background: #22c55e; border: 2.5px solid var(--bg); border-radius: 50%; }
     .dm-section-title { padding: 14px 16px 8px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Creator Studio with Camera + Music */
+    /* Creator Studio */
     #creator-studio-page { position: fixed; inset: 0; background: #000; color: #fff; z-index: 400; max-width: 480px; margin: auto; display: flex; flex-direction: column; justify-content: space-between; animation: slideInRight 0.25s var(--spring) both; }
     .creator-topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
     .creator-tools-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 12px 10px; }
@@ -148,12 +155,7 @@
     .creator-tool-card i { font-size: 18px; display: block; margin-bottom: 5px; color: #fff; }
     .creator-canvas { flex: 1; background: #09090b; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .creator-canvas img, .creator-canvas video { width: 100%; height: 100%; object-fit: contain; }
-    .selected-music-chip {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 24, 27, 0.88); border: 1px solid #3f3f46;
-      color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px;
-      display: inline-flex; align-items: center; gap: 8px; z-index: 10;
-    }
+    .selected-music-chip { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: rgba(24, 24, 27, 0.88); border: 1px solid #3f3f46; color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px; display: inline-flex; align-items: center; gap: 8px; z-index: 10; }
     .creator-recents-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #000; border-top: 1px solid #1f1f22; }
     .creator-select-pill { background: #1c1c1f; color: #fff; padding: 6px 12px; border-radius: 18px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
     .creator-bottom-dock { padding: 10px 16px 18px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -169,7 +171,6 @@
     .prof-plus-badge { position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; border: 2px solid var(--bg); cursor: pointer; }
     .prof-stats-row { display: flex; justify-content: space-around; flex: 1; text-align: center; padding-left: 10px; }
     .prof-stats-row div { cursor: pointer; padding: 4px 8px; border-radius: 8px; }
-    .prof-stats-row div:active { background: var(--surface-2); }
     .prof-stats-row strong { display: block; font-size: 17px; font-weight: 700; }
     .prof-stats-row span { font-size: 12.5px; color: var(--text); }
     .prof-bio-area { margin-top: 10px; font-size: 13.5px; line-height: 1.4; }
@@ -180,10 +181,10 @@
     .highlights-row { display: flex; gap: 14px; padding: 14px 16px 8px; overflow-x: auto; }
     .highlight-circle { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; }
 
-    .prof-5-tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; position: relative; z-index: 20; }
-    .prof-5-tab { text-align: center; padding: 12px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; user-select: none; }
-    .prof-5-tab:active { background: var(--surface-2); }
-    .prof-5-tab.active { color: var(--text); border-bottom-color: var(--text); }
+    /* Dynamic Profile Tabs (Saved Removed; Taj only visible for 10,000+ followers) */
+    .prof-tabs-bar { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; }
+    .prof-tab-item { flex: 1; text-align: center; padding: 12px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; user-select: none; }
+    .prof-tab-item.active { color: var(--text); border-bottom-color: var(--text); }
 
     /* Subpages & Settings */
     .fullscreen-subpage { position: fixed; inset: 0; background: var(--bg); z-index: 350; max-width: 480px; margin: auto; overflow-y: auto; padding-bottom: 36px; animation: slideInRight 0.25s var(--spring) both; }
@@ -210,6 +211,7 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
     .grid-item { aspect-ratio: 1/1; background: var(--surface-2); position: relative; overflow: hidden; cursor: pointer; }
     .grid-item img, .grid-item video { width: 100%; height: 100%; object-fit: cover; }
+    .video-badge-icon { position: absolute; top: 6px; right: 6px; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
 
     #view-reels { position: fixed; inset: 0; bottom: 68px; background: #000; z-index: 90; overflow-y: scroll; scroll-snap-type: y mandatory; max-width: 480px; margin: auto; }
     .reel-item { height: 100%; width: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
@@ -226,12 +228,7 @@
     .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: var(--bg); }
     .chat-input-bar input { margin: 0; border-radius: 20px; }
 
-    /* Fullscreen Media Lightbox */
-    #media-lightbox {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 500;
-      display: flex; flex-direction: column; justify-content: space-between;
-      max-width: 480px; margin: auto; animation: pageFadeSlide 0.2s ease both;
-    }
+    #media-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 500; display: flex; flex-direction: column; justify-content: space-between; max-width: 480px; margin: auto; animation: pageFadeSlide 0.2s ease both; }
     #media-lightbox img { max-width: 100%; max-height: 82vh; object-fit: contain; margin: auto; }
 
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 460; display: flex; align-items: flex-end; justify-content: center; }
@@ -380,12 +377,12 @@
       </div>
     </div>
 
-    <div class="prof-5-tabs">
-      <div class="prof-5-tab active" id="ptab-posts" onclick="loadProfileGrid('posts')"><i class="fa-solid fa-table-cells"></i></div>
-      <div class="prof-5-tab" id="ptab-sub" onclick="loadProfileGrid('sub')"><i class="fa-solid fa-crown"></i></div>
-      <div class="prof-5-tab" id="ptab-reels" onclick="loadProfileGrid('reels')"><i class="fa-solid fa-clapperboard"></i></div>
-      <div class="prof-5-tab" id="ptab-saved" onclick="loadProfileGrid('saved')"><i class="fa-regular fa-bookmark"></i></div>
-      <div class="prof-5-tab" id="ptab-tagged" onclick="loadProfileGrid('tagged')"><i class="fa-regular fa-id-badge"></i></div>
+    <!-- PROFILE TABS: Posts (Photos) | Crown/Taj (Only if >=10,000 followers) | Videos/Reels | Tagged (@username) -->
+    <div class="prof-tabs-bar">
+      <div class="prof-tab-item active" id="ptab-posts" onclick="loadProfileGrid('posts')" title="Photos"><i class="fa-solid fa-table-cells"></i></div>
+      <div class="prof-tab-item hidden" id="ptab-sub" onclick="loadProfileGrid('sub')" title="Creator Exclusive (10K+)"><i class="fa-solid fa-crown"></i></div>
+      <div class="prof-tab-item" id="ptab-reels" onclick="loadProfileGrid('reels')" title="Videos & Reels"><i class="fa-solid fa-clapperboard"></i></div>
+      <div class="prof-tab-item" id="ptab-tagged" onclick="loadProfileGrid('tagged')" title="Tagged"><i class="fa-regular fa-id-badge"></i></div>
     </div>
 
     <div id="profile-grid-container">
@@ -393,7 +390,7 @@
     </div>
   </main>
 
-  <!-- CREATOR STUDIO (DIRECT CAMERA + REEL RECORD + MUSIC LIBRARY) -->
+  <!-- CREATOR STUDIO -->
   <div id="creator-studio-page" class="hidden">
     <div class="creator-topbar">
       <i class="fa-solid fa-xmark" style="font-size:24px; cursor:pointer;" onclick="closeCreatorStudio()"></i>
@@ -429,13 +426,12 @@
       <div id="creator-media-preview" class="hidden" style="width:100%; height:100%;"></div>
     </div>
 
-    <!-- Hidden Gallery & Direct Camera Inputs -->
     <input type="file" id="creator-file-input" accept="image/*,video/*" class="hidden" onchange="handleCreatorFileSelect(this)" />
     <input type="file" id="camera-photo-input" accept="image/*" capture="environment" class="hidden" onchange="handleCreatorFileSelect(this)" />
     <input type="file" id="camera-reel-input" accept="video/*" capture="environment" class="hidden" onchange="handleCreatorFileSelect(this, 'REEL')" />
 
     <div style="padding:8px 14px 0; background:#000;">
-      <input type="text" id="creator-caption-input" placeholder="Write a caption or story text..." style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:6px;" />
+      <input type="text" id="creator-caption-input" placeholder="Write a caption... Tag users with @username" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:6px;" />
     </div>
 
     <div class="creator-recents-bar">
@@ -490,10 +486,6 @@
     </div>
 
     <div class="settings-group-label">How you use InstaX</div>
-    <div class="settings-row" onclick="closeSettingsPage(); openMyProfile(); loadProfileGrid('saved');">
-      <div class="settings-row-left"><i class="fa-regular fa-bookmark"></i><span>Saved</span></div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
-    </div>
     <div class="settings-row" onclick="toggleTheme()">
       <div class="settings-row-left"><i class="fa-solid fa-circle-half-stroke"></i><span>Dark / Light Theme</span></div>
       <div class="settings-row-right"><span>Switch</span><i class="fa-solid fa-chevron-right"></i></div>
@@ -770,7 +762,6 @@
     let currentStoryObj = null;
     let usersCache = {};
     let followingSet = new Set();
-    let followingDocsCache = [];
     let allChatsCache = [];
     let activeDmFilter = 'all';
     let creatorMode = 'POST';
@@ -792,10 +783,7 @@
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500",
       "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500",
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500",
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500",
-      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500",
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500",
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500"
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
     ];
 
     const BLUE_TICK_HTML = `
@@ -932,8 +920,7 @@
         }
 
         db.collection('followers').where('followerId', '==', user.uid).onSnapshot(fSnap => {
-          followingDocsCache = fSnap.docs.map(d => d.data());
-          followingSet = new Set(followingDocsCache.map(d => d.followingId));
+          followingSet = new Set(fSnap.docs.map(d => d.data().followingId));
           renderFilteredChatList();
         });
 
@@ -967,9 +954,7 @@
       loadSuggestedUsers();
     }
 
-    // ==========================================
-    // CREATOR STUDIO (DIRECT CAMERA + REEL + MUSIC)
-    // ==========================================
+    // CREATOR STUDIO
     function openCreatorStudio(mode = 'POST') {
       selectedCreatorFile = null;
       selectedMusicObj = null;
@@ -985,10 +970,7 @@
       setCreatorMode(mode);
       document.getElementById('creator-studio-page').classList.remove('hidden');
     }
-    function closeCreatorStudio() {
-      previewAudioPlayer.pause();
-      document.getElementById('creator-studio-page').classList.add('hidden');
-    }
+    function closeCreatorStudio() { previewAudioPlayer.pause(); document.getElementById('creator-studio-page').classList.add('hidden'); }
     function setCreatorMode(mode) {
       creatorMode = mode;
       ['POST', 'STORY', 'REEL'].forEach(m => document.getElementById(`mode-${m}`).classList.toggle('active', m === mode));
@@ -996,12 +978,8 @@
       document.getElementById('creator-next-btn').innerText = mode === 'STORY' ? 'Share' : 'Next';
     }
     function openDirectCamera(type) {
-      if (type === 'reel') {
-        setCreatorMode('REEL');
-        document.getElementById('camera-reel-input').click();
-      } else {
-        document.getElementById('camera-photo-input').click();
-      }
+      if (type === 'reel') { setCreatorMode('REEL'); document.getElementById('camera-reel-input').click(); }
+      else { document.getElementById('camera-photo-input').click(); }
     }
     function handleCreatorFileSelect(input, forcedMode = null) {
       const file = input.files[0];
@@ -1021,13 +999,8 @@
       list.innerHTML = BUILTIN_MUSIC.map((m, idx) => `
         <div class="flex items-center justify-between" style="padding:10px 0; border-bottom:1px solid var(--border);">
           <div class="flex items-center gap-2" style="cursor:pointer;" onclick="selectMusicTrack(${idx})">
-            <div style="width:40px; height:40px; border-radius:10px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--primary);">
-              <i class="fa-solid fa-music"></i>
-            </div>
-            <div>
-              <strong style="font-size:14px;">${m.title}</strong>
-              <div style="font-size:12px; color:var(--text-muted);">${m.artist}</div>
-            </div>
+            <div style="width:40px; height:40px; border-radius:10px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--primary);"><i class="fa-solid fa-music"></i></div>
+            <div><strong style="font-size:14px;">${m.title}</strong><div style="font-size:12px; color:var(--text-muted);">${m.artist}</div></div>
           </div>
           <div class="flex items-center gap-2">
             <button class="btn btn-secondary btn-sm" onclick="togglePreviewSong('${m.url}')"><i class="fa-solid fa-play"></i></button>
@@ -1037,12 +1010,8 @@
       `).join('');
     }
     function togglePreviewSong(url) {
-      if (previewAudioPlayer.src === url && !previewAudioPlayer.paused) {
-        previewAudioPlayer.pause();
-      } else {
-        previewAudioPlayer.src = url;
-        previewAudioPlayer.play().catch(() => {});
-      }
+      if (previewAudioPlayer.src === url && !previewAudioPlayer.paused) previewAudioPlayer.pause();
+      else { previewAudioPlayer.src = url; previewAudioPlayer.play().catch(() => {}); }
     }
     function selectMusicTrack(idx) {
       previewAudioPlayer.pause();
@@ -1062,10 +1031,7 @@
         closeModal('music-modal');
       } catch (e) { alert('Audio upload failed: ' + e.message); }
     }
-    function clearSelectedMusic() {
-      selectedMusicObj = null;
-      document.getElementById('selected-music-badge').classList.add('hidden');
-    }
+    function clearSelectedMusic() { selectedMusicObj = null; document.getElementById('selected-music-badge').classList.add('hidden'); }
 
     async function publishFromCreator() {
       const caption = document.getElementById('creator-caption-input').value.trim();
@@ -1079,14 +1045,16 @@
         const isVideo = file.type.startsWith('video');
         const mediaUrl = await uploadToCloudinary(file);
         const hashtags = (caption.match(/#\w+/g) || []).map(t => t.toLowerCase());
+        const taggedUsernames = (caption.match(/@([a-z0-9]+)/gi) || []).map(u => u.replace('@', '').toLowerCase());
         const musicData = selectedMusicObj || null;
 
         if (creatorMode === 'STORY') {
           await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, timestamp: Date.now(), views: [], likes: [] });
         } else if (creatorMode === 'REEL') {
-          await db.collection('reels').add({ uid: currentUser.uid, videoUrl: mediaUrl, caption, music: musicData, hashtags, likes: [], viewsCount: 0, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await db.collection('reels').add({ uid: currentUser.uid, videoUrl: mediaUrl, caption, music: musicData, hashtags, taggedUsernames, likes: [], viewsCount: 0, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         } else {
-          await db.collection('posts').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, hashtags, likes: [], commentsCount: 0, isDeleted: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await db.collection('posts').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, hashtags, taggedUsernames, likes: [], commentsCount: 0, isDeleted: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         }
         closeCreatorStudio();
@@ -1094,7 +1062,7 @@
       finally { btn.innerText = 'Next'; btn.style.pointerEvents = 'auto'; }
     }
 
-    // STORIES & FEED
+    // STORIES & FEED (WITH LIKE, COMMENT, SHARE, FOLLOW, SAVE ON EVERY POST)
     function listenStories() {
       const cutoff = Date.now() - 24 * 60 * 60 * 1000;
       db.collection('stories').where('timestamp', '>', cutoff).orderBy('timestamp', 'desc').onSnapshot(async snap => {
@@ -1122,21 +1090,14 @@
       const musicHtml = story.music ? `<div style="position:absolute; top:14px; background:rgba(0,0,0,0.65); color:#fff; padding:5px 12px; border-radius:16px; font-size:12px;"><i class="fa-solid fa-music"></i> ${story.music.title}</div>` : '';
       const capHtml = story.caption ? `<div style="position:absolute; bottom:18px; background:rgba(0,0,0,0.65); color:#fff; padding:8px 14px; border-radius:10px; font-size:14px;">${story.caption}</div>` : '';
       mediaBox.innerHTML = musicHtml + (story.mediaType === 'video' ? `<video src="${story.mediaUrl}" autoplay playsinline style="width:100%; max-height:80vh;"></video>` : `<img src="${story.mediaUrl}" style="width:100%; max-height:80vh; object-fit:contain;" />`) + capHtml;
-      if (story.music?.url) {
-        previewAudioPlayer.src = story.music.url;
-        previewAudioPlayer.play().catch(() => {});
-      }
+      if (story.music?.url) { previewAudioPlayer.src = story.music.url; previewAudioPlayer.play().catch(() => {}); }
       db.collection('stories').doc(story.id).update({ views: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
       const fill = document.getElementById('story-bar-fill');
       fill.style.width = '0%';
       setTimeout(() => fill.style.width = '100%', 50);
     }
 
-    function closeStoryViewer() {
-      previewAudioPlayer.pause();
-      document.getElementById('story-viewer').classList.add('hidden');
-      document.getElementById('sv-media-container').innerHTML = '';
-    }
+    function closeStoryViewer() { previewAudioPlayer.pause(); document.getElementById('story-viewer').classList.add('hidden'); document.getElementById('sv-media-container').innerHTML = ''; }
     async function likeCurrentStory() {
       if (!currentStoryObj) return;
       await db.collection('stories').doc(currentStoryObj.id).update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
@@ -1166,7 +1127,11 @@
           const u = await getUserProfile(post.uid);
           const isLiked = (post.likes || []).includes(currentUser.uid);
           const isSaved = (currentUserData?.savedPosts || []).includes(post.id);
-          const captionFormatted = (post.caption || '').replace(/(#\w+)/g, '<span class="hashtag">$1</span>');
+          const isFollowing = followingSet.has(post.uid);
+          const isMyPost = post.uid === currentUser.uid;
+          const captionFormatted = (post.caption || '')
+            .replace(/(#\w+)/g, '<span class="hashtag">$1</span>')
+            .replace(/(@[a-z0-9]+)/gi, '<span class="mention-tag">$1</span>');
           const musicSub = post.music ? `<div style="font-size:11.5px; color:var(--text-muted);"><i class="fa-solid fa-music"></i> ${post.music.title}</div>` : '';
 
           const card = document.createElement('div');
@@ -1180,23 +1145,35 @@
                   ${musicSub}
                 </div>
               </div>
-              <i class="fa-solid fa-ellipsis" style="cursor:pointer;" onclick="postOptions('${post.id}', '${post.uid}')"></i>
+              <div class="flex items-center gap-2">
+                ${!isMyPost ? `<button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowInstant('${post.uid}', false, this)">${isFollowing ? 'Following' : 'Follow'}</button>` : ''}
+                <i class="fa-solid fa-ellipsis" style="cursor:pointer; padding:4px;" onclick="postOptions('${post.id}', '${post.uid}')"></i>
+              </div>
             </div>
             <div class="media-wrapper" ondblclick="triggerDoubleTapHeart(this, '${post.id}', '${post.uid}')">
               <i class="fa-solid fa-heart big-heart-overlay"></i>
               ${post.mediaType === 'video' ? `<video src="${post.mediaUrl}" class="post-media" controls playsinline></video>` : `<img src="${post.mediaUrl}" class="post-media" />`}
             </div>
             <div class="post-actions">
-              <div>
-                <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart" onclick="toggleLikePost('${post.id}', '${post.uid}')"></i>
-                <i class="fa-regular fa-comment" onclick="openComments('${post.id}')"></i>
-                <i class="fa-regular fa-paper-plane" onclick="sharePost('${post.id}')"></i>
+              <div class="post-actions-left">
+                <div class="action-icon-btn" onclick="toggleLikePost('${post.id}', '${post.uid}')">
+                  <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i>
+                  <span>${(post.likes || []).length}</span>
+                </div>
+                <div class="action-icon-btn" onclick="openComments('${post.id}')">
+                  <i class="fa-regular fa-comment"></i>
+                  <span>${post.commentsCount || 0}</span>
+                </div>
+                <div class="action-icon-btn" onclick="sharePost('${post.id}')">
+                  <i class="fa-regular fa-paper-plane"></i>
+                </div>
               </div>
-              <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark" onclick="toggleSavePost('${post.id}')"></i>
+              <div class="action-icon-btn" onclick="toggleSavePost('${post.id}')">
+                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+              </div>
             </div>
             <div class="post-info">
-              <strong>${(post.likes || []).length} likes</strong>
-              <p style="margin-top:4px;"><strong>${u.username}</strong> ${captionFormatted}</p>
+              <p><strong>${u.username}</strong> ${captionFormatted}</p>
               <p style="color:var(--text-muted); font-size:12px; margin-top:4px; cursor:pointer;" onclick="openComments('${post.id}')">View all ${post.commentsCount || 0} comments</p>
             </div>
           `;
@@ -1216,8 +1193,11 @@
     async function toggleSavePost(postId) {
       const ref = db.collection('users').doc(currentUser.uid);
       const saved = currentUserData.savedPosts || [];
-      if (saved.includes(postId)) await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
-      else await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
+      if (saved.includes(postId)) {
+        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
+      } else {
+        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
+      }
     }
 
     async function postOptions(postId, ownerUid) {
@@ -1243,6 +1223,7 @@
           const u = await getUserProfile(c.uid);
           list.innerHTML += `<div style="margin-bottom:10px; font-size:13px;"><strong class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong><p>${c.text}</p></div>`;
         }
+        if (snap.empty) list.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No comments yet. Be the first!</p>';
       });
     }
 
@@ -1324,7 +1305,7 @@
     }
 
     // ==========================================
-    // PROFILE, FOLLOWING MODAL & BOT POSTS GRID
+    // PROFILE (CROWN ONLY IF >= 10,000 FOLLOWERS, SEPARATE PHOTOS / VIDEOS / TAGGED)
     // ==========================================
     function openMyProfile() {
       switchTab('profile');
@@ -1336,6 +1317,7 @@
       viewedProfileUid = u.uid;
       const isMe = u.uid === currentUser.uid;
       const isBoosted = !!u.isBoostedAccount;
+      const followersNum = u.followersCount || 0;
 
       document.getElementById('prof-username-top').innerHTML = `${u.username} ${renderBadge(u.isVerified)}`;
       document.getElementById('prof-avatar').src = u.avatar;
@@ -1345,8 +1327,11 @@
       document.getElementById('prof-bio').innerText = u.bio || '';
       document.getElementById('prof-link-display').innerHTML = u.link ? `<i class="fa-solid fa-link"></i> ${u.link}` : '';
       document.getElementById('stat-posts').innerText = formatInstaCount(u.postsCount || 0);
-      document.getElementById('stat-followers').innerText = formatInstaCount(u.followersCount || 0);
+      document.getElementById('stat-followers').innerText = formatInstaCount(followersNum);
       document.getElementById('stat-following').innerText = formatInstaCount(u.followingCount || 0);
+
+      // Crown (Taj / Subscribe) tab ONLY visible if followers >= 10,000
+      document.getElementById('ptab-sub').classList.toggle('hidden', followersNum < 10000);
 
       document.getElementById('prof-banner-wrap').classList.toggle('hidden', !isMe);
       document.getElementById('prof-highlights').classList.toggle('hidden', !isMe);
@@ -1373,9 +1358,7 @@
         renderProfileObject(customBoostedObj);
         return;
       }
-      if (usersCache[uid]) {
-        renderProfileObject(usersCache[uid]);
-      }
+      if (usersCache[uid]) renderProfileObject(usersCache[uid]);
       const doc = await db.collection('users').doc(uid).get();
       if (doc.exists) {
         const u = doc.data();
@@ -1400,8 +1383,8 @@
         profileBtn.style.color = nextState ? '' : '#fff';
       }
       if (listBtnEl) {
-        listBtnEl.innerText = nextState ? 'Following' : 'Follow back';
-        listBtnEl.className = `btn ${nextState ? 'btn-secondary' : 'btn-indigo'}`;
+        listBtnEl.innerText = nextState ? 'Following' : 'Follow';
+        listBtnEl.className = `btn ${nextState ? 'btn-secondary' : 'btn-indigo'} btn-sm`;
       }
 
       if (viewedProfileData && viewedProfileUid === targetUid) {
@@ -1419,14 +1402,11 @@
       const ref = db.collection('followers').doc(followId);
 
       if (nextState) {
-        const payload = {
-          followerId: currentUser.uid,
-          followingId: targetUid,
-          isBoosted,
+        ref.set({
+          followerId: currentUser.uid, followingId: targetUid, isBoosted,
           targetSnapshot: isBoosted && viewedProfileData ? viewedProfileData : null,
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-        ref.set(payload).catch(() => {});
+        }).catch(() => {});
         db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
         if (!isBoosted) {
           db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
@@ -1454,13 +1434,7 @@
         window._boostedMap[b.uid] = b;
         listBox.innerHTML += `
           <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${b.uid}', window._boostedMap['${b.uid}'])">
-            <div class="flex items-center gap-2">
-              <img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-              <div>
-                <div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div>
-              </div>
-            </div>
+            <div class="flex items-center gap-2"><img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div></div></div>
             <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
           </div>
         `;
@@ -1472,25 +1446,15 @@
           const u = await getUserProfile(doc.data().followerId);
           listBox.innerHTML += `
             <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${u.uid}')">
-              <div class="flex items-center gap-2">
-                <img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-                <div>
-                  <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
-                  <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
-                </div>
-              </div>
+              <div class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div></div></div>
               <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
             </div>
           `;
         }
       }
-
-      if (!listBox.innerHTML) {
-        listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">No followers yet.</p>';
-      }
+      if (!listBox.innerHTML) listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">No followers yet.</p>';
     }
 
-    // WORKING FOLLOWING LIST MODAL
     async function openFollowingModal() {
       if (!viewedProfileData) return;
       openModal('followers-modal');
@@ -1505,13 +1469,7 @@
           window._boostedMap[b.uid] = b;
           listBox.innerHTML += `
             <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${b.uid}', window._boostedMap['${b.uid}'])">
-              <div class="flex items-center gap-2">
-                <img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-                <div>
-                  <div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div>
-                  <div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div>
-                </div>
-              </div>
+              <div class="flex items-center gap-2"><img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div></div></div>
               <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
             </div>
           `;
@@ -1528,13 +1486,7 @@
           window._boostedMap[b.uid] = b;
           listBox.innerHTML += `
             <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${b.uid}', window._boostedMap['${b.uid}'])">
-              <div class="flex items-center gap-2">
-                <img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-                <div>
-                  <div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div>
-                  <div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div>
-                </div>
-              </div>
+              <div class="flex items-center gap-2"><img src="${b.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${b.username} ${renderBadge(b.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${b.fullName}</div></div></div>
               <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
             </div>
           `;
@@ -1542,27 +1494,22 @@
           const u = await getUserProfile(data.followingId);
           listBox.innerHTML += `
             <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="closeModal('followers-modal'); viewUserProfile('${u.uid}')">
-              <div class="flex items-center gap-2">
-                <img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-                <div>
-                  <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
-                  <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
-                </div>
-              </div>
+              <div class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div></div></div>
               <span style="font-size:12px; color:var(--primary); font-weight:600;">View</span>
             </div>
           `;
         }
       }
-
-      if (!listBox.innerHTML) {
-        listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">Not following anyone yet.</p>';
-      }
+      if (!listBox.innerHTML) listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">Not following anyone yet.</p>';
     }
 
-    // PROFILE GRID (SHOWS REAL POSTS FOR BOOSTED ACCOUNTS TOO!)
+    // SEPARATE CONTENT FOR EACH PROFILE TAB:
+    // 1. posts -> ONLY Photos
+    // 2. sub -> Creator Exclusive (10K+ followers only)
+    // 3. reels -> ONLY Videos & Reels
+    // 4. tagged -> ONLY posts where @username is tagged
     async function loadProfileGrid(tab, uid = viewedProfileUid || currentUser.uid) {
-      ['posts', 'sub', 'reels', 'saved', 'tagged'].forEach(t => {
+      ['posts', 'sub', 'reels', 'tagged'].forEach(t => {
         const el = document.getElementById(`ptab-${t}`);
         if (el) el.classList.toggle('active', t === tab);
       });
@@ -1571,38 +1518,58 @@
       grid.innerHTML = '';
 
       if (viewedProfileData?.isBoostedAccount) {
-        const count = Math.min(viewedProfileData.postsCount || 6, 9);
-        for (let i = 0; i < count; i++) {
-          const imgUrl = SAMPLE_GRID_PHOTOS[(i + viewedProfileData.username.length) % SAMPLE_GRID_PHOTOS.length];
-          grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${imgUrl}')"><img src="${imgUrl}" loading="lazy" /></div>`;
+        if (tab === 'posts') {
+          const count = Math.min(viewedProfileData.postsCount || 4, 6);
+          for (let i = 0; i < count; i++) {
+            const imgUrl = SAMPLE_GRID_PHOTOS[(i + viewedProfileData.username.length) % SAMPLE_GRID_PHOTOS.length];
+            grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${imgUrl}')"><img src="${imgUrl}" loading="lazy" /></div>`;
+          }
+        } else {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">No ${tab} yet</div>`;
         }
         return;
       }
 
-      if (tab === 'reels') {
-        const snap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
-        snap.forEach(doc => grid.innerHTML += `<div class="grid-item"><video src="${doc.data().videoUrl}"></video></div>`);
-      } else if (tab === 'saved') {
-        if (uid === currentUser.uid) {
-          for (const pid of (currentUserData.savedPosts || [])) {
-            const pDoc = await db.collection('posts').doc(pid).get();
-            if (pDoc.exists) grid.innerHTML += `<div class="grid-item"><img src="${pDoc.data().mediaUrl}" /></div>`;
-          }
-        }
-      } else if (tab === 'sub' || tab === 'tagged') {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">${tab === 'sub' ? 'Subscriber-only posts appear here' : 'Photos and videos you are tagged in'}</div>`;
-        return;
-      } else {
+      if (tab === 'posts') {
+        // ONLY PHOTOS
         const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
         snap.forEach(doc => {
           const p = doc.data();
-          if (p.isDeleted) return;
-          grid.innerHTML += `<div class="grid-item">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+          if (p.isDeleted || p.mediaType === 'video') return;
+          grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${p.mediaUrl}')"><img src="${p.mediaUrl}" loading="lazy" /></div>`;
         });
+      } else if (tab === 'reels') {
+        // ONLY VIDEOS & REELS
+        const reelsSnap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        reelsSnap.forEach(doc => {
+          grid.innerHTML += `<div class="grid-item"><video src="${doc.data().videoUrl}"></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`;
+        });
+        const vidPostsSnap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        vidPostsSnap.forEach(doc => {
+          const p = doc.data();
+          if (!p.isDeleted && p.mediaType === 'video') {
+            grid.innerHTML += `<div class="grid-item"><video src="${p.mediaUrl}"></video><i class="fa-solid fa-play video-badge-icon"></i></div>`;
+          }
+        });
+      } else if (tab === 'tagged') {
+        // ONLY POSTS WHERE THIS USER IS TAGGED (@username)
+        const targetUsername = (viewedProfileData?.username || '').toLowerCase();
+        if (targetUsername) {
+          const tagSnap = await db.collection('posts').where('taggedUsernames', 'array-contains', targetUsername).get();
+          tagSnap.forEach(doc => {
+            const p = doc.data();
+            if (p.isDeleted) return;
+            grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${p.mediaUrl}')">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+          });
+        }
+      } else if (tab === 'sub') {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;"><i class="fa-solid fa-crown" style="color:var(--primary); font-size:24px; display:block; margin-bottom:8px;"></i>Exclusive Subscriber Content (10K+ Creator Feature)</div>`;
+        return;
       }
 
       if (!grid.innerHTML) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">No ${tab} yet</div>`;
+        const emptyLabels = { posts: 'No photos posted yet', reels: 'No videos or reels yet', tagged: 'No tagged posts yet' };
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">${emptyLabels[tab] || 'Nothing here yet'}</div>`;
       }
     }
 
@@ -1696,9 +1663,7 @@
     // MESSAGES & CHAT ROOM
     function filterDmTab(filterType) {
       activeDmFilter = filterType;
-      ['all', 'primary', 'requests', 'general'].forEach(t => {
-        document.getElementById(`dm-tab-${t}`)?.classList.toggle('active', t === filterType);
-      });
+      ['all', 'primary', 'requests', 'general'].forEach(t => document.getElementById(`dm-tab-${t}`)?.classList.toggle('active', t === filterType));
       renderFilteredChatList();
     }
 
@@ -1741,10 +1706,7 @@
         const isReq = !followingSet.has(c.peerId) && !c.acceptedRequest;
         return `
           <div class="chat-list-item">
-            <div class="dm-avatar-wrap" onclick="openChatRoom('${c.id}', '${c.peerId}')">
-              <img src="${c.peer.avatar}" />
-              <span class="dm-online-badge"></span>
-            </div>
+            <div class="dm-avatar-wrap" onclick="openChatRoom('${c.id}', '${c.peerId}')"><img src="${c.peer.avatar}" /><span class="dm-online-badge"></span></div>
             <div style="flex:1; min-width:0;" onclick="openChatRoom('${c.id}', '${c.peerId}')">
               <div class="flex items-center" style="font-weight:600; font-size:14.5px;">${c.peer.username} ${renderBadge(c.peer.isVerified)}</div>
               <p style="font-size:13px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.lastMessage || 'Tap to chat'}</p>
@@ -1757,9 +1719,7 @@
       }).join('');
     }
 
-    async function acceptMessageRequest(chatId) {
-      await db.collection('chats').doc(chatId).update({ acceptedRequest: true });
-    }
+    async function acceptMessageRequest(chatId) { await db.collection('chats').doc(chatId).update({ acceptedRequest: true }); }
 
     async function loadSuggestedUsers() {
       const snap = await db.collection('users').limit(8).get();
@@ -1776,7 +1736,7 @@
               <div class="flex items-center" style="font-weight:600; font-size:14px;">${u.username} ${renderBadge(u.isVerified)}</div>
               <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
             </div>
-            <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'}" style="padding:7px 14px; font-size:12.5px;" onclick="toggleFollowInstant('${u.uid}', false, this)">${isFollowing ? 'Following' : 'Follow back'}</button>
+            <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowInstant('${u.uid}', false, this)">${isFollowing ? 'Following' : 'Follow back'}</button>
           </div>
         `;
       }
@@ -1791,14 +1751,8 @@
       if (initialMsg) { document.getElementById('chat-msg-input').value = initialMsg; sendTextMessage(); }
     }
 
-    function openMediaLightbox(url) {
-      document.getElementById('lightbox-img').src = url;
-      document.getElementById('media-lightbox').classList.remove('hidden');
-    }
-    function closeMediaLightbox() {
-      document.getElementById('media-lightbox').classList.add('hidden');
-      document.getElementById('lightbox-img').src = '';
-    }
+    function openMediaLightbox(url) { document.getElementById('lightbox-img').src = url; document.getElementById('media-lightbox').classList.remove('hidden'); }
+    function closeMediaLightbox() { document.getElementById('media-lightbox').classList.add('hidden'); document.getElementById('lightbox-img').src = ''; }
 
     async function openChatRoom(chatId, peerUid) {
       activeChatId = chatId;
@@ -1825,23 +1779,11 @@
           if (!isMe && !m.seen) doc.ref.update({ seen: true });
 
           let contentHtml = m.text || '';
-          if (m.mediaType === 'image') {
-            contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; cursor:zoom-in; display:block;" onclick="event.stopPropagation(); openMediaLightbox('${m.mediaUrl}')" />`;
-          }
-          if (m.mediaType === 'video') {
-            contentHtml = `<video src="${m.mediaUrl}" controls playsinline style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation()"></video>`;
-          }
-          if (m.mediaType === 'audio') {
-            contentHtml = `<audio src="${m.mediaUrl}" controls style="width:190px;" onclick="event.stopPropagation()"></audio>`;
-          }
+          if (m.mediaType === 'image') contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; cursor:zoom-in; display:block;" onclick="event.stopPropagation(); openMediaLightbox('${m.mediaUrl}')" />`;
+          if (m.mediaType === 'video') contentHtml = `<video src="${m.mediaUrl}" controls playsinline style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation()"></video>`;
+          if (m.mediaType === 'audio') contentHtml = `<audio src="${m.mediaUrl}" controls style="width:190px;" onclick="event.stopPropagation()"></audio>`;
 
-          box.innerHTML += `
-            <div class="msg-bubble ${isMe ? 'msg-me' : 'msg-them'}" onclick="setReply('${m.text || 'Media'}')">
-              ${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}
-              <div>${contentHtml}</div>
-              <div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div>
-            </div>
-          `;
+          box.innerHTML += `<div class="msg-bubble ${isMe ? 'msg-me' : 'msg-them'}" onclick="setReply('${m.text || 'Media'}')">${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}<div>${contentHtml}</div><div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div></div>`;
         });
         box.scrollTop = box.scrollHeight;
       });
