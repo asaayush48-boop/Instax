@@ -74,6 +74,13 @@
     .verified-badge { display: inline-flex; align-items: center; margin-left: 5px; vertical-align: middle; flex-shrink: 0; }
     .verified-badge svg { width: 16px; height: 16px; fill: #0095f6; }
 
+    .viral-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: #fff; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 10px; margin-left: 6px;
+    }
+
     .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; transition: transform 0.12s var(--spring), opacity 0.15s; }
     .btn:active { transform: scale(0.95); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -114,7 +121,7 @@
     .add-story-icon { position: absolute; bottom: 0; right: 0; background: var(--text); color: var(--bg); width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid var(--bg); }
     .story-name { font-size: 11.5px; margin-top: 5px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Feed Post & Clear Action Bar (Like, Comment, Share, Follow, Save) */
+    /* Feed Post */
     .post-card { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
     .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
     .avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
@@ -163,7 +170,25 @@
     .mode-tab { padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #a1a1aa; cursor: pointer; }
     .mode-tab.active { background: #27272a; color: #fff; }
 
-    /* Profile Page */
+    /* ==========================================
+       PROFILE PAGE WITH ADMIN-CONTROLLED COLORFUL THEMES
+       ========================================== */
+    #view-profile { min-height: 100vh; transition: background 0.3s ease, color 0.3s ease; }
+    #view-profile.ptheme-lavender { background: linear-gradient(180deg, #ead7ff 0%, #f5ecff 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-rose { background: linear-gradient(180deg, #ffd6e0 0%, #ffedf2 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-ocean { background: linear-gradient(180deg, #cfe8ff 0%, #eaf4ff 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-mint { background: linear-gradient(180deg, #c9f7e3 0%, #e8fbf3 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-sunset { background: linear-gradient(180deg, #ffe3c4 0%, #fff2e3 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-royal { background: linear-gradient(180deg, #dcd6ff 0%, #efecff 45%, #ffffff 100%); color: #111111; }
+
+    #view-profile[class*="ptheme-"] .prof-topbar { background: transparent; color: #111; }
+    #view-profile[class*="ptheme-"] .prof-stats-row span { color: #333; }
+    #view-profile[class*="ptheme-"] .banner-pill-btn,
+    #view-profile[class*="ptheme-"] .prof-3-btns button { background: rgba(0, 0, 0, 0.08); color: #111; }
+    #view-profile[class*="ptheme-"] .prof-tabs-bar { border-color: rgba(0,0,0,0.12); }
+    #view-profile[class*="ptheme-"] .prof-tab-item { color: #666; }
+    #view-profile[class*="ptheme-"] .prof-tab-item.active { color: #111; border-bottom-color: #111; }
+
     .prof-topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; position: sticky; top: 0; background: var(--bg); z-index: 50; }
     .prof-top-section { padding: 8px 16px 12px; }
     .prof-avatar-box { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
@@ -181,7 +206,6 @@
     .highlights-row { display: flex; gap: 14px; padding: 14px 16px 8px; overflow-x: auto; }
     .highlight-circle { width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; }
 
-    /* Dynamic Profile Tabs (Saved Removed; Taj only visible for 10,000+ followers) */
     .prof-tabs-bar { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; }
     .prof-tab-item { flex: 1; text-align: center; padding: 12px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; user-select: none; }
     .prof-tab-item.active { color: var(--text); border-bottom-color: var(--text); }
@@ -228,10 +252,18 @@
     .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: var(--bg); }
     .chat-input-bar input { margin: 0; border-radius: 20px; }
 
-    #media-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 500; display: flex; flex-direction: column; justify-content: space-between; max-width: 480px; margin: auto; animation: pageFadeSlide 0.2s ease both; }
-    #media-lightbox img { max-width: 100%; max-height: 82vh; object-fit: contain; margin: auto; }
+    /* ==========================================
+       FULLSCREEN POST / PHOTO VIEWER WITH LIKE, COMMENT, SHARE, SAVE
+       ========================================== */
+    #media-lightbox {
+      position: fixed; inset: 0; background: #000; color: #fff; z-index: 500;
+      display: flex; flex-direction: column; justify-content: space-between;
+      max-width: 480px; margin: auto; animation: pageFadeSlide 0.2s ease both;
+    }
+    #media-lightbox img, #media-lightbox video { max-width: 100%; max-height: 66vh; object-fit: contain; margin: auto; }
+    .lightbox-bottom-bar { padding: 12px 16px 22px; background: #0b0b0b; border-top: 1px solid #222; }
 
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 460; display: flex; align-items: flex-end; justify-content: center; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 520; display: flex; align-items: flex-end; justify-content: center; }
     .modal-box { background: var(--surface); border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; width: 100%; max-width: 480px; padding: 16px 18px 26px; max-height: 85vh; overflow-y: auto; animation: bottomSheetUp 0.25s var(--spring) both; }
     .sheet-handle { width: 38px; height: 4px; background: var(--border); border-radius: 4px; margin: 0 auto 14px; }
 
@@ -377,7 +409,6 @@
       </div>
     </div>
 
-    <!-- PROFILE TABS: Posts (Photos) | Crown/Taj (Only if >=10,000 followers) | Videos/Reels | Tagged (@username) -->
     <div class="prof-tabs-bar">
       <div class="prof-tab-item active" id="ptab-posts" onclick="loadProfileGrid('posts')" title="Photos"><i class="fa-solid fa-table-cells"></i></div>
       <div class="prof-tab-item hidden" id="ptab-sub" onclick="loadProfileGrid('sub')" title="Creator Exclusive (10K+)"><i class="fa-solid fa-crown"></i></div>
@@ -421,7 +452,7 @@
             <i class="fa-solid fa-clapperboard"></i> Make Reel
           </button>
         </div>
-        <p style="font-size:13px; color:#a1a1aa;">Or tap anywhere here to pick from Gallery</p>
+        <p style="font-size:13px; color:#a1a1aa;">Tip: Caption me <strong>@instax</strong> likhne par post/reel automatically Viral ho jayegi!</p>
       </div>
       <div id="creator-media-preview" class="hidden" style="width:100%; height:100%;"></div>
     </div>
@@ -431,7 +462,7 @@
     <input type="file" id="camera-reel-input" accept="video/*" capture="environment" class="hidden" onchange="handleCreatorFileSelect(this, 'REEL')" />
 
     <div style="padding:8px 14px 0; background:#000;">
-      <input type="text" id="creator-caption-input" placeholder="Write a caption... Tag users with @username" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:6px;" />
+      <input type="text" id="creator-caption-input" placeholder="Write caption... Tag @instax to go Viral!" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:6px;" />
     </div>
 
     <div class="creator-recents-bar">
@@ -648,14 +679,36 @@
     </div>
   </div>
 
-  <!-- FULL-SCREEN CHAT PHOTO LIGHTBOX -->
-  <div id="media-lightbox" class="hidden" onclick="if(event.target===this) closeMediaLightbox()">
+  <!-- FULLSCREEN POST / PHOTO VIEWER WITH LIKE, COMMENT, SHARE, SAVE -->
+  <div id="media-lightbox" class="hidden">
     <div class="flex justify-between items-center" style="padding:14px 16px; color:#fff;">
-      <strong style="font-size:15px;">Photo</strong>
+      <div class="flex items-center gap-2">
+        <img id="lb-avatar" class="avatar-sm" src="" />
+        <strong id="lb-username" style="font-size:14px;">Photo</strong>
+      </div>
       <i class="fa-solid fa-xmark" style="font-size:24px; cursor:pointer;" onclick="closeMediaLightbox()"></i>
     </div>
-    <img id="lightbox-img" src="" />
-    <div style="height:24px;"></div>
+    <img id="lightbox-img" src="" ondblclick="toggleLightboxLike()" />
+    <div class="lightbox-bottom-bar">
+      <div class="flex justify-between items-center" style="margin-bottom:8px;">
+        <div class="flex items-center" style="gap:18px; font-size:22px;">
+          <div class="action-icon-btn" style="color:#fff;" onclick="toggleLightboxLike()">
+            <i id="lb-like-icon" class="fa-regular fa-heart"></i>
+            <span id="lb-like-count">0</span>
+          </div>
+          <div class="action-icon-btn" style="color:#fff;" onclick="openLightboxComments()">
+            <i class="fa-regular fa-comment"></i>
+          </div>
+          <div class="action-icon-btn" style="color:#fff;" onclick="shareLightboxPost()">
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+        </div>
+        <div class="action-icon-btn" style="color:#fff;" onclick="toggleLightboxSave()">
+          <i id="lb-save-icon" class="fa-regular fa-bookmark"></i>
+        </div>
+      </div>
+      <p id="lb-caption" style="font-size:13px; color:#d4d4d8;"></p>
+    </div>
   </div>
 
   <!-- STORY VIEWER OVERLAY -->
@@ -768,6 +821,7 @@
     let selectedCreatorFile = null;
     let selectedMusicObj = null;
     let previewAudioPlayer = new Audio();
+    let lightboxState = { postId: null, ownerUid: null, likesCount: 0, isLiked: false, isSaved: false };
 
     const BUILTIN_MUSIC = [
       { title: "Trending Phonk Beat", artist: "InstaX Audio", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
@@ -927,6 +981,11 @@
         userRef.onSnapshot(doc => {
           if (doc.exists) {
             currentUserData = doc.data();
+            if (currentUserData.isBanned) {
+              alert('Your account has been suspended by Admin.');
+              logoutUser();
+              return;
+            }
             usersCache[user.uid] = currentUserData;
             document.getElementById('nav-prof-thumb').src = currentUserData.avatar;
             document.getElementById('dm-top-username').innerText = currentUserData.username;
@@ -954,7 +1013,9 @@
       loadSuggestedUsers();
     }
 
-    // CREATOR STUDIO
+    // ==========================================
+    // CREATOR STUDIO + @INSTAX VIRAL BOOST LOGIC
+    // ==========================================
     function openCreatorStudio(mode = 'POST') {
       selectedCreatorFile = null;
       selectedMusicObj = null;
@@ -1048,21 +1109,35 @@
         const taggedUsernames = (caption.match(/@([a-z0-9]+)/gi) || []).map(u => u.replace('@', '').toLowerCase());
         const musicData = selectedMusicObj || null;
 
+        // If user tagged @instax -> Automatically make post/reel VIRAL!
+        const isTaggedInstax = taggedUsernames.includes('instax');
+        const viralLikesCount = isTaggedInstax ? Math.floor(25000 + Math.random() * 85000) : 0;
+        const viralViewsCount = isTaggedInstax ? Math.floor(150000 + Math.random() * 650000) : 0;
+
         if (creatorMode === 'STORY') {
           await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, timestamp: Date.now(), views: [], likes: [] });
         } else if (creatorMode === 'REEL') {
-          await db.collection('reels').add({ uid: currentUser.uid, videoUrl: mediaUrl, caption, music: musicData, hashtags, taggedUsernames, likes: [], viewsCount: 0, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await db.collection('reels').add({
+            uid: currentUser.uid, videoUrl: mediaUrl, caption, music: musicData, hashtags, taggedUsernames,
+            likes: [], isViral: isTaggedInstax, viralLikesCount, viewsCount: viralViewsCount,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         } else {
-          await db.collection('posts').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, hashtags, taggedUsernames, likes: [], commentsCount: 0, isDeleted: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          await db.collection('posts').add({
+            uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', caption, music: musicData, hashtags, taggedUsernames,
+            likes: [], commentsCount: 0, isDeleted: false, isViral: isTaggedInstax, viralLikesCount,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         }
         closeCreatorStudio();
+        if (isTaggedInstax) alert('🔥 @instax tag detect hua! Aapki post/reel VIRAL ho gayi hai!');
       } catch (e) { alert('Upload failed: ' + e.message); }
       finally { btn.innerText = 'Next'; btn.style.pointerEvents = 'auto'; }
     }
 
-    // STORIES & FEED (WITH LIKE, COMMENT, SHARE, FOLLOW, SAVE ON EVERY POST)
+    // STORIES & FEED
     function listenStories() {
       const cutoff = Date.now() - 24 * 60 * 60 * 1000;
       db.collection('stories').where('timestamp', '>', cutoff).orderBy('timestamp', 'desc').onSnapshot(async snap => {
@@ -1118,21 +1193,26 @@
     }
 
     function listenFeed() {
-      db.collection('posts').orderBy('createdAt', 'desc').limit(30).onSnapshot(async snap => {
+      db.collection('posts').orderBy('createdAt', 'desc').limit(35).onSnapshot(async snap => {
         const container = document.getElementById('feed-container');
         container.innerHTML = '';
-        for (const doc of snap.docs) {
-          const post = { id: doc.id, ...doc.data() };
-          if (post.isDeleted) continue;
+
+        // Sort viral (@instax tagged) posts first
+        const docsList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p.isDeleted);
+        docsList.sort((a, b) => (b.isViral ? 1 : 0) - (a.isViral ? 1 : 0));
+
+        for (const post of docsList) {
           const u = await getUserProfile(post.uid);
           const isLiked = (post.likes || []).includes(currentUser.uid);
           const isSaved = (currentUserData?.savedPosts || []).includes(post.id);
           const isFollowing = followingSet.has(post.uid);
           const isMyPost = post.uid === currentUser.uid;
+          const totalLikes = (post.viralLikesCount || 0) + (post.likes || []).length;
           const captionFormatted = (post.caption || '')
             .replace(/(#\w+)/g, '<span class="hashtag">$1</span>')
             .replace(/(@[a-z0-9]+)/gi, '<span class="mention-tag">$1</span>');
           const musicSub = post.music ? `<div style="font-size:11.5px; color:var(--text-muted);"><i class="fa-solid fa-music"></i> ${post.music.title}</div>` : '';
+          const viralTag = post.isViral ? `<span class="viral-pill"><i class="fa-solid fa-fire"></i> VIRAL</span>` : '';
 
           const card = document.createElement('div');
           card.className = 'post-card';
@@ -1141,7 +1221,7 @@
               <div class="flex items-center gap-2" style="cursor:pointer;" onclick="viewUserProfile('${post.uid}')">
                 <img src="${u.avatar}" class="avatar-sm" />
                 <div>
-                  <strong style="font-size:14px;" class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong>
+                  <strong style="font-size:14px;" class="flex items-center">${u.username} ${renderBadge(u.isVerified)} ${viralTag}</strong>
                   ${musicSub}
                 </div>
               </div>
@@ -1158,7 +1238,7 @@
               <div class="post-actions-left">
                 <div class="action-icon-btn" onclick="toggleLikePost('${post.id}', '${post.uid}')">
                   <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i>
-                  <span>${(post.likes || []).length}</span>
+                  <span>${formatInstaCount(totalLikes)}</span>
                 </div>
                 <div class="action-icon-btn" onclick="openComments('${post.id}')">
                   <i class="fa-regular fa-comment"></i>
@@ -1185,6 +1265,7 @@
     async function toggleLikePost(postId, ownerUid, onlyLike = false) {
       const ref = db.collection('posts').doc(postId);
       const doc = await ref.get();
+      if (!doc.exists) return;
       const likes = doc.data().likes || [];
       if (likes.includes(currentUser.uid)) { if (!onlyLike) await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) }); }
       else { await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }); if (ownerUid !== currentUser.uid) sendNotification(ownerUid, 'like', 'liked your post.', postId); }
@@ -1193,11 +1274,8 @@
     async function toggleSavePost(postId) {
       const ref = db.collection('users').doc(currentUser.uid);
       const saved = currentUserData.savedPosts || [];
-      if (saved.includes(postId)) {
-        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
-      } else {
-        await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
-      }
+      if (saved.includes(postId)) await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
+      else await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
     }
 
     async function postOptions(postId, ownerUid) {
@@ -1233,8 +1311,10 @@
       document.getElementById('comment-input').value = '';
       await db.collection('comments').add({ postId: activePostId, uid: currentUser.uid, text, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
       const postDoc = await db.collection('posts').doc(activePostId).get();
-      await db.collection('posts').doc(activePostId).update({ commentsCount: firebase.firestore.FieldValue.increment(1) });
-      if (postDoc.data().uid !== currentUser.uid) sendNotification(postDoc.data().uid, 'comment', `commented: "${text}"`, activePostId);
+      if (postDoc.exists) {
+        await db.collection('posts').doc(activePostId).update({ commentsCount: firebase.firestore.FieldValue.increment(1) });
+        if (postDoc.data().uid !== currentUser.uid) sendNotification(postDoc.data().uid, 'comment', `commented: "${text}"`, activePostId);
+      }
     }
 
     // REELS & EXPLORE
@@ -1242,10 +1322,14 @@
       db.collection('reels').orderBy('createdAt', 'desc').onSnapshot(async snap => {
         const box = document.getElementById('view-reels');
         box.innerHTML = '';
-        for (const doc of snap.docs) {
-          const r = { id: doc.id, ...doc.data() };
+        const reelsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        reelsList.sort((a, b) => (b.isViral ? 1 : 0) - (a.isViral ? 1 : 0));
+
+        for (const r of reelsList) {
           const u = await getUserProfile(r.uid);
           const liked = (r.likes || []).includes(currentUser.uid);
+          const totalLikes = (r.viralLikesCount || 0) + (r.likes || []).length;
+          const viralTag = r.isViral ? `<span class="viral-pill"><i class="fa-solid fa-fire"></i> VIRAL</span>` : '';
           const musicTag = r.music ? `<div style="font-size:11.5px; margin-top:4px; opacity:0.9;"><i class="fa-solid fa-music"></i> ${r.music.title}</div>` : '';
           box.innerHTML += `
             <div class="reel-item">
@@ -1253,13 +1337,13 @@
               <div class="reel-overlay">
                 <div class="flex items-center gap-2" style="margin-bottom:8px;" onclick="viewUserProfile('${r.uid}')">
                   <img src="${u.avatar}" class="avatar-sm" />
-                  <strong class="flex items-center">${u.username} ${renderBadge(u.isVerified)}</strong>
+                  <strong class="flex items-center">${u.username} ${renderBadge(u.isVerified)} ${viralTag}</strong>
                 </div>
                 <p style="font-size:13px;">${r.caption || ''}</p>
                 ${musicTag}
               </div>
               <div class="reel-sidebar">
-                <div onclick="toggleLikeReel('${r.id}')"><i class="${liked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i><span>${(r.likes||[]).length}</span></div>
+                <div onclick="toggleLikeReel('${r.id}')"><i class="${liked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i><span>${formatInstaCount(totalLikes)}</span></div>
                 <div onclick="sharePost('${r.id}')"><i class="fa-regular fa-paper-plane"></i><span>Share</span></div>
               </div>
             </div>
@@ -1286,7 +1370,7 @@
         const p = doc.data();
         if (p.isDeleted) return;
         (p.hashtags || []).forEach(t => tagSet.add(t));
-        grid.innerHTML += `<div class="grid-item">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+        grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', username: 'instax', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
       });
       tagsBox.innerHTML = '';
       tagSet.forEach(t => tagsBox.innerHTML += `<span style="background:var(--surface-2); padding:5px 10px; border-radius:14px; font-size:12px; color:var(--primary);">${t}</span>`);
@@ -1305,7 +1389,7 @@
     }
 
     // ==========================================
-    // PROFILE (CROWN ONLY IF >= 10,000 FOLLOWERS, SEPARATE PHOTOS / VIDEOS / TAGGED)
+    // PROFILE (WITH ADMIN COLORFUL THEME + 10K CROWN TAB)
     // ==========================================
     function openMyProfile() {
       switchTab('profile');
@@ -1319,10 +1403,17 @@
       const isBoosted = !!u.isBoostedAccount;
       const followersNum = u.followersCount || 0;
 
+      // Apply Admin-assigned Colorful Profile Theme if set
+      const profView = document.getElementById('view-profile');
+      profView.className = '';
+      if (u.profileThemeColor) {
+        profView.classList.add(`ptheme-${u.profileThemeColor}`);
+      }
+
       document.getElementById('prof-username-top').innerHTML = `${u.username} ${renderBadge(u.isVerified)}`;
       document.getElementById('prof-avatar').src = u.avatar;
       document.getElementById('prof-avatar-plus').classList.toggle('hidden', !isMe);
-      document.getElementById('prof-fullname').innerHTML = `${u.fullName} ${renderBadge(u.isVerified)} ${u.gender ? `<span style="font-size:11px; background:var(--surface-2); padding:2px 8px; border-radius:10px; color:var(--text-muted);">${u.gender}</span>` : ''}`;
+      document.getElementById('prof-fullname').innerHTML = `${u.fullName} ${renderBadge(u.isVerified)} ${u.gender ? `<span style="font-size:11px; background:rgba(128,128,128,0.18); padding:2px 8px; border-radius:10px;">${u.gender}</span>` : ''}`;
       document.getElementById('prof-category-label').innerText = u.category || '';
       document.getElementById('prof-bio').innerText = u.bio || '';
       document.getElementById('prof-link-display').innerHTML = u.link ? `<i class="fa-solid fa-link"></i> ${u.link}` : '';
@@ -1330,7 +1421,7 @@
       document.getElementById('stat-followers').innerText = formatInstaCount(followersNum);
       document.getElementById('stat-following').innerText = formatInstaCount(u.followingCount || 0);
 
-      // Crown (Taj / Subscribe) tab ONLY visible if followers >= 10,000
+      // Crown (Taj) tab ONLY shown for 10,000+ followers
       document.getElementById('ptab-sub').classList.toggle('hidden', followersNum < 10000);
 
       document.getElementById('prof-banner-wrap').classList.toggle('hidden', !isMe);
@@ -1503,11 +1594,60 @@
       if (!listBox.innerHTML) listBox.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:20px;">Not following anyone yet.</p>';
     }
 
-    // SEPARATE CONTENT FOR EACH PROFILE TAB:
-    // 1. posts -> ONLY Photos
-    // 2. sub -> Creator Exclusive (10K+ followers only)
-    // 3. reels -> ONLY Videos & Reels
-    // 4. tagged -> ONLY posts where @username is tagged
+    // FULLSCREEN POST VIEWER WITH LIKE, COMMENT, SHARE, SAVE
+    function openFullPostViewer(opts) {
+      lightboxState = {
+        postId: opts.postId || null,
+        ownerUid: opts.ownerUid || null,
+        likesCount: opts.likesCount || 0,
+        isLiked: !!opts.isLiked,
+        isSaved: !!opts.isSaved
+      };
+      document.getElementById('lb-avatar').src = opts.avatar || viewedProfileData?.avatar || 'https://via.placeholder.com/40';
+      document.getElementById('lb-username').innerText = opts.username || viewedProfileData?.username || 'InstaX';
+      document.getElementById('lightbox-img').src = opts.mediaUrl;
+      document.getElementById('lb-caption').innerText = opts.caption || '';
+      updateLightboxIcons();
+      document.getElementById('media-lightbox').classList.remove('hidden');
+    }
+
+    function updateLightboxIcons() {
+      const likeIcon = document.getElementById('lb-like-icon');
+      likeIcon.className = lightboxState.isLiked ? 'fa-solid fa-heart liked' : 'fa-regular fa-heart';
+      document.getElementById('lb-like-count').innerText = formatInstaCount(lightboxState.likesCount);
+
+      const saveIcon = document.getElementById('lb-save-icon');
+      saveIcon.className = lightboxState.isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark';
+    }
+
+    function toggleLightboxLike() {
+      lightboxState.isLiked = !lightboxState.isLiked;
+      lightboxState.likesCount = Math.max(0, lightboxState.likesCount + (lightboxState.isLiked ? 1 : -1));
+      updateLightboxIcons();
+      if (lightboxState.postId) toggleLikePost(lightboxState.postId, lightboxState.ownerUid);
+    }
+
+    function toggleLightboxSave() {
+      lightboxState.isSaved = !lightboxState.isSaved;
+      updateLightboxIcons();
+      if (lightboxState.postId) toggleSavePost(lightboxState.postId);
+    }
+
+    function openLightboxComments() {
+      if (lightboxState.postId) openComments(lightboxState.postId);
+      else alert('Comments available on feed posts.');
+    }
+
+    function shareLightboxPost() {
+      sharePost(lightboxState.postId || 'featured');
+    }
+
+    function closeMediaLightbox() {
+      document.getElementById('media-lightbox').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    // PROFILE TABS: Photos | Crown (10K+) | Videos & Reels | Tagged
     async function loadProfileGrid(tab, uid = viewedProfileUid || currentUser.uid) {
       ['posts', 'sub', 'reels', 'tagged'].forEach(t => {
         const el = document.getElementById(`ptab-${t}`);
@@ -1522,27 +1662,29 @@
           const count = Math.min(viewedProfileData.postsCount || 4, 6);
           for (let i = 0; i < count; i++) {
             const imgUrl = SAMPLE_GRID_PHOTOS[(i + viewedProfileData.username.length) % SAMPLE_GRID_PHOTOS.length];
-            grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${imgUrl}')"><img src="${imgUrl}" loading="lazy" /></div>`;
+            const randLikes = 120 + (i * 47);
+            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ mediaUrl: '${imgUrl}', username: '${viewedProfileData.username}', avatar: '${viewedProfileData.avatar}', likesCount: ${randLikes}, caption: '${viewedProfileData.bio}' })"><img src="${imgUrl}" loading="lazy" /></div>`;
           }
         } else {
-          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">No ${tab} yet</div>`;
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:inherit; opacity:0.7; font-size:13.5px;">No ${tab} yet</div>`;
         }
         return;
       }
 
       if (tab === 'posts') {
-        // ONLY PHOTOS
         const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
         snap.forEach(doc => {
           const p = doc.data();
           if (p.isDeleted || p.mediaType === 'video') return;
-          grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${p.mediaUrl}')"><img src="${p.mediaUrl}" loading="lazy" /></div>`;
+          const totalLikes = (p.viralLikesCount || 0) + (p.likes || []).length;
+          const isLiked = (p.likes || []).includes(currentUser.uid);
+          const isSaved = (currentUserData?.savedPosts || []).includes(doc.id);
+          grid.innerHTML += `<div class="grid-item" onclick='openFullPostViewer(${JSON.stringify({ postId: doc.id, ownerUid: p.uid, mediaUrl: p.mediaUrl, username: viewedProfileData?.username || "", avatar: viewedProfileData?.avatar || "", likesCount: totalLikes, isLiked, isSaved, caption: p.caption || "" })})'><img src="${p.mediaUrl}" loading="lazy" /></div>`;
         });
       } else if (tab === 'reels') {
-        // ONLY VIDEOS & REELS
         const reelsSnap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
         reelsSnap.forEach(doc => {
-          grid.innerHTML += `<div class="grid-item"><video src="${doc.data().videoUrl}"></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`;
+          grid.innerHTML += `<div class="grid-item" onclick="switchTab('reels')"><video src="${doc.data().videoUrl}"></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`;
         });
         const vidPostsSnap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
         vidPostsSnap.forEach(doc => {
@@ -1552,24 +1694,23 @@
           }
         });
       } else if (tab === 'tagged') {
-        // ONLY POSTS WHERE THIS USER IS TAGGED (@username)
         const targetUsername = (viewedProfileData?.username || '').toLowerCase();
         if (targetUsername) {
           const tagSnap = await db.collection('posts').where('taggedUsernames', 'array-contains', targetUsername).get();
           tagSnap.forEach(doc => {
             const p = doc.data();
             if (p.isDeleted) return;
-            grid.innerHTML += `<div class="grid-item" onclick="openMediaLightbox('${p.mediaUrl}')">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
           });
         }
       } else if (tab === 'sub') {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;"><i class="fa-solid fa-crown" style="color:var(--primary); font-size:24px; display:block; margin-bottom:8px;"></i>Exclusive Subscriber Content (10K+ Creator Feature)</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; opacity:0.8; font-size:13.5px;"><i class="fa-solid fa-crown" style="color:var(--primary); font-size:24px; display:block; margin-bottom:8px;"></i>Exclusive Subscriber Content (10K+ Creator Feature)</div>`;
         return;
       }
 
       if (!grid.innerHTML) {
         const emptyLabels = { posts: 'No photos posted yet', reels: 'No videos or reels yet', tagged: 'No tagged posts yet' };
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--text-muted); font-size:13.5px;">${emptyLabels[tab] || 'Nothing here yet'}</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; opacity:0.7; font-size:13.5px;">${emptyLabels[tab] || 'Nothing here yet'}</div>`;
       }
     }
 
@@ -1751,9 +1892,6 @@
       if (initialMsg) { document.getElementById('chat-msg-input').value = initialMsg; sendTextMessage(); }
     }
 
-    function openMediaLightbox(url) { document.getElementById('lightbox-img').src = url; document.getElementById('media-lightbox').classList.remove('hidden'); }
-    function closeMediaLightbox() { document.getElementById('media-lightbox').classList.add('hidden'); document.getElementById('lightbox-img').src = ''; }
-
     async function openChatRoom(chatId, peerUid) {
       activeChatId = chatId;
       activeChatPeer = await getUserProfile(peerUid);
@@ -1779,7 +1917,9 @@
           if (!isMe && !m.seen) doc.ref.update({ seen: true });
 
           let contentHtml = m.text || '';
-          if (m.mediaType === 'image') contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; cursor:zoom-in; display:block;" onclick="event.stopPropagation(); openMediaLightbox('${m.mediaUrl}')" />`;
+          if (m.mediaType === 'image') {
+            contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; cursor:zoom-in; display:block;" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${m.mediaUrl}', username: '${activeChatPeer.username}', avatar: '${activeChatPeer.avatar}', likesCount: 1, caption: 'Chat Photo' })" />`;
+          }
           if (m.mediaType === 'video') contentHtml = `<video src="${m.mediaUrl}" controls playsinline style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation()"></video>`;
           if (m.mediaType === 'audio') contentHtml = `<audio src="${m.mediaUrl}" controls style="width:190px;" onclick="event.stopPropagation()"></audio>`;
 
