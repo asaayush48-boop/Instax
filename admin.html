@@ -99,22 +99,18 @@
 </head>
 <body>
 
-  <!-- ADMIN LOGIN SCREEN -->
+  <!-- ADMIN LOGIN SCREEN (GMAIL + PASSWORD ONLY) -->
   <div id="admin-login-screen">
     <div class="login-card">
       <i class="fa-solid fa-shield-halved" style="font-size: 42px; color: var(--primary); margin-bottom: 14px;"></i>
       <h2 style="margin-bottom: 6px;">InstaX Admin Control</h2>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Restricted access. Authorized Admin Gmail only.</p>
       
-      <button class="btn" style="width: 100%; justify-content: center; padding: 12px; margin-bottom: 14px;" onclick="adminGoogleLogin()">
-        <i class="fa-brands fa-google"></i> Sign in with Admin Google
+      <input type="email" id="admin-email" value="asaayush48@gmail.com" placeholder="Admin Gmail" />
+      <input type="password" id="admin-pass" placeholder="Admin Password" />
+      <button class="btn" style="width: 100%; justify-content: center; padding: 12px;" onclick="adminEmailLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i> Login to Admin Panel
       </button>
-
-      <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-top: 6px;">
-        <input type="email" id="admin-email" placeholder="Admin Gmail" />
-        <input type="password" id="admin-pass" placeholder="Firebase Auth Password" />
-        <button class="btn btn-secondary" style="width: 100%; justify-content: center;" onclick="adminEmailLogin()">Login with Email</button>
-      </div>
       <p id="login-error" style="color: var(--danger); font-size: 12px; margin-top: 12px;"></p>
     </div>
   </div>
@@ -388,18 +384,13 @@
     // ==========================================
     // 2. SECURE ADMIN AUTHENTICATION
     // ==========================================
-    async function adminGoogleLogin() {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      try {
-        await auth.signInWithPopup(provider);
-      } catch (e) {
-        document.getElementById('login-error').innerText = e.message;
-      }
-    }
-
     async function adminEmailLogin() {
       const email = document.getElementById('admin-email').value.trim();
       const pass = document.getElementById('admin-pass').value;
+      if (!email || !pass) {
+        document.getElementById('login-error').innerText = "Please enter Admin Gmail and Password.";
+        return;
+      }
       try {
         await auth.signInWithEmailAndPassword(email, pass);
       } catch (e) {
@@ -413,14 +404,12 @@
 
     auth.onAuthStateChanged(async user => {
       if (user) {
-        // Verify Gmail matches authorized admin AND verify server-side Firestore admin authorization
         if (user.email.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
           document.getElementById('login-error').innerText = "ACCESS DENIED: Unauthorized Gmail account.";
           await auth.signOut();
           return;
         }
 
-        // Register/Verify Admin record in Firestore `admin` collection (Protected by Security Rules)
         try {
           await db.collection('admin').doc(user.uid).set({
             uid: user.uid,
@@ -458,7 +447,6 @@
     // 3. REAL-TIME DASHBOARD & DATA LISTENERS
     // ==========================================
     function startAdminListeners() {
-      // Users Listener
       db.collection('users').onSnapshot(snap => {
         allUsers = [];
         let active = 0, verified = 0, suspended = 0, banned = 0;
@@ -479,7 +467,6 @@
         renderVerifiedUsersList();
       });
 
-      // Live Online Users (RTDB)
       rtdb.ref('presence').on('value', snap => {
         let onlineCount = 0;
         snap.forEach(child => {
@@ -488,7 +475,6 @@
         document.getElementById('st-online-users').innerText = onlineCount;
       });
 
-      // Posts Listener
       db.collection('posts').orderBy('createdAt', 'desc').onSnapshot(snap => {
         allPosts = [];
         snap.forEach(doc => {
@@ -498,7 +484,6 @@
         renderPostsGrid();
       });
 
-      // Reels Listener
       db.collection('reels').orderBy('createdAt', 'desc').onSnapshot(snap => {
         allReels = [];
         snap.forEach(doc => allReels.push({ id: doc.id, ...doc.data() }));
@@ -506,7 +491,6 @@
         renderReelsGrid();
       });
 
-      // Stories Listener (24h active)
       const cutoff = Date.now() - 24 * 60 * 60 * 1000;
       db.collection('stories').where('timestamp', '>', cutoff).onSnapshot(snap => {
         document.getElementById('st-total-stories').innerText = snap.size;
@@ -527,12 +511,10 @@
         });
       });
 
-      // Chats count
       db.collection('chats').onSnapshot(snap => {
         document.getElementById('st-total-chats').innerText = snap.size;
       });
 
-      // Verification Requests Listener
       db.collection('verification_requests').orderBy('createdAt', 'desc').onSnapshot(snap => {
         let pending = 0;
         const tbody = document.getElementById('ver-requests-tbody');
@@ -559,7 +541,6 @@
         document.getElementById('st-pending-ver').innerText = pending;
       });
 
-      // Comments Listener
       db.collection('comments').orderBy('createdAt', 'desc').limit(50).onSnapshot(snap => {
         const tbody = document.getElementById('admin-comments-tbody');
         tbody.innerHTML = '';
@@ -576,7 +557,6 @@
         });
       });
 
-      // Reports Listener
       db.collection('reports').orderBy('createdAt', 'desc').onSnapshot(snap => {
         let openRep = 0;
         const tbody = document.getElementById('admin-reports-tbody');
@@ -607,7 +587,6 @@
         document.getElementById('st-open-reports').innerText = openRep;
       });
 
-      // Activity Logs Listener
       db.collection('activity_logs').orderBy('timestamp', 'desc').limit(40).onSnapshot(snap => {
         const tbody = document.getElementById('admin-logs-tbody');
         tbody.innerHTML = '';
@@ -839,7 +818,6 @@
     }
 
     async function inspectReportedChat(chatId) {
-      // Only accessible for reported safety issues; automatically writes to Admin Activity Logs
       await logAdminAction('REVIEW_REPORTED_CHAT_EVIDENCE', chatId);
       const snap = await db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp', 'desc').limit(25).get();
       const box = document.getElementById('reported-chat-messages');
